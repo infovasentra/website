@@ -481,7 +481,7 @@ window.I18N_ZH = {
   "Corporate language outsourcing & contract staff": "企业语言外包与合同人员",
   "Details / dates / word count": "详情 / 日期 / 字数",
   "Submit & get a quote on WhatsApp": "提交并通过 WhatsApp 获取报价",
-  "e.g. Neeraj Goyal": "例如：Neeraj Goyal",
+  "e.g. Niraj Goyal": "例如：Niraj Goyal",
   "e.g. +91 98765 43210": "例如：+86 138 0000 0000",
   "e.g. Ananya Sen": "例如：李娜",
   "e.g. 12th (85%) or B.Tech (8.2 CGPA)": "例如：高中（85%）或本科（绩点 3.5）",
