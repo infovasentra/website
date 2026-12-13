@@ -694,14 +694,79 @@ function renderLevel(levelIndex) {
   `;
 }
 
-function renderCourseCards() {
+// HSK 3.0 (new standard, 2021). Word and character totals are cumulative, as in the official syllabus.
+const HSK3_LEVELS = [
+  {
+    level: 1, name: "HSK 1", subtitle: "Starter", tag: "New 3.0", color: "#C8102E",
+    summary: "Build a solid start: pinyin, tones, and 500 everyday words.",
+    badges: ["500 words", "300 characters"],
+    curriculum: [
+      "Pinyin, tones, and basic character writing",
+      "Greetings, family, numbers, and time",
+      "Simple questions and answers about daily life",
+      "Reading short signs, notes, and messages"
+    ]
+  },
+  {
+    level: 2, name: "HSK 2", subtitle: "Basic", tag: "New 3.0", color: "#D35400",
+    summary: "Handle routine conversations about study, work, and daily needs.",
+    badges: ["1,272 words", "600 characters"],
+    curriculum: [
+      "Shopping, travel, and health",
+      "Describing plans, habits, and experiences",
+      "Short dialogues and simple paragraphs",
+      "Writing short messages and notes"
+    ]
+  },
+  {
+    level: 3, name: "HSK 3", subtitle: "Intermediate", tag: "New 3.0", color: "#138A72",
+    summary: "Talk about familiar topics in more detail and read longer texts.",
+    badges: ["2,245 words", "900 characters"],
+    curriculum: [
+      "Work, study, and social situations",
+      "Giving reasons, opinions, and comparisons",
+      "Reading short articles and stories",
+      "Writing short passages of about 200 characters"
+    ]
+  },
+  {
+    level: 4, name: "HSK 4", subtitle: "Upper-Intermediate", tag: "New 3.0", color: "#2563EB",
+    summary: "Communicate with ease on everyday and professional topics.",
+    badges: ["3,245 words", "1,200 characters"],
+    curriculum: [
+      "Workplace and social communication",
+      "Discussing news, culture, and society",
+      "Longer listening and reading passages",
+      "Introduction to translation and formal writing"
+    ]
+  }
+];
+
+let courseVersion = "2.0";
+
+function setCourseVersion(version) {
+  courseVersion = version === "3.0" ? "3.0" : "2.0";
+  document.querySelectorAll(".hsk-version-btn").forEach(b => {
+    const on = b.dataset.version === courseVersion;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  renderCourseCards(true);
+}
+
+function renderCourseCards(reveal) {
   const grid = document.getElementById("courseGrid");
   if (!grid) return;
-  const cards = HSK_LEVELS.map(d => `
-    <article class="course-card reveal${d.cohort ? " course-special" : ""}" style="--c:${d.color}">
+  grid.querySelectorAll(".course-card:not(.benefit-card)").forEach(c => c.remove());
+  grid.classList.toggle("is-v3", courseVersion === "3.0");
+  const special = HSK_LEVELS.filter(d => d.cohort);
+  const list = courseVersion === "3.0" ? [...HSK3_LEVELS, ...special] : HSK_LEVELS;
+  const cards = list.map(d => `
+    <article class="course-card reveal${reveal ? " in" : ""}${d.cohort ? " course-special" : ""}" style="--c:${d.color}">
       <header class="course-head">
         <span class="course-num">${d.level}</span>
         <div><h3>${d.name}</h3><span>${d.subtitle}</span></div>
+        ${d.tag ? `<b class="course-tag">${d.tag}</b>` : ""}
       </header>
       <div class="course-body">
         <p class="course-summary">${d.summary}</p>

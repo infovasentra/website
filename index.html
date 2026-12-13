@@ -247,6 +247,11 @@
           <p class="section-desc">HSK is the international standard for Mandarin certification. Each level builds on the last, with live classes, practice and mock tests.</p>
         </div>
 
+        <div class="hsk-version" role="group" aria-label="HSK syllabus version">
+          <button class="hsk-version-btn active" data-version="2.0" aria-pressed="true" onclick="setCourseVersion('2.0')">HSK 2.0 <span>Classic</span></button>
+          <button class="hsk-version-btn" data-version="3.0" aria-pressed="false" onclick="setCourseVersion('3.0')">HSK 3.0 <span>New Standard</span></button>
+        </div>
+
         <div class="course-grid" id="courseGrid">
           <!-- HSK cards rendered by app.js -->
           <div class="course-card benefit-card">
