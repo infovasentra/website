@@ -763,17 +763,114 @@ function scrollToSection(id) {
   }
 }
 
-function setLanguage(lang) {
-  document.querySelectorAll(".lang-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
-  });
-  if (lang === 'hi') {
-    document.querySelector(".brand-division").textContent = "भारत • चीन सेतु";
-  } else if (lang === 'zh') {
-    document.querySelector(".brand-division").textContent = "印中之桥";
-  } else {
-    document.querySelector(".brand-division").textContent = "INDIA • CHINA BRIDGE";
+// ==========================================================================
+// LANGUAGE SWITCHER (English / Simplified Chinese)
+// Translations live in i18n-zh.js. Every visible text node, placeholder,
+// aria-label and title is swapped; content that app.js renders later is
+// translated as it appears, so the whole page follows the chosen language.
+// ==========================================================================
+let currentLang = "en";
+const I18N_ORIGINALS = new WeakMap();   // text node -> original English
+const I18N_APPLIED = new WeakMap();     // text node -> text we wrote
+const I18N_ATTRS = ["placeholder", "aria-label", "title"];
+const I18N_SKIP = "script, style, noscript";
+let i18nObserver = null;
+
+function translateString(text) {
+  if (currentLang !== "zh" || !text) return text;
+  const dict = window.I18N_ZH || {};
+  const trimmed = text.trim();
+  if (!trimmed) return text;
+  let out = dict[trimmed];
+  if (out === undefined) out = dict[trimmed.replace(/\s+/g, " ")];
+  if (out === undefined) {
+    for (const [re, rep] of (window.I18N_ZH_PATTERNS || [])) {
+      if (re.test(trimmed)) { out = trimmed.replace(re, rep); break; }
+    }
   }
+  if (out === undefined || out === trimmed) return text;
+  const lead = text.match(/^\s*/)[0];
+  const trail = text.match(/\s*$/)[0];
+  return lead + out + trail;
+}
+const t = translateString;
+
+function translateTextNode(node) {
+  const parent = node.parentElement;
+  if (!parent || parent.closest(I18N_SKIP)) return;
+  // If the page changed this node itself, its current value is the new English.
+  if (I18N_APPLIED.has(node) && I18N_APPLIED.get(node) !== node.nodeValue) {
+    I18N_ORIGINALS.delete(node);
+    I18N_APPLIED.delete(node);
+  }
+  const original = I18N_ORIGINALS.has(node) ? I18N_ORIGINALS.get(node) : node.nodeValue;
+  const next = currentLang === "zh" ? translateString(original) : original;
+  if (next !== original) {
+    I18N_ORIGINALS.set(node, original);
+    I18N_APPLIED.set(node, next);
+  }
+  if (node.nodeValue !== next) {
+    node.nodeValue = next;
+    if (next !== original) I18N_APPLIED.set(node, next);
+  }
+}
+
+function translateElementAttrs(el) {
+  I18N_ATTRS.forEach(attr => {
+    if (!el.hasAttribute(attr)) return;
+    const key = "i18nOrig" + attr.replace(/-./g, m => m[1].toUpperCase()).replace(/^./, c => c.toUpperCase());
+    if (el.dataset[key] === undefined) el.dataset[key] = el.getAttribute(attr);
+    const original = el.dataset[key];
+    el.setAttribute(attr, currentLang === "zh" ? translateString(original) : original);
+  });
+}
+
+function translateTree(root) {
+  if (root.nodeType === Node.TEXT_NODE) { translateTextNode(root); return; }
+  if (root.nodeType !== Node.ELEMENT_NODE) return;
+  if (root.closest && root.closest(I18N_SKIP)) return;
+  translateElementAttrs(root);
+  root.querySelectorAll("*").forEach(translateElementAttrs);
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) translateTextNode(n);
+}
+
+function setLanguage(lang) {
+  currentLang = lang === "zh" ? "zh" : "en";
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
+  });
+  document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+
+  if (!document.documentElement.dataset.i18nTitle) document.documentElement.dataset.i18nTitle = document.title;
+  const baseTitle = document.documentElement.dataset.i18nTitle;
+  document.title = currentLang === "zh" ? translateString(baseTitle) : baseTitle;
+
+  if (i18nObserver) i18nObserver.disconnect();
+  translateTree(document.body);
+  if (currentLang === "zh" && "MutationObserver" in window) {
+    i18nObserver = i18nObserver || new MutationObserver(mutations => {
+      i18nObserver.disconnect();
+      mutations.forEach(m => {
+        if (m.type === "characterData") translateTextNode(m.target);
+        m.addedNodes && m.addedNodes.forEach(translateTree);
+      });
+      i18nObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    });
+    i18nObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  try { localStorage.setItem("vasentra-lang", currentLang); } catch (e) { /* storage unavailable */ }
+}
+
+function initLanguage() {
+  let lang = "en";
+  try {
+    const fromUrl = new URLSearchParams(location.search).get("lang");
+    lang = fromUrl || localStorage.getItem("vasentra-lang") || "en";
+  } catch (e) { /* ignore */ }
+  if (lang === "zh") setLanguage("zh");
 }
 
 // ==========================================================================
@@ -896,10 +993,10 @@ function handleNewsletter() {
   const emailInput = document.getElementById("newsletterEmail");
   const email = emailInput?.value.trim();
   if (email && email.includes("@")) {
-    alert("Thank you! You are subscribed to VasEntra's weekly Chinese word & cultural tip.");
+    alert(t("Thank you! You are subscribed to VasEntra's weekly Chinese word & cultural tip."));
     emailInput.value = "";
   } else {
-    alert("Please enter a valid email address.");
+    alert(t("Please enter a valid email address."));
   }
 }
 
@@ -908,7 +1005,6 @@ function handleNewsletter() {
 // ==========================================================================
 function initSite() {
   renderCourseCards();
-  renderLevel(1);
   renderVaultCards();
   loadSentenceChallenge(0);
   updateWotdDisplay();
@@ -930,6 +1026,8 @@ function initSite() {
   const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 40);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  initLanguage();
 
   if ("IntersectionObserver" in window) {
     document.documentElement.classList.add("js-reveal");
