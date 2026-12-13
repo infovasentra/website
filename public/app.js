@@ -541,7 +541,7 @@ function switchLabTab(tab) {
 }
 
 // ==========================================================================
-// 4. HSK 1 TO HSK 5 CURRICULUM ROADMAP
+// 4. COURSES: HSK 1 TO HSK 5, BUSINESS CHINESE, CORPORATE CHINESE
 // ==========================================================================
 const HSK_LEVELS = [
   {
@@ -628,6 +628,40 @@ const HSK_LEVELS = [
       "Introduction to Chinese literature and film"
     ],
     sampleSentence: "随着全球经济的发展，掌握中文已经成为一项重要的竞争优势。(Suízhe quánqiú jīngjì de fāzhǎn, zhǎngwò Zhōngwén yǐjīng chéngwéi yí xiàng zhòngyào de jìngzhēng yōushì.) — With global economic development, mastering Chinese has become a vital competitive edge."
+  },
+  {
+    level: "商",
+    name: "Business Chinese",
+    subtitle: "For professionals",
+    summary: "Use Mandarin confidently at work, from first emails to closing a deal.",
+    badges: ["500+ business words", "40 hrs"],
+    color: "#0E5A63",
+    cohort: "Myself",
+    curriculum: [
+      "Workplace vocabulary for trade, sourcing, and logistics",
+      "Business emails and WeChat messages",
+      "Meetings, phone calls, and introductions",
+      "Price negotiation, quotations, and orders",
+      "Visiting suppliers and trade fairs in China"
+    ],
+    sampleSentence: ""
+  },
+  {
+    level: "企",
+    name: "Corporate Chinese",
+    subtitle: "For company teams",
+    summary: "Tailored training that helps your team work smoothly with Chinese clients and partners.",
+    badges: ["Custom syllabus", "Online or on-site"],
+    color: "#6B1E3A",
+    cohort: "Corporate Team",
+    curriculum: [
+      "Chinese business culture and etiquette",
+      "Presentations and client communication",
+      "Formal letters, contracts, and correspondence",
+      "Hosting delegations and business dinners",
+      "Progress reports for HR and team leaders"
+    ],
+    sampleSentence: ""
   }
 ];
 
@@ -681,7 +715,7 @@ function renderCourseCards() {
   const grid = document.getElementById("courseGrid");
   if (!grid) return;
   const cards = HSK_LEVELS.map(d => `
-    <article class="course-card reveal" style="--c:${d.color}">
+    <article class="course-card reveal${d.cohort ? " course-special" : ""}" style="--c:${d.color}">
       <header class="course-head">
         <span class="course-num">${d.level}</span>
         <div><h3>${d.name}</h3><span>${d.subtitle}</span></div>
@@ -690,10 +724,9 @@ function renderCourseCards() {
         <p class="course-summary">${d.summary}</p>
         <ul>${d.curriculum.slice(0, 4).map(c => `<li>${c}</li>`).join("")}</ul>
         <div class="course-badges">
-          <span>${d.words.toLocaleString()} words</span>
-          <span>${d.hours} hrs</span>
+          ${(d.badges || [`${d.words.toLocaleString()} words`, `${d.hours} hrs`]).map(b => `<span>${b}</span>`).join("")}
         </div>
-        <button class="course-enrol" onclick="openDemoModalWithLevel('${d.name}')">Enrol in ${d.name} →</button>
+        <button class="course-enrol" onclick="${d.cohort ? `openDemoModalForCohort('${d.cohort}')` : `openDemoModalWithLevel('${d.name}')`}">Enrol in ${d.name} →</button>
       </div>
     </article>
   `).join("");
