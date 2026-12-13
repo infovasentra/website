@@ -448,7 +448,7 @@ const HSK_LEVELS = [
     summary: "Sound out Mandarin and handle simple everyday exchanges.",
     words: 150,
     hours: 40,
-    color: "#1D4ED8",
+    color: "#C8102E",
     curriculum: [
       "Pinyin, initials, finals, and the four tones",
       "Greetings, names, nationality, and family",
@@ -465,7 +465,7 @@ const HSK_LEVELS = [
     summary: "Communicate in simple, routine tasks on familiar topics.",
     words: 300,
     hours: 50,
-    color: "#D97706",
+    color: "#D35400",
     curriculum: [
       "Weather, health, and shopping",
       "Transport, travel, and booking",
@@ -482,7 +482,7 @@ const HSK_LEVELS = [
     summary: "Manage most travel, study, and work situations and read short texts.",
     words: 600,
     hours: 60,
-    color: "#059669",
+    color: "#138A72",
     curriculum: [
       "Describing people, places, and experiences",
       "Past experience and future plans",
@@ -533,7 +533,7 @@ const HSK_LEVELS = [
     summary: "Near-fluent comprehension and confident professional use.",
     words: 5000,
     hours: 90,
-    color: "#BE123C",
+    color: "#9D174D",
     curriculum: [
       "Authentic TV, radio, and news broadcasts",
       "Abstract and specialised topics",
@@ -591,6 +591,29 @@ function renderLevel(levelIndex) {
   `;
 }
 
+function renderCourseCards() {
+  const grid = document.getElementById("courseGrid");
+  if (!grid) return;
+  const cards = HSK_LEVELS.map(d => `
+    <article class="course-card reveal" style="--c:${d.color}">
+      <header class="course-head">
+        <span class="course-num">${d.level}</span>
+        <div><h3>${d.name}</h3><span>${d.subtitle}</span></div>
+      </header>
+      <div class="course-body">
+        <p class="course-summary">${d.summary}</p>
+        <ul>${d.curriculum.slice(0, 4).map(c => `<li>${c}</li>`).join("")}</ul>
+        <div class="course-badges">
+          <span>${d.words.toLocaleString()} words</span>
+          <span>${d.hours} hrs</span>
+        </div>
+        <button class="course-enrol" onclick="openDemoModalWithLevel('${d.name}')">Enrol in ${d.name} →</button>
+      </div>
+    </article>
+  `).join("");
+  grid.insertAdjacentHTML("afterbegin", cards);
+}
+
 function selectLevel(levelNum) {
   document.querySelectorAll(".level-tab").forEach(tab => {
     const tabNum = parseInt(tab.getAttribute("data-level"), 10);
@@ -637,6 +660,7 @@ let currentWotdIndex = 0;
 
 function updateWotdDisplay() {
   const item = WOTD_LIST[currentWotdIndex];
+  renderStrokeOrder(item.hanzi);
   document.getElementById("wotdHanzi").textContent = item.hanzi;
   document.getElementById("wotdPinyin").textContent = item.pinyin;
   document.getElementById("wotdMeaning").textContent = item.meaning;
@@ -651,6 +675,40 @@ function cycleWotd() {
 function playWotdAudio() {
   const item = WOTD_LIST[currentWotdIndex];
   speakMandarin(item.hanzi, item.pinyin);
+}
+
+// Stroke-order animation (Hanzi Writer, loaded from jsdelivr)
+let strokeWriters = [];
+function renderStrokeOrder(word) {
+  const board = document.getElementById("strokeBoard");
+  if (!board) return;
+  if (typeof HanziWriter === "undefined") {
+    board.innerHTML = `<span class="stroke-fallback">${word}</span>`;
+    strokeWriters = [];
+    return;
+  }
+  board.innerHTML = "";
+  strokeWriters = [...word].map(ch => {
+    const cell = document.createElement("div");
+    cell.className = "stroke-cell";
+    board.appendChild(cell);
+    return HanziWriter.create(cell, ch, {
+      width: 150, height: 150, padding: 8,
+      strokeColor: "#FFF8EC", radicalColor: "#F4B400", outlineColor: "rgba(255,255,255,0.14)",
+      strokeAnimationSpeed: 1.2, delayBetweenStrokes: 180, showCharacter: false
+    });
+  });
+  replayStrokes();
+}
+
+let strokeRun = 0;
+async function replayStrokes() {
+  const run = ++strokeRun;
+  strokeWriters.forEach(w => w.hideCharacter());
+  for (const w of strokeWriters) {
+    if (run !== strokeRun) return;
+    try { await w.animateCharacter(); } catch (e) { /* character data unavailable */ }
+  }
 }
 
 // ==========================================================================
@@ -687,6 +745,15 @@ function toggleFaq(btn) {
   if (!wasActive) {
     item.classList.add("active");
   }
+}
+
+function toggleMobileNav(force) {
+  const nav = document.getElementById("mainNav");
+  const btn = document.querySelector(".nav-toggle");
+  if (!nav) return;
+  const open = typeof force === "boolean" ? force : !nav.classList.contains("open");
+  nav.classList.toggle("open", open);
+  if (btn) btn.setAttribute("aria-expanded", String(open));
 }
 
 function scrollToSection(id) {
@@ -745,6 +812,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 function openDemoModal() {
+  toggleMobileNav(false);
   openModal("demoModal");
 }
 
@@ -838,7 +906,8 @@ function handleNewsletter() {
 // ==========================================================================
 // 9. INITIALIZATION
 // ==========================================================================
-document.addEventListener("DOMContentLoaded", () => {
+function initSite() {
+  renderCourseCards();
   renderLevel(1);
   renderVaultCards();
   loadSentenceChallenge(0);
@@ -854,4 +923,27 @@ document.addEventListener("DOMContentLoaded", () => {
       window.speechSynthesis.getVoices();
     };
   }
-});
+
+  document.querySelectorAll("#mainNav a").forEach(a => a.addEventListener("click", () => toggleMobileNav(false)));
+
+  const header = document.getElementById("siteHeader");
+  const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 40);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-reveal");
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initSite);
+} else {
+  initSite();
+}
