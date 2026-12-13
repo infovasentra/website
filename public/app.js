@@ -4,8 +4,8 @@
  * - Interactive Study Lab: Level-Wise Vocabulary Vault with Native Audio
  * - Sentence Formation Studio: Word Block Assembly with Instant Verification & Grammar Insights
  * - Speech Synthesis Lab (Web Speech API + Web Audio Fallback)
- * - Word of the Day Rotation & Audio
- * - Multilingual Switcher (EN, HI, ZH)
+ * - Five Words of the Day (new set daily at 11:59 PM) & Audio
+ * - Multilingual Switcher (EN, ZH)
  * - FAQ Accordion
  * - Direct WhatsApp Lead Routing (+91 99035 44047)
  */
@@ -193,38 +193,119 @@ const VAULT_DATABASE = [
 
 let activeVaultLevel = "HSK 1";
 let vaultSearchQuery = "";
+let vaultCumulative = true;   // HSK 2 / HSK 3 include the words of earlier levels
+let vaultDeck = [];
+let vaultIndex = 0;
+let vaultFlipped = false;
+const VAULT_ORDER = ["HSK 1", "HSK 2", "HSK 3"];
+
+// Curated example sentences, matched to deck words by hanzi
+const VAULT_EXAMPLES = {};
+VAULT_DATABASE.forEach(w => { VAULT_EXAMPLES[w.hanzi] = w.example; });
+
+function vaultSourceWords(level) {
+  const decks = window.VOCAB_DECKS || {};
+  if (!decks[level]) {
+    return VAULT_DATABASE.filter(w => w.level === level)
+      .map(w => ({ h: w.hanzi, p: w.pinyin, m: w.meaning, x: w.example, lv: level }));
+  }
+  let levels = [level];
+  if (vaultCumulative && VAULT_ORDER.includes(level)) {
+    levels = VAULT_ORDER.slice(0, VAULT_ORDER.indexOf(level) + 1);
+  }
+  return levels.flatMap(lv => decks[lv].map(w => ({ ...w, lv, x: w.x || VAULT_EXAMPLES[w.h] })));
+}
+
+function buildVaultDeck() {
+  const q = vaultSearchQuery.toLowerCase();
+  vaultDeck = vaultSourceWords(activeVaultLevel).filter(w => !q ||
+    w.h.includes(vaultSearchQuery) ||
+    w.p.toLowerCase().includes(q) ||
+    w.p.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().includes(q) ||
+    w.m.toLowerCase().includes(q));
+  vaultIndex = 0;
+  vaultFlipped = false;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
 
 function renderVaultCards() {
-  const container = document.getElementById("vaultWordsGrid");
-  if (!container) return;
+  const stage = document.getElementById("vaultStage");
+  if (!stage) return;
+  const scope = document.getElementById("vaultScope");
+  if (scope) scope.hidden = !VAULT_ORDER.includes(activeVaultLevel) || activeVaultLevel === "HSK 1";
 
-  const filtered = VAULT_DATABASE.filter(item => {
-    const matchesLevel = activeVaultLevel === "All" || item.level === activeVaultLevel;
-    const matchesQuery = !vaultSearchQuery || 
-      item.hanzi.includes(vaultSearchQuery) || 
-      item.pinyin.toLowerCase().includes(vaultSearchQuery.toLowerCase()) || 
-      item.meaning.toLowerCase().includes(vaultSearchQuery.toLowerCase());
-    return matchesLevel && matchesQuery;
-  });
-
-  if (filtered.length === 0) {
-    container.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:32px; color:#64748B;">No vocabulary words found matching "${vaultSearchQuery}".</div>`;
+  if (vaultDeck.length === 0) {
+    stage.innerHTML = `<div class="flash-empty">No vocabulary words found matching "${escapeHtml(vaultSearchQuery)}".</div>`;
+    updateVaultMeta();
     return;
   }
+  const w = vaultDeck[vaultIndex];
+  const isPhrase = /[a-z?！？。]/i.test(w.h) || w.h.length > 4;
+  const tag = w.c ? (currentLang === "zh" ? w.cz : w.c) : w.lv;
+  stage.innerHTML = `
+    <div class="vcard${vaultFlipped ? " flipped" : ""}" id="vcard" role="button" tabindex="0"
+         aria-label="Flashcard: press to turn over" onclick="flipVaultCard()" onkeydown="if(event.key==='Enter'){event.preventDefault();flipVaultCard();}">
+      <div class="flash-inner">
+        <div class="flash-face flash-front">
+          <span class="flash-tag">${escapeHtml(tag)}</span>
+          <span class="flash-hanzi${isPhrase ? " is-phrase" : ""}" translate="no">${escapeHtml(w.h)}</span>
+          <span class="flash-hint">Tap the card to see pinyin and meaning</span>
+        </div>
+        <div class="flash-face flash-back">
+          <span class="flash-tag">${escapeHtml(tag)}</span>
+          <span class="flash-hanzi-sm" translate="no">${escapeHtml(w.h)}</span>
+          <span class="flash-pinyin" translate="no">${escapeHtml(w.p)}</span>
+          <span class="flash-meaning" data-no-i18n>${escapeHtml(w.m)}</span>
+          ${w.x ? `<p class="flash-example"><strong>Example</strong> ${escapeHtml(w.x)}</p>` : ""}
+        </div>
+      </div>
+    </div>`;
+  updateVaultMeta();
+}
 
-  container.innerHTML = filtered.map(item => `
-    <div class="vault-word-card" onclick="speakMandarin('${item.hanzi}', '${item.pinyin}')" title="Click to hear pronunciation">
-      <div class="word-card-top">
-        <span class="word-hanzi">${item.hanzi}</span>
-        <button class="btn-card-audio" onclick="event.stopPropagation(); speakMandarin('${item.hanzi}', '${item.pinyin}')" aria-label="Listen">🔊</button>
-      </div>
-      <span class="word-pinyin">${item.pinyin}</span>
-      <span class="word-meaning">${item.meaning}</span>
-      <div class="word-example">
-        <strong>Example:</strong> ${item.example}
-      </div>
-    </div>
-  `).join("");
+function updateVaultMeta() {
+  const total = vaultDeck.length;
+  const counter = document.getElementById("vaultCounter");
+  const bar = document.getElementById("vaultProgress");
+  const count = document.getElementById("vaultDeckCount");
+  if (counter) counter.textContent = total ? `${vaultIndex + 1} / ${total}` : "0 / 0";
+  if (bar) bar.style.width = total ? `${((vaultIndex + 1) / total) * 100}%` : "0%";
+  if (count) {
+    const n = total.toLocaleString();
+    count.textContent = vaultSearchQuery ? `${n} matching words` : `${n} words in this deck`;
+  }
+  document.querySelectorAll(".flash-nav").forEach(b => { b.disabled = total < 2; });
+}
+
+function flipVaultCard() {
+  vaultFlipped = !vaultFlipped;
+  const card = document.getElementById("vcard");
+  if (card) card.classList.toggle("flipped", vaultFlipped);
+}
+
+function moveVaultCard(step) {
+  if (!vaultDeck.length) return;
+  vaultIndex = (vaultIndex + step + vaultDeck.length) % vaultDeck.length;
+  vaultFlipped = false;
+  renderVaultCards();
+}
+
+function shuffleVaultDeck() {
+  for (let i = vaultDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [vaultDeck[i], vaultDeck[j]] = [vaultDeck[j], vaultDeck[i]];
+  }
+  vaultIndex = 0;
+  vaultFlipped = false;
+  renderVaultCards();
+}
+
+function speakVaultCard() {
+  const w = vaultDeck[vaultIndex];
+  if (w) speakMandarin(w.h, w.p);
 }
 
 function filterVaultLevel(level) {
@@ -232,12 +313,34 @@ function filterVaultLevel(level) {
   document.querySelectorAll(".vault-btn").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-vlevel") === level);
   });
+  buildVaultDeck();
+  renderVaultCards();
+}
+
+function setVaultScope(cumulative) {
+  vaultCumulative = cumulative;
+  document.querySelectorAll(".scope-btn").forEach(b => b.classList.toggle("active", (b.dataset.scope === "all") === cumulative));
+  buildVaultDeck();
   renderVaultCards();
 }
 
 function handleVaultSearch(e) {
   vaultSearchQuery = e.target.value.trim();
+  buildVaultDeck();
   renderVaultCards();
+}
+
+function initVaultKeys() {
+  document.addEventListener("keydown", e => {
+    const panel = document.getElementById("labWordsPanel");
+    if (!panel || !panel.classList.contains("active")) return;
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
+    const r = panel.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    if (e.key === "ArrowRight") { moveVaultCard(1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { moveVaultCard(-1); e.preventDefault(); }
+    else if (e.key === " " && document.activeElement?.id !== "vcard" && document.activeElement?.tagName !== "BUTTON") { flipVaultCard(); e.preventDefault(); }
+  });
 }
 
 // ==========================================================================
@@ -438,7 +541,7 @@ function switchLabTab(tab) {
 }
 
 // ==========================================================================
-// 4. HSK 1 TO HSK 6 CURRICULUM ROADMAP
+// 4. HSK 1 TO HSK 5 CURRICULUM ROADMAP
 // ==========================================================================
 const HSK_LEVELS = [
   {
@@ -525,23 +628,6 @@ const HSK_LEVELS = [
       "Introduction to Chinese literature and film"
     ],
     sampleSentence: "随着全球经济的发展，掌握中文已经成为一项重要的竞争优势。(Suízhe quánqiú jīngjì de fāzhǎn, zhǎngwò Zhōngwén yǐjīng chéngwéi yí xiàng zhòngyào de jìngzhēng yōushì.) — With global economic development, mastering Chinese has become a vital competitive edge."
-  },
-  {
-    level: 6,
-    name: "HSK 6",
-    subtitle: "Advanced",
-    summary: "Near-fluent comprehension and confident professional use.",
-    words: 5000,
-    hours: 90,
-    color: "#9D174D",
-    curriculum: [
-      "Authentic TV, radio, and news broadcasts",
-      "Abstract and specialised topics",
-      "Summarising long texts and recordings",
-      "Negotiation, interviews, and presentations",
-      "Full HSK 6 mock tests and evaluation"
-    ],
-    sampleSentence: "在国际跨国合作与商业谈判中，深刻理解彼此的文化底蕴与商业礼仪是达成双赢的关键。(Zài guójì kuàguó hézuò yǔ shāngyè tánpàn zhōng, shēnkè lǐjiě bǐcǐ de wénhuà dǐyùn yǔ shāngyè lǐyí shì dáchéng shuāngyíng de guānjiàn.) — In cross-border trade negotiations, deeply understanding cultural nuances is key to win-win success."
   }
 ];
 
@@ -627,54 +713,126 @@ function selectLevel(levelNum) {
 }
 
 // ==========================================================================
-// 5. WORD OF THE DAY ROTATION
+// 5. FIVE WORDS OF THE DAY (new set every night at 11:59 PM)
 // ==========================================================================
-const WOTD_LIST = [
-  {
-    hanzi: "朋友",
-    pinyin: "péngyou",
-    meaning: "Friend / Companion",
-    sentence: "我们都是好朋友。(Wǒmen dōu shì hǎo péngyou.) — We are all good friends."
-  },
-  {
-    hanzi: "合作",
-    pinyin: "hézuò",
-    meaning: "Cooperation / To collaborate",
-    sentence: "期待与您的友好合作。(Qīdài yǔ nín de yǒuhǎo hézuò.) — Looking forward to friendly collaboration with you."
-  },
-  {
-    hanzi: "机会",
-    pinyin: "jīhuì",
-    meaning: "Opportunity / Chance",
-    sentence: "这是一个巨大的商业机会。(Zhè shì yí gè jùdà de shāngyè jīhuì.) — This is a huge business opportunity."
-  },
-  {
-    hanzi: "发展",
-    pinyin: "fāzhǎn",
-    meaning: "Development / Growth",
-    sentence: "印中两国具有广阔的发展前景。(Yìn-Zhōng liǎng guó jùyǒu guǎngkuò de fāzhǎn qiánjǐng.) — India and China share broad development prospects."
-  }
-];
-
+// Five new words every day. The set changes at 11:59 PM local time and is the same
+// for every visitor on a given day. Words do not repeat until the whole pool has been shown.
+const WOTD_PER_DAY = 5;
+const WOTD_SWITCH_MINUTES = 23 * 60 + 59;   // 11:59 PM
+let WOTD_LIST = [];
 let currentWotdIndex = 0;
+let wotdDayKey = null;
+
+function wotdPool() {
+  const decks = window.VOCAB_DECKS;
+  if (!decks) {
+    return VAULT_DATABASE.filter(w => w.hanzi.length <= 3)
+      .map(w => ({ h: w.hanzi, p: w.pinyin, m: w.meaning, x: w.example, lv: w.level }));
+  }
+  return ["HSK 1", "HSK 2", "HSK 3", "Business"]
+    .flatMap(lv => decks[lv].map(w => ({ ...w, lv, x: w.x || VAULT_EXAMPLES[w.h] })))
+    .filter(w => /^[一-鿿]{1,3}$/.test(w.h))
+    .filter((w, i, all) => all.findIndex(o => o.h === w.h) === i);   // each word only once
+}
+
+// Day number that rolls over at 11:59 PM local time
+function wotdDayNumber(now = new Date()) {
+  const shifted = new Date(now.getTime() + (24 * 60 - WOTD_SWITCH_MINUTES) * 60000);
+  return Math.floor(Date.UTC(shifted.getFullYear(), shifted.getMonth(), shifted.getDate()) / 86400000);
+}
+
+function seededShuffle(list, seed) {
+  const a = list.slice();
+  let s = (seed * 2654435761) >>> 0 || 1;
+  const rand = () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickWordsForDay(day) {
+  const pool = wotdPool();
+  const perCycle = Math.floor(pool.length / WOTD_PER_DAY);
+  const cycle = Math.floor(day / perCycle);
+  const order = seededShuffle(pool, cycle + 1);
+  const start = (day % perCycle) * WOTD_PER_DAY;
+  return order.slice(start, start + WOTD_PER_DAY);
+}
+
+function loadTodaysWords(force) {
+  const day = wotdDayNumber();
+  if (!force && day === wotdDayKey) return;
+  wotdDayKey = day;
+  WOTD_LIST = pickWordsForDay(day);
+  currentWotdIndex = 0;
+  renderWotdDots();
+  updateWotdDisplay();
+}
+
+function renderWotdDots() {
+  const dots = document.getElementById("wotdDots");
+  if (!dots) return;
+  dots.innerHTML = WOTD_LIST.map((w, i) =>
+    `<button class="wotd-dot" onclick="showWotd(${i})" aria-label="Word ${i + 1}" translate="no">${escapeHtml(w.h)}</button>`).join("");
+}
 
 function updateWotdDisplay() {
   const item = WOTD_LIST[currentWotdIndex];
-  renderStrokeOrder(item.hanzi);
-  document.getElementById("wotdHanzi").textContent = item.hanzi;
-  document.getElementById("wotdPinyin").textContent = item.pinyin;
-  document.getElementById("wotdMeaning").textContent = item.meaning;
-  document.getElementById("wotdSentence").textContent = item.sentence;
+  if (!item) return;
+  renderStrokeOrder(item.h);
+  document.getElementById("wotdHanzi").textContent = item.h;
+  document.getElementById("wotdPinyin").textContent = item.p;
+  document.getElementById("wotdMeaning").textContent = item.m;
+  const sentence = document.getElementById("wotdSentence");
+  sentence.textContent = item.x || "";
+  sentence.hidden = !item.x;
+  const step = document.getElementById("wotdStep");
+  if (step) step.textContent = `Word ${currentWotdIndex + 1} of ${WOTD_LIST.length}`;
+  const level = document.getElementById("wotdLevel");
+  if (level) level.textContent = item.c ? `Business Chinese` : item.lv;
+  document.querySelectorAll(".wotd-dot").forEach((d, i) => d.classList.toggle("active", i === currentWotdIndex));
 }
 
-function cycleWotd() {
-  currentWotdIndex = (currentWotdIndex + 1) % WOTD_LIST.length;
+function showWotd(i) {
+  currentWotdIndex = i;
+  updateWotdDisplay();
+}
+
+function cycleWotd(step = 1) {
+  if (!WOTD_LIST.length) return;
+  currentWotdIndex = (currentWotdIndex + step + WOTD_LIST.length) % WOTD_LIST.length;
   updateWotdDisplay();
 }
 
 function playWotdAudio() {
   const item = WOTD_LIST[currentWotdIndex];
-  speakMandarin(item.hanzi, item.pinyin);
+  if (item) speakMandarin(item.h, item.p);
+}
+
+function nextWotdSwitch(now = new Date()) {
+  const next = new Date(now);
+  next.setHours(23, 59, 0, 0);
+  if (next <= now) next.setDate(next.getDate() + 1);
+  return next;
+}
+
+function tickWotdCountdown() {
+  const now = new Date();
+  loadTodaysWords(false);
+  const el = document.getElementById("wotdCountdown");
+  if (!el) return;
+  const ms = nextWotdSwitch(now) - now;
+  const s = Math.floor(ms / 1000);
+  const pad = n => String(n).padStart(2, "0");
+  el.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+}
+
+function initWordsOfTheDay() {
+  loadTodaysWords(true);
+  tickWotdCountdown();
+  setInterval(tickWotdCountdown, 1000);
 }
 
 // Stroke-order animation (Hanzi Writer, loaded from jsdelivr)
@@ -688,12 +846,17 @@ function renderStrokeOrder(word) {
     return;
   }
   board.innerHTML = "";
-  strokeWriters = [...word].map(ch => {
+  const chars = [...word];
+  const small = window.innerWidth < 720;
+  const size = chars.length > 2 ? (small ? 92 : 128) : (small ? 120 : 150);
+  strokeWriters = chars.map(ch => {
     const cell = document.createElement("div");
     cell.className = "stroke-cell";
+    cell.style.width = cell.style.height = size + "px";
+    cell.style.backgroundSize = `100% ${size / 2}px, ${size / 2}px 100%, 100% 100%, 100% 100%`;
     board.appendChild(cell);
     return HanziWriter.create(cell, ch, {
-      width: 150, height: 150, padding: 8,
+      width: size, height: size, padding: 8,
       strokeColor: "#FFF8EC", radicalColor: "#F4B400", outlineColor: "rgba(255,255,255,0.14)",
       strokeAnimationSpeed: 1.2, delayBetweenStrokes: 180, showCharacter: false
     });
@@ -717,7 +880,7 @@ async function replayStrokes() {
 function speakMandarin(hanzi, pinyin) {
   event?.currentTarget?.classList.add("playing");
   setTimeout(() => {
-    document.querySelectorAll(".tone-card, .vault-word-card").forEach(c => c.classList.remove("playing"));
+    document.querySelectorAll(".tone-card").forEach(c => c.classList.remove("playing"));
   }, 700);
 
   if ('speechSynthesis' in window) {
@@ -773,7 +936,7 @@ let currentLang = "en";
 const I18N_ORIGINALS = new WeakMap();   // text node -> original English
 const I18N_APPLIED = new WeakMap();     // text node -> text we wrote
 const I18N_ATTRS = ["placeholder", "aria-label", "title"];
-const I18N_SKIP = "script, style, noscript";
+const I18N_SKIP = "script, style, noscript, [data-no-i18n]";
 let i18nObserver = null;
 
 function translateString(text) {
@@ -860,6 +1023,8 @@ function setLanguage(lang) {
     });
     i18nObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
+
+  if (typeof renderVaultCards === "function" && vaultDeck.length) renderVaultCards();
 
   try { localStorage.setItem("vasentra-lang", currentLang); } catch (e) { /* storage unavailable */ }
 }
@@ -1005,9 +1170,11 @@ function handleNewsletter() {
 // ==========================================================================
 function initSite() {
   renderCourseCards();
+  buildVaultDeck();
   renderVaultCards();
+  initVaultKeys();
   loadSentenceChallenge(0);
-  updateWotdDisplay();
+  initWordsOfTheDay();
 
   const yearEl = document.getElementById("year");
   if (yearEl) {
