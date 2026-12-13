@@ -631,35 +631,18 @@ const HSK_LEVELS = [
   },
   {
     level: "商",
-    name: "Business Chinese",
-    subtitle: "For professionals",
-    summary: "Use Mandarin confidently at work, from first emails to closing a deal.",
-    badges: ["500+ business words", "40 hrs"],
+    name: "Business & Corporate Chinese",
+    subtitle: "For professionals and company teams",
+    summary: "Practical Mandarin for work, from first emails and meetings to negotiations and client visits.",
+    badges: ["500+ business words", "Online or on-site"],
     color: "#0E5A63",
     cohort: "Myself",
     curriculum: [
       "Workplace vocabulary for trade, sourcing, and logistics",
-      "Business emails and WeChat messages",
-      "Meetings, phone calls, and introductions",
+      "Business emails, WeChat, and formal correspondence",
+      "Meetings, presentations, and client communication",
       "Price negotiation, quotations, and orders",
-      "Visiting suppliers and trade fairs in China"
-    ],
-    sampleSentence: ""
-  },
-  {
-    level: "企",
-    name: "Corporate Chinese",
-    subtitle: "For company teams",
-    summary: "Tailored training that helps your team work smoothly with Chinese clients and partners.",
-    badges: ["Custom syllabus", "Online or on-site"],
-    color: "#6B1E3A",
-    cohort: "Corporate Team",
-    curriculum: [
-      "Chinese business culture and etiquette",
-      "Presentations and client communication",
-      "Formal letters, contracts, and correspondence",
-      "Hosting delegations and business dinners",
-      "Progress reports for HR and team leaders"
+      "Chinese business culture and etiquette"
     ],
     sampleSentence: ""
   }
