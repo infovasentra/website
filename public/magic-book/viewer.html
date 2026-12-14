@@ -160,6 +160,48 @@ body{display:flex;flex-direction:column}
   background:#0a1526;
   border-top:1px solid rgba(255,255,255,.04);
 }
+
+/* ── Phone bottom bar (single-page mode only) ─────────────────────────────── */
+.mbar{display:none}
+.hint-touch{display:none}
+
+/* ── PHONES & PORTRAIT TABLETS: one page at a time, bigger controls ───────── */
+body.single .spine{display:none}
+body.single #rightPg{display:none}
+body.single .nav-side{display:none}
+body.single .spread{box-shadow:0 10px 30px rgba(0,0,0,.6)}
+body.single #spreadWrap{margin:8px auto}
+body.single .toolbar{flex-wrap:wrap;gap:8px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
+body.single .toolbar .logo{flex:1 1 100%;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.single .toolbar .tsep,
+body.single .toolbar #prevBtn,
+body.single .toolbar #nextBtn,
+body.single .toolbar #pgInfo,
+body.single .toolbar .spacer{display:none}
+body.single .zoom-wrap{padding:2px 6px;border-radius:10px}
+body.single .zbtn{font-size:1.3rem;min-width:40px;min-height:36px}
+body.single .zlevel{font-size:.8rem;min-width:44px}
+body.single .jump-sel{flex:1;max-width:none;min-height:40px;font-size:.9rem;padding:6px 10px;border-radius:10px}
+body.single .mbar{
+  display:flex;flex-shrink:0;align-items:center;gap:10px;
+  padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));
+  background:#0a1526;border-top:1px solid rgba(201,162,39,.2);
+}
+.mbtn{flex:1;min-height:46px;border-radius:12px;border:1px solid rgba(201,162,39,.45);background:rgba(201,162,39,.08);
+  color:#e9c44c;font:600 1rem 'Poppins',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mbtn:active{background:rgba(201,162,39,.25)}
+.mbtn:disabled{opacity:.25}
+.mpg{min-width:84px;text-align:center;color:#cfd6e4;font-size:.85rem;white-space:nowrap}
+body.single .hint-bar{font-size:.72rem;color:#6d7d96;padding:5px 8px}
+body.single .hint-desk{display:none}
+body.single .hint-touch{display:inline}
+
+/* Bigger, easier-to-tap audio buttons on touch screens (visible dot stays small, tap area is larger) */
+@media (pointer:coarse){
+  .ob{min-width:20px}
+  .ob::after{content:'';position:absolute;inset:-9px;border-radius:50%}
+  .ob:hover{transform:translate(-50%,-50%)}
+}
 </style>
 </head>
 <body>
@@ -210,7 +252,14 @@ body{display:flex;flex-direction:column}
 </div>
 
 <!-- ── HINT BAR ───────────────────────────────────────────────────────────── -->
-<div class="hint-bar">← → keys to flip pages &nbsp;·&nbsp; + / − to zoom &nbsp;·&nbsp; zoom in then tap ▶ for audio</div>
+<div class="hint-bar"><span class="hint-desk">← → keys to flip pages &nbsp;·&nbsp; + / − to zoom &nbsp;·&nbsp; zoom in then tap ▶ for audio</span><span class="hint-touch">Swipe to turn the page &nbsp;·&nbsp; tap ▶ to hear it</span></div>
+
+<!-- ── PHONE BOTTOM BAR (shown in single-page mode) ───────────────────────── -->
+<div class="mbar">
+  <button class="mbtn" id="mPrev" onclick="go(-1)">‹ Prev</button>
+  <span class="mpg" id="mInfo">Cover</span>
+  <button class="mbtn" id="mNext" onclick="go(1)">Next ›</button>
+</div>
 
 <script src="/site-config.js"></script>
 <script src="/access/access.js"></script>
@@ -241,8 +290,17 @@ let BOOK = null, overlays = {}, BOOK_DIR = '';
 // those with the same parity as printedPageOffset+1.
 let TOTAL = 0;
 const spreads = [];
+// Phones and portrait screens show one page at a time.
+let SINGLE = false;
+function wantSingle() {
+  return window.innerWidth < 700 || window.innerWidth / window.innerHeight < 0.75;
+}
 function buildSpreads() {
   spreads.length = 0;
+  if (SINGLE) {
+    for (let p = 1; p <= TOTAL; p++) spreads.push([p, 0]);
+    return;
+  }
   spreads.push([0,1]);
   const rightParity = ((BOOK.printedPageOffset || 0) + 1) % 2;
   let p = 2;
@@ -250,6 +308,7 @@ function buildSpreads() {
   for (; p <= TOTAL; p += 2) spreads.push([p, p+1<=TOTAL ? p+1 : 0]);
 }
 function spreadOf(pdfPage) {
+  if (SINGLE) return Math.max(0, Math.min(spreads.length - 1, pdfPage - 1));
   const i = spreads.findIndex(([l, r]) => l === pdfPage || r === pdfPage);
   return i < 0 ? 0 : i;
 }
@@ -308,9 +367,10 @@ function applyZoom() {
   const sp   = document.getElementById('spread');
   const sc   = document.getElementById('spreadScroller');
   const wrap = document.getElementById('spreadWrap');
-  const RATIO = BOOK.pageHeight / (2 * BOOK.pageWidth);
-  const availW = sc.clientWidth - 24, availH = sc.clientHeight - 24;
-  const baseW = Math.max(300, Math.min(availW, availH / RATIO));
+  const RATIO = BOOK.pageHeight / ((SINGLE ? 1 : 2) * BOOK.pageWidth);
+  const pad = SINGLE ? 16 : 24;
+  const availW = sc.clientWidth - pad, availH = sc.clientHeight - pad;
+  const baseW = Math.max(SINGLE ? 200 : 300, Math.min(availW, availH / RATIO));
   sp.style.width = baseW + 'px';
   // a taller page (e.g. a cover) can make the spread taller than the book ratio
   const baseH = Math.max(baseW * RATIO, sp.offsetHeight);
@@ -335,19 +395,25 @@ function render(animate) {
   if (curUtter) { speechSynthesis.cancel(); curUtter = null; }
   const [lp, rp] = spreads[cur];
   renderPage(document.getElementById('leftPg'),  lp);
-  renderPage(document.getElementById('rightPg'), rp);
+  if (SINGLE) document.getElementById('rightPg').innerHTML = '';
+  else renderPage(document.getElementById('rightPg'), rp);
   preloadSpread(cur + 1);
 
   document.getElementById('prevBtn').disabled = cur===0;
   document.getElementById('nextBtn').disabled = cur===spreads.length-1;
   document.getElementById('navL').disabled    = cur===0;
   document.getElementById('navR').disabled    = cur===spreads.length-1;
+  document.getElementById('mPrev').disabled   = cur===0;
+  document.getElementById('mNext').disabled   = cur===spreads.length-1;
 
   const off = BOOK.printedPageOffset || 0;
   const bL = lp>off ? String(lp-off).padStart(3,'0') : null;
   const bR = rp&&rp>off ? String(rp-off).padStart(3,'0') : null;
-  document.getElementById('pgInfo').textContent =
-    cur===0 ? 'Cover' : (bL&&bR) ? `p.${bL} – ${bR}` : (bL||bR) ? `p.${bL||bR}` : `PDF ${[lp,rp].filter(Boolean).join(' – ')}`;
+  const info = SINGLE
+    ? (lp===1 ? 'Cover' : bL ? `Page ${lp-off}` : `${lp} / ${TOTAL}`)
+    : cur===0 ? 'Cover' : (bL&&bR) ? `p.${bL} – ${bR}` : (bL||bR) ? `p.${bL||bR}` : `PDF ${[lp,rp].filter(Boolean).join(' – ')}`;
+  document.getElementById('pgInfo').textContent = info;
+  document.getElementById('mInfo').textContent = info;
 
   // Fade animation
   const sp = document.getElementById('spread');
@@ -396,6 +462,9 @@ const sc = document.getElementById('spreadScroller');
 sc.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;ty0=e.touches[0].clientY;},{passive:true});
 sc.addEventListener('touchend',e=>{
   if(zoom>1.05) return;
+  // pinch-zoomed by the browser, or a two-finger gesture: let the reader pan instead
+  if(window.visualViewport&&visualViewport.scale>1.05) return;
+  if(e.touches.length>0) return;
   const dx=e.changedTouches[0].clientX-tx0;
   const dy=e.changedTouches[0].clientY-ty0;
   if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>50) go(dx<0?1:-1);
@@ -403,14 +472,30 @@ sc.addEventListener('touchend',e=>{
 
 // ── Click: left pg = back, right pg = forward (only at zoom=1) ───────────────
 document.getElementById('leftPg').addEventListener('click', e=>{
-  if(!e.target.closest('.ob')&&zoom<1.1) go(-1);
+  if(e.target.closest('.ob')||zoom>=1.1) return;
+  if(!SINGLE) { go(-1); return; }
+  const r=e.currentTarget.getBoundingClientRect(), x=(e.clientX-r.left)/r.width;
+  if(x<0.18) go(-1); else if(x>0.82) go(1);
 });
 document.getElementById('rightPg').addEventListener('click', e=>{
   if(!e.target.closest('.ob')&&zoom<1.1) go(1);
 });
 
 // ── Reapply zoom on window resize ────────────────────────────────────────────
-window.addEventListener('resize', ()=>{ if (BOOK) applyZoom(); }, {passive:true});
+window.addEventListener('resize', ()=>{
+  if (!BOOK) return;
+  if (wantSingle() !== SINGLE) {
+    const page = spreads[cur][0] || spreads[cur][1] || 1;
+    setMode(wantSingle());
+    cur = spreadOf(page);
+    render(false);
+  } else applyZoom();
+}, {passive:true});
+function setMode(single) {
+  SINGLE = single;
+  document.body.classList.toggle('single', SINGLE);
+  buildSpreads();
+}
 
 // ── Init: access check, then load the chosen book ────────────────────────────
 function showBookMessage(html) {
@@ -432,7 +517,7 @@ function startBook() {
     BOOK = window.MAGIC_BOOK;
     overlays = BOOK.overlays || {};
     TOTAL = BOOK.totalPages;
-    buildSpreads();
+    setMode(wantSingle());
     document.title = `${BOOK.title} · Magic Book · VasEntra Languages`;
     document.getElementById('bookTitle').textContent = '· ' + BOOK.title;
     const sel = document.getElementById('jumpSel');
