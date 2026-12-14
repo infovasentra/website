@@ -60,7 +60,7 @@
         body: JSON.stringify({ action: 'request', name: rec.name, email: rec.email, feature: rec.feature, page: location.href }),
       });
       var data = await res.json().catch(function () { return {}; });
-      return res.ok && data.ok !== false;
+      return res.ok && data.ok === true;
     } catch (e) {
       return false;
     }
