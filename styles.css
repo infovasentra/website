@@ -695,3 +695,16 @@ textarea.form-input { resize: vertical; }
   .dock-wa { background: #E7F6EC; color: #128C4B; }
   .dock-demo { background: var(--gold); color: var(--navy); }
 }
+
+/* small phones: keep the hero tag on one tidy line */
+@media (max-width: 420px) {
+  .eyebrow-pill { font-size: 10.5px; letter-spacing: .06em; padding: 7px 12px; }
+}
+
+/* phones: the open menu scrolls on its own and clears the bottom call/WhatsApp bar */
+@media (max-width: 1240px) {
+  .main-nav.open { max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 720px) {
+  .main-nav.open { padding-bottom: 90px; }
+}
