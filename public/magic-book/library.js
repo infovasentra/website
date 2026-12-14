@@ -15,7 +15,7 @@ window.MAGIC_BOOK_LIBRARY = [
       { id: 'classic-1',  title: 'HSK 1',  zh: 'HSK标准教程 1',  status: 'live', color: '#EC6B6B' },
       { id: 'classic-2',  title: 'HSK 2',  zh: 'HSK标准教程 2',  status: 'live', color: '#F0A35E' },
       { id: 'classic-3',  title: 'HSK 3',  zh: 'HSK标准教程 3',  status: 'live', color: '#5CC2A6' },
-      { id: 'classic-4a', title: 'HSK 4A', zh: 'HSK标准教程 4上', status: 'soon', color: '#5B8DEF' },
+      { id: 'classic-4a', title: 'HSK 4A', zh: 'HSK标准教程 4上', status: 'live', color: '#5B8DEF' },
       { id: 'classic-4b', title: 'HSK 4B', zh: 'HSK标准教程 4下', status: 'live', color: '#A88BEB' },
     ],
   },
