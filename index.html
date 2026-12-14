@@ -2,1196 +2,815 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>VasEntra — Chinese Language Training • Interactive Study Lab • Translation • Study in China</title>
-  <meta name="description" content="VasEntra: Master Mandarin Chinese with interactive level-wise vocabulary, sentence formation practice, HSK 1-6 courses, certified interpretation, translation, and Study in China scholarship guidance.">
-  <meta name="theme-color" content="#0F172A">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VasEntra Languages | Learn Mandarin Chinese, HSK 1 to 5, Study in China, Translation</title>
+  <meta name="description" content="VasEntra Languages: learn Mandarin Chinese step by step from HSK 1 to HSK 5, practise with a free interactive study lab, get Study in China admission guidance, and hire professional interpreters and translators.">
+  <meta name="theme-color" content="#1B1F3B">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 
-  <!-- Ambient Glass Background Orbs -->
-  <div class="glass-bg-mesh">
-    <div class="mesh-orb orb-1"></div>
-    <div class="mesh-orb orb-2"></div>
-    <div class="mesh-orb orb-3"></div>
-    <div class="mesh-orb orb-4"></div>
-    <div class="mesh-orb orb-5"></div>
-    <div class="mesh-orb orb-6"></div>
+  <!-- SVG sprite: logo + icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="vlogo" viewBox="0 0 100 100">
+      <g fill="none" stroke-width="7">
+        <path d="M 69.02 32.77 A 26 26 0 0 1 75.98 49.59" stroke="#EC6B6B"/>
+        <path d="M 75.98 51.41 A 26 26 0 0 1 68.70 68.56" stroke="#5B8DEF"/>
+        <path d="M 67.40 69.82 A 26 26 0 0 1 50.91 76.48" stroke="#5CC2A6"/>
+        <path d="M 49.09 76.48 A 26 26 0 0 1 32.60 69.82" stroke="#A88BEB"/>
+        <path d="M 31.30 68.56 A 26 26 0 0 1 24.02 51.41" stroke="#F0A35E"/>
+        <path d="M 24.02 49.59 A 26 26 0 0 1 30.98 32.77" stroke="#E07BB5"/>
+      </g>
+      <path d="M 35 23.5 L 50 67 L 65 23.5" fill="none" stroke="#FFF8EC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="50" cy="39.5" r="4.4" fill="#F4B400"/>
+    </symbol>
+    <symbol id="vring" viewBox="0 0 100 100">
+      <g fill="none" stroke-width="5">
+        <path d="M 69.02 32.77 A 26 26 0 0 1 75.98 49.59" stroke="#EC6B6B"/>
+        <path d="M 75.98 51.41 A 26 26 0 0 1 68.70 68.56" stroke="#5B8DEF"/>
+        <path d="M 67.40 69.82 A 26 26 0 0 1 50.91 76.48" stroke="#5CC2A6"/>
+        <path d="M 49.09 76.48 A 26 26 0 0 1 32.60 69.82" stroke="#A88BEB"/>
+        <path d="M 31.30 68.56 A 26 26 0 0 1 24.02 51.41" stroke="#F0A35E"/>
+        <path d="M 24.02 49.59 A 26 26 0 0 1 30.98 32.77" stroke="#E07BB5"/>
+      </g>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></g></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.78 14.07c-.24.67-1.39 1.28-1.92 1.36-.51.08-1.17.11-3.41-.8-2.86-1.16-4.7-4.08-4.84-4.27-.14-.19-1.16-1.54-1.16-2.94s.73-2.09 1-2.37c.26-.28.58-.35.77-.35h.56c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.03 1.12.99 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.26.1 1.66.78 1.95.92.29.15.49.22.56.34.07.12.07.72-.17 1.39z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></g></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/><path d="M18 17v1a3 3 0 0 1-3 3h-3"/></g></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lang" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></g></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></g></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 13v-2M6 17V7M10 21V3M14 16V8M18 19V5M22 13v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/></g></symbol>
+    <symbol id="i-phone2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></g></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></g></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" fill="currentColor"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-contacts">
+        <a href="tel:+919903544047"><svg class="ic"><use href="#i-phone"/></svg>+91 99035 44047</a>
+        <a href="mailto:info@vasentra.co"><svg class="ic"><use href="#i-mail"/></svg>info@vasentra.co</a>
+      </div>
+      <div class="lang-switcher" aria-label="Language selection">
+        <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">中文</button>
+      </div>
+    </div>
   </div>
 
-  <!-- Header / Navigation -->
-  <header class="glass-header">
-    <div class="header-container">
-      <a href="#" class="brand-identity">
-        <!-- VasEntra Doorway Logo with 6 Colored Segments -->
-        <div class="logo-mark">
-          <svg viewBox="0 0 100 100" class="logo-svg" aria-label="VasEntra Doorway Logo">
-            <!-- Segment 1: Languages (Red) -->
-            <path d="M 50 10 A 40 40 0 0 1 85 30" fill="none" stroke="#E11D48" stroke-width="8" stroke-linecap="round"/>
-            <!-- Segment 2: Sourcing (Blue) -->
-            <path d="M 88 35 A 40 40 0 0 1 88 65" fill="none" stroke="#2563EB" stroke-width="8" stroke-linecap="round"/>
-            <!-- Segment 3: Trade (Green) -->
-            <path d="M 85 70 A 40 40 0 0 1 55 90" fill="none" stroke="#059669" stroke-width="8" stroke-linecap="round"/>
-            <!-- Segment 4: Recruitment (Purple) -->
-            <path d="M 45 90 A 40 40 0 0 1 15 70" fill="none" stroke="#7C3AED" stroke-width="8" stroke-linecap="round"/>
-            <!-- Segment 5: China Desk (Orange) -->
-            <path d="M 12 65 A 40 40 0 0 1 12 35" fill="none" stroke="#D97706" stroke-width="8" stroke-linecap="round"/>
-            <!-- Segment 6: Consulting (Plum) -->
-            <path d="M 15 30 A 40 40 0 0 1 50 10" fill="none" stroke="#9333EA" stroke-width="8" stroke-linecap="round"/>
-            <!-- Central Doorway 'V' in Dark Navy -->
-            <path d="M 32 28 L 50 72 L 68 28" fill="none" stroke="#0F172A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">VasEntra Languages</span>
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark"><svg viewBox="0 0 100 100"><use href="#vlogo"/></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">Vas<em>Entra</em> Languages</span>
           <span class="brand-division">INDIA • CHINA BRIDGE</span>
-        </div>
+        </span>
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="desktop-nav">
-        <a href="#divisions" class="nav-link">Divisions</a>
-        <a href="#courses" class="nav-link">Courses</a>
-        <a href="#kids" class="nav-link">Kids</a>
-        <a href="#business" class="nav-link">Business</a>
-        <a href="#study-lab" class="nav-link nav-highlight">📚 Study Materials</a>
-        <a href="#study-china" class="nav-link">Study in China</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#contact" class="nav-link">Contact</a>
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <a href="#courses">Courses</a>
+        <a href="#study-lab">Free Practice</a>
+        <a href="#kids">Kids</a>
+        <a href="#business">Business</a>
+        <a href="#study-china">Study in China</a>
+        <a href="#services">Services</a>
+        <div class="nav-dd" id="navResources">
+          <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="navResourcesMenu" onclick="toggleResourcesMenu()">Resources <svg class="ic nav-dd-chev"><use href="#i-chev"/></svg></button>
+          <div class="nav-dd-menu" id="navResourcesMenu">
+            <a class="dd-item" href="#study-lab"><span class="dd-ico" aria-hidden="true">🧠</span><span class="dd-txt"><span class="dd-t">VasEntra Study Lab</span><span class="dd-s">Vocabulary Vault, flashcards, Words of the Day</span></span></a>
+            <a class="dd-item" href="/magic-book/index.html"><span class="dd-ico" aria-hidden="true">📖</span><span class="dd-txt"><span class="dd-t">Magic Book</span><span class="dd-s">HSK textbooks with tap-to-hear audio</span></span><span class="dd-lock">🔒 Subscribers</span></a>
+            <a class="dd-item" href="/quiz-arena/index.html"><span class="dd-ico" aria-hidden="true">🎯</span><span class="dd-txt"><span class="dd-t" data-quiz-name>Quiz Arena</span><span class="dd-s">Match, Jumble, Flashcards, Multiple Choice</span></span><span class="dd-lock">🔒 Subscribers</span></a>
+            <a class="dd-more" href="#resources">More free learning links</a>
+          </div>
+        </div>
+        <a href="#contact">Contact</a>
+        <button class="btn btn-gold nav-mobile-cta" onclick="openDemoModal()">Book Free Demo</button>
       </nav>
 
-      <!-- Language Switcher & Primary Action -->
       <div class="header-actions">
-        <div class="lang-switcher" aria-label="Language selection">
-          <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
-          <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिन्दी</button>
-          <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">中文</button>
-        </div>
-        <button class="btn-primary-glass" onclick="openDemoModal()">Book Free Demo</button>
+        <button class="btn btn-gold btn-sm header-cta" onclick="openDemoModal()">Book Free Demo</button>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileNav()"><svg class="ic"><use href="#i-menu"/></svg></button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- HERO SECTION -->
-    <section class="hero-section">
-      <!-- Watermark Hanzi -->
-      <div class="hanzi-watermark" aria-hidden="true">汉语</div>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-watermark" aria-hidden="true">汉语</div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-pill">Mandarin Language Course &nbsp;|&nbsp; HSK 1 to HSK 5</span>
+          <h1 class="hero-title">Speak Mandarin.<br><span class="text-gold">Open Doors.</span></h1>
+          <p class="hero-sub">A friendly, step-by-step programme that takes you from your first tones to advanced, professional Mandarin, with live classes, free practice tools and expert guidance for study and work in China.</p>
 
-      <div class="hero-content">
-        <div class="hero-badge animate-fade-in">
-          <span class="badge-dot"></span>
-          <span>YOUR GATEWAY TO MANDARIN • COMMERCE • HIGHER EDUCATION</span>
-        </div>
-
-        <h1 class="hero-title animate-fade-in-up">
-          Learn Chinese.<br>
-          <span class="gradient-text">Open Doors.</span>
-          <span class="hero-second-line">to the World's Second-Largest Economy</span>
-        </h1>
-
-        <p class="hero-subtitle animate-fade-in-up delay-1">
-          Master Mandarin with level-wise sentence builders, vocabulary labs, and live HSK 1–6 classes, plus on-demand interpretation, document translation, and Study in China scholarship guidance.
-        </p>
-
-        <!-- Interactive Tone Pronunciation Cards -->
-        <div class="tone-soundboard animate-fade-in-up delay-2">
-          <div class="soundboard-header">
-            <span class="soundboard-title">Interactive Tone & Pronunciation Lab</span>
-            <span class="soundboard-tip">Tap to hear authentic native pronunciation</span>
+          <div class="hero-ctas">
+            <button class="btn btn-gold btn-lg" onclick="openDemoModal()">Book a Free Demo Class <svg class="ic"><use href="#i-arrow"/></svg></button>
+            <a href="#study-lab" class="btn btn-ghost-light btn-lg">Try Free Practice Lab</a>
           </div>
-          <div class="tone-cards-grid">
-            <button class="tone-card" onclick="speakMandarin('你好', 'Nǐ hǎo')" title="Click to listen">
-              <span class="hanzi-char">你好</span>
-              <span class="pinyin-text">Nǐ hǎo</span>
-              <span class="trans-text">Hello</span>
-              <span class="speaker-icon">🔊</span>
-            </button>
-            <button class="tone-card" onclick="speakMandarin('谢谢', 'Xièxie')" title="Click to listen">
-              <span class="hanzi-char">谢谢</span>
-              <span class="pinyin-text">Xièxie</span>
-              <span class="trans-text">Thank you</span>
-              <span class="speaker-icon">🔊</span>
-            </button>
-            <button class="tone-card" onclick="speakMandarin('欢迎', 'Huānyíng')" title="Click to listen">
-              <span class="hanzi-char">欢迎</span>
-              <span class="pinyin-text">Huānyíng</span>
-              <span class="trans-text">Welcome</span>
-              <span class="speaker-icon">🔊</span>
-            </button>
+
+          <div class="tone-row">
+            <span class="tone-row-label">Tap to hear:</span>
+            <button class="tone-card" onclick="speakMandarin('你好', 'Nǐ hǎo')"><span class="hanzi-char">你好</span><span class="pinyin-text">Nǐ hǎo</span><span class="trans-text">Hello</span><svg class="ic speaker-icon"><use href="#i-sound"/></svg></button>
+            <button class="tone-card" onclick="speakMandarin('谢谢', 'Xièxie')"><span class="hanzi-char">谢谢</span><span class="pinyin-text">Xièxie</span><span class="trans-text">Thank you</span><svg class="ic speaker-icon"><use href="#i-sound"/></svg></button>
+            <button class="tone-card" onclick="speakMandarin('欢迎', 'Huānyíng')"><span class="hanzi-char">欢迎</span><span class="pinyin-text">Huānyíng</span><span class="trans-text">Welcome</span><svg class="ic speaker-icon"><use href="#i-sound"/></svg></button>
           </div>
         </div>
 
-        <!-- Hero CTAs -->
-        <div class="hero-ctas animate-fade-in-up delay-3">
-          <button class="btn-cta-hero" onclick="openDemoModal()">
-            <span>Book Free Demo Class</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </button>
-          <a href="#study-lab" class="btn-cta-secondary">
-            <span>📚 Free Study Materials & Practice</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-ring"><svg viewBox="0 0 100 100"><use href="#vring"/></svg></div>
+          <div class="flashcard">
+            <span class="flashcard-tag">Character of the class</span>
+            <span class="flashcard-hanzi">学</span>
+            <span class="flashcard-pinyin">xué</span>
+            <span class="flashcard-meaning">to study · to learn</span>
+            <div class="flashcard-tones"><span>xuē</span><span class="on">xué</span><span>xuě</span><span>xuè</span></div>
+          </div>
+          <div class="float-chip chip-a"><svg class="ic"><use href="#i-check"/></svg> HSK 1 → HSK 5</div>
+          <div class="float-chip chip-b"><svg class="ic"><use href="#i-star"/></svg> Lifetime free revision</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-wrap">
+      <div class="container">
+        <div class="stats-bar">
+          <div class="stat"><span class="stat-num">5</span><span class="stat-label">Progressive levels</span></div>
+          <div class="stat"><span class="stat-num">2,500</span><span class="stat-label">Words at HSK 5</span></div>
+          <div class="stat"><span class="stat-num">300</span><span class="stat-label">Hours of learning</span></div>
+          <div class="stat"><span class="stat-num">1 billion+</span><span class="stat-label">Mandarin speakers</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT WE DO -->
+    <section class="section" id="what-we-do">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">What we do</span>
+          <h2 class="section-title">Connecting people through languages and opportunities</h2>
+        </div>
+        <div class="pillars">
+          <a href="#courses" class="pillar reveal" style="--accent:#EC6B6B">
+            <span class="pillar-icon"><svg class="ic"><use href="#i-book"/></svg></span>
+            <h3>Language Training</h3>
+            <p>Chinese for Indian learners, from HSK 1 to HSK 5. English and Hindi for Chinese and other foreign students.</p>
+            <span class="pillar-link">View courses <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a href="#study-china" class="pillar reveal" style="--accent:#5B8DEF">
+            <span class="pillar-icon"><svg class="ic"><use href="#i-cap"/></svg></span>
+            <h3>Study in China</h3>
+            <p>Bachelor's, Master's, MBA, Ph.D. and MBBS admissions, with complete guidance from application to arrival.</p>
+            <span class="pillar-link">Check eligibility <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a href="#services" class="pillar reveal" style="--accent:#5CC2A6">
+            <span class="pillar-icon"><svg class="ic"><use href="#i-mic"/></svg></span>
+            <h3>Interpretation &amp; Translation</h3>
+            <p>For business, education, medical, legal and other sectors, across India, China, Nepal and Bhutan.</p>
+            <span class="pillar-link">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a href="#services" class="pillar reveal" style="--accent:#F0A35E">
+            <span class="pillar-icon"><svg class="ic"><use href="#i-plane"/></svg></span>
+            <h3>Tours &amp; Travel</h3>
+            <p>Travel assistance and customised tours for foreign visitors in India, with a guide who speaks your language.</p>
+            <span class="pillar-link">Plan a trip <svg class="ic"><use href="#i-arrow"/></svg></span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- KEY STATS STRIP -->
-    <section class="stats-section">
-      <div class="stats-glass-card">
-        <div class="stat-item">
-          <span class="stat-number">6</span>
-          <span class="stat-label">Progressive Levels (HSK 1-6)</span>
+    <!-- WHO IS IT FOR -->
+    <section class="section section-tint" id="learners">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">A course for every learner</span>
+          <h2 class="section-title">Whoever you are, there is a path for you</h2>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-number">5,000+</span>
-          <span class="stat-label">Curated Vocabulary Words</span>
+        <div class="learner-chips">
+          <span class="learner-chip"><b style="color:#C8102E">童</b> Kids who love languages</span>
+          <span class="learner-chip"><b style="color:#2563EB">学</b> Students and graduates</span>
+          <span class="learner-chip"><b style="color:#138A72">职</b> Working professionals</span>
+          <span class="learner-chip"><b style="color:#D35400">商</b> Entrepreneurs and traders</span>
+          <span class="learner-chip"><b style="color:#7C3AED">考</b> HSK aspirants</span>
+          <span class="learner-chip"><b style="color:#9D174D">爱</b> Language enthusiasts</span>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-number">100%</span>
-          <span class="stat-label">Scholarship Guidance</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-number">1 Billion+</span>
-          <span class="stat-label">Mandarin Speakers Worldwide</span>
+
+        <div class="persona-grid">
+          <div class="persona-card reveal" onclick="scrollToSection('kids')">
+            <span class="persona-hanzi" style="--c:#C8102E">童</span>
+            <h3>For Kids (Ages 5–15)</h3>
+            <p>Fun, game-based learning with songs, calligraphy and Chinese folk stories that build natural pronunciation early.</p>
+            <span class="persona-foot"><span class="tag">YCT &amp; Phonics</span><span class="link">Explore <svg class="ic"><use href="#i-arrow"/></svg></span></span>
+          </div>
+          <div class="persona-card featured reveal" onclick="scrollToSection('business')">
+            <span class="ribbon">Most popular</span>
+            <span class="persona-hanzi" style="--c:#D35400">商</span>
+            <h3>For Business &amp; Traders</h3>
+            <p>Supplier negotiation, factory visits in Yiwu and Guangzhou, and Canton Fair preparation, with business etiquette.</p>
+            <span class="persona-foot"><span class="tag">B2B Trade &amp; Sourcing</span><span class="link">Explore <svg class="ic"><use href="#i-arrow"/></svg></span></span>
+          </div>
+          <div class="persona-card reveal" onclick="scrollToSection('study-china')">
+            <span class="persona-hanzi" style="--c:#2563EB">学</span>
+            <h3>For Students</h3>
+            <p>University admissions, CSC Chinese Government Scholarships, document legalisation and HSK exam preparation.</p>
+            <span class="persona-foot"><span class="tag">CSC &amp; HSK</span><span class="link">Explore <svg class="ic"><use href="#i-arrow"/></svg></span></span>
+          </div>
+          <div class="persona-card reveal" onclick="scrollToSection('services')">
+            <span class="persona-hanzi" style="--c:#138A72">译</span>
+            <h3>For Companies &amp; Visitors</h3>
+            <p>On-demand interpreters in India and China, certified translation (Chinese, English, Hindi) and language staffing.</p>
+            <span class="persona-foot"><span class="tag">Interpretation</span><span class="link">Explore <svg class="ic"><use href="#i-arrow"/></svg></span></span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================================
-         VASENTRA DIVISIONS SHOWCASE — "EVERY DIVISION, ONE FAMILY"
-         Official 6 Bilateral Business & Academic Divisions
-         ==================================================================== -->
-    <section class="section-container" id="divisions">
-      <div class="section-header">
-        <span class="section-tag tag-rainbow">Every Division, One Family</span>
-        <h2 class="section-title">The Six Bilateral Divisions of <span class="gradient-text-rainbow">VasEntra</span></h2>
-        <p class="section-desc">Each specialized division illuminates its dedicated path while uniting under one cohesive doorway between India and China.</p>
+    <!-- COURSES -->
+    <section class="section" id="courses">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Your learning journey</span>
+          <h2 class="section-title">HSK 1 to HSK 5, one clear step at a time</h2>
+          <p class="section-desc">HSK is the international standard for Mandarin certification. Each level builds on the last, with live classes, practice and mock tests.</p>
+        </div>
+
+        <div class="hsk-version" role="group" aria-label="HSK syllabus version">
+          <button class="hsk-version-btn active" data-version="2.0" aria-pressed="true" onclick="setCourseVersion('2.0')">HSK 2.0 <span>Classic</span></button>
+          <button class="hsk-version-btn" data-version="3.0" aria-pressed="false" onclick="setCourseVersion('3.0')">HSK 3.0 <span>New Standard</span></button>
+        </div>
+
+        <div class="course-grid" id="courseGrid">
+          <!-- HSK cards rendered by app.js -->
+          <div class="course-card benefit-card">
+            <span class="benefit-kicker">Exclusive benefit</span>
+            <h3>Lifetime <span>FREE</span> Revision Classes</h3>
+            <p>Enrol once, revise forever. Rejoin revision classes for any level you have completed, free for life.</p>
+            <button class="btn btn-navy" onclick="openDemoModal()">Book a Free Demo</button>
+          </div>
+        </div>
+        <div id="levelDisplay" hidden></div>
       </div>
+    </section>
 
-      <div class="divisions-showcase-grid">
-        <!-- DIVISION 1: LANGUAGES (Crimson Red #E11D48 - Top-Right) -->
-        <div class="division-card glass-panel" data-division="languages">
-          <div class="division-card-header">
-            <div class="division-brand-lockup">
-              <div class="division-logo-wrap">
-                <svg viewBox="0 0 100 100" class="division-svg" aria-label="VasEntra Languages Logo">
-                  <!-- Segment 1: Lit Crimson Red -->
-                  <path d="M 50 12 A 38 38 0 0 1 83 31" fill="none" stroke="#E11D48" stroke-width="8" stroke-linecap="round"/>
-                  <!-- Segments 2-6: Soft Grey -->
-                  <path d="M 86 36 A 38 38 0 0 1 86 64" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 83 69 A 38 38 0 0 1 54 88" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 46 88 A 38 38 0 0 1 17 69" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 14 64 A 38 38 0 0 1 14 36" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 17 31 A 38 38 0 0 1 46 12" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 32 30 L 50 70 L 68 30" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <div class="division-titles-group">
-                <span class="division-brand-parent">VasEntra</span>
-                <span class="division-brand-sub division-sub-languages">LANGUAGES</span>
-              </div>
-            </div>
-            <div class="division-badge badge-crimson">Flagship</div>
-          </div>
-          <div class="division-body">
-            <span class="division-step-num">01</span>
-            <h3 class="division-title">VasEntra Languages</h3>
-            <span class="division-subtitle">Mandarin Mastery & Cultural Fluency</span>
-            <p class="division-desc">The foundation for all Indo-China engagement. Comprehensive Mandarin courses from zero to fluency, HSK 1–6 certification prep, playful kids batches (YCT), and our proprietary interactive Study Lab.</p>
-            <div class="division-offerings">
-              <span class="offering-chip">HSK 1–6 Certifications</span>
-              <span class="offering-chip">Kids Mandarin (Age 5–15)</span>
-              <span class="offering-chip">Interactive Study Lab</span>
-              <span class="offering-chip">Business Negotiation</span>
-            </div>
-            <div class="division-cta-row">
-              <button class="btn-division-cta btn-div-crimson" onclick="openDemoModal()">Book Free Demo</button>
-              <a href="#study-lab" class="btn-division-link">Study Lab →</a>
-            </div>
-          </div>
+    <!-- STUDY LAB -->
+    <section class="section section-tint" id="study-lab">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Free interactive practice</span>
+          <h2 class="section-title">VasEntra Study Lab</h2>
+          <p class="section-desc">Explore level-wise words with native audio, or build real Mandarin sentences and get instant feedback. No sign-up needed.</p>
         </div>
 
-        <!-- DIVISION 2: SOURCING (Royal Cobalt #2563EB - Mid-Right) -->
-        <div class="division-card glass-panel" data-division="sourcing">
-          <div class="division-card-header">
-            <div class="division-brand-lockup">
-              <div class="division-logo-wrap">
-                <svg viewBox="0 0 100 100" class="division-svg" aria-label="VasEntra Sourcing Logo">
-                  <path d="M 50 12 A 38 38 0 0 1 83 31" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <!-- Segment 2: Lit Royal Cobalt -->
-                  <path d="M 86 36 A 38 38 0 0 1 86 64" fill="none" stroke="#2563EB" stroke-width="8" stroke-linecap="round"/>
-                  <path d="M 83 69 A 38 38 0 0 1 54 88" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 46 88 A 38 38 0 0 1 17 69" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 14 64 A 38 38 0 0 1 14 36" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 17 31 A 38 38 0 0 1 46 12" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 32 30 L 50 70 L 68 30" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <div class="division-titles-group">
-                <span class="division-brand-parent">VasEntra</span>
-                <span class="division-brand-sub division-sub-sourcing">SOURCING</span>
-              </div>
-            </div>
-            <div class="division-badge badge-cobalt">Procurement</div>
+        <div class="lab">
+          <div class="lab-tabs" role="tablist">
+            <button class="lab-pill-btn active" id="tabBtnWords" onclick="switchLabTab('words')"><svg class="ic"><use href="#i-book"/></svg> Vocabulary Vault</button>
+            <button class="lab-pill-btn" id="tabBtnSentences" onclick="switchLabTab('sentences')"><svg class="ic"><use href="#i-edit"/></svg> Sentence Builder</button>
+            <button class="lab-pill-btn" id="tabBtnPdf" onclick="switchLabTab('pdf')"><svg class="ic"><use href="#i-file"/></svg> Free Guides</button>
           </div>
-          <div class="division-body">
-            <span class="division-step-num">02</span>
-            <h3 class="division-title">VasEntra Sourcing</h3>
-            <span class="division-subtitle">Direct Factory Procurement & Audits</span>
-            <p class="division-desc">Direct access to verified original manufacturers in Yiwu, Guangzhou, Shenzhen, and Ningbo. Eliminating middleman markups with rigorous physical factory audits, sample evaluations, and MOQ negotiations.</p>
-            <div class="division-offerings">
-              <span class="offering-chip">Verified Factory Identification</span>
-              <span class="offering-chip">Physical Supplier Audits</span>
-              <span class="offering-chip">Sample Evaluation & Testing</span>
-              <span class="offering-chip">Yiwu & Shenzhen Sourcing</span>
-            </div>
-            <div class="division-cta-row">
-              <a href="https://wa.me/919903544047?text=Hi%20VasEntra%20Sourcing%20Team%2C%20I%20want%20to%20source%20products%20from%20China." target="_blank" rel="noopener" class="btn-division-cta btn-div-cobalt">Source from China</a>
-              <a href="mailto:info@vasentra.co?subject=VasEntra%20Sourcing%20Inquiry" class="btn-division-link">Email Us →</a>
-            </div>
-          </div>
-        </div>
 
-        <!-- DIVISION 3: TRADE (Emerald Jade #059669 - Bottom-Right) -->
-        <div class="division-card glass-panel" data-division="trade">
-          <div class="division-card-header">
-            <div class="division-brand-lockup">
-              <div class="division-logo-wrap">
-                <svg viewBox="0 0 100 100" class="division-svg" aria-label="VasEntra Trade Logo">
-                  <path d="M 50 12 A 38 38 0 0 1 83 31" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 86 36 A 38 38 0 0 1 86 64" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <!-- Segment 3: Lit Emerald Jade -->
-                  <path d="M 83 69 A 38 38 0 0 1 54 88" fill="none" stroke="#059669" stroke-width="8" stroke-linecap="round"/>
-                  <path d="M 46 88 A 38 38 0 0 1 17 69" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 14 64 A 38 38 0 0 1 14 36" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 17 31 A 38 38 0 0 1 46 12" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 32 30 L 50 70 L 68 30" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+          <!-- Vocabulary -->
+          <div class="lab-tab-panel active" id="labWordsPanel">
+            <div class="vault-controls-bar">
+              <div class="vault-level-selector">
+                <button class="vault-btn active" data-vlevel="HSK 1" onclick="filterVaultLevel('HSK 1')">HSK 1</button>
+                <button class="vault-btn" data-vlevel="HSK 2" onclick="filterVaultLevel('HSK 2')">HSK 2</button>
+                <button class="vault-btn" data-vlevel="HSK 3" onclick="filterVaultLevel('HSK 3')">HSK 3</button>
+                <button class="vault-btn" data-vlevel="Business" onclick="filterVaultLevel('Business')">Business &amp; Trade</button>
               </div>
-              <div class="division-titles-group">
-                <span class="division-brand-parent">VasEntra</span>
-                <span class="division-brand-sub division-sub-trade">TRADE</span>
+              <input type="search" id="vaultSearch" placeholder="Search English, Hanzi or Pinyin…" oninput="handleVaultSearch(event)" class="form-input vault-search">
+            </div>
+            <div class="vault-scope" id="vaultScope" hidden>
+              <button class="scope-btn active" data-scope="all" onclick="setVaultScope(true)">All words up to this level</button>
+              <button class="scope-btn" data-scope="new" onclick="setVaultScope(false)">Only new words in this level</button>
+            </div>
+            <div class="flash-wrap">
+              <div class="flash-top">
+                <span class="flash-count" id="vaultDeckCount">150 words in this deck</span>
+                <span class="flash-counter" id="vaultCounter">1 / 150</span>
+              </div>
+              <div class="flash-progress"><span id="vaultProgress"></span></div>
+              <div class="flash-stage" id="vaultStage"></div>
+              <div class="flash-controls">
+                <button class="btn btn-outline flash-nav" onclick="moveVaultCard(-1)" aria-label="Previous card"><svg class="ic flip-x"><use href="#i-arrow"/></svg> Previous</button>
+                <button class="btn btn-gold" onclick="flipVaultCard()">Flip card</button>
+                <button class="btn btn-outline" onclick="speakVaultCard()" aria-label="Listen"><svg class="ic"><use href="#i-sound"/></svg> Listen</button>
+                <button class="btn btn-outline flash-nav" onclick="shuffleVaultDeck()">Shuffle</button>
+                <button class="btn btn-navy flash-nav" onclick="moveVaultCard(1)" aria-label="Next card">Next <svg class="ic"><use href="#i-arrow"/></svg></button>
               </div>
             </div>
-            <div class="division-badge badge-emerald">Commerce</div>
+            <p class="lab-note">Tip: tap the card to turn it over. On a computer, use the ← → arrow keys to move and the space bar to flip.</p>
           </div>
-          <div class="division-body">
-            <span class="division-step-num">03</span>
-            <h3 class="division-title">VasEntra Trade</h3>
-            <span class="division-subtitle">Cross-Border Commerce & Logistics</span>
-            <p class="division-desc">Streamlining the end-to-end import-export pipeline. Managing bilateral commercial sales contracts, HS-code classification, customs clearance documentation, freight logistics, and trade compliance.</p>
-            <div class="division-offerings">
-              <span class="offering-chip">B2B Sales Contract Execution</span>
-              <span class="offering-chip">Customs Clearance Support</span>
-              <span class="offering-chip">Freight & Logistics Guidance</span>
-              <span class="offering-chip">Trade Compliance Advisory</span>
-            </div>
-            <div class="division-cta-row">
-              <a href="https://wa.me/919903544047?text=Hi%20VasEntra%20Trade%20Team%2C%20I%20need%20trade%20and%20customs%20assistance." target="_blank" rel="noopener" class="btn-division-cta btn-div-emerald">Trade Consultation</a>
-              <a href="mailto:info@vasentra.co?subject=VasEntra%20Trade%20Inquiry" class="btn-division-link">Email Us →</a>
-            </div>
-          </div>
-        </div>
 
-        <!-- DIVISION 4: RECRUITMENT (Electric Purple #8B5CF6 - Bottom-Left) -->
-        <div class="division-card glass-panel" data-division="recruitment">
-          <div class="division-card-header">
-            <div class="division-brand-lockup">
-              <div class="division-logo-wrap">
-                <svg viewBox="0 0 100 100" class="division-svg" aria-label="VasEntra Recruitment Logo">
-                  <path d="M 50 12 A 38 38 0 0 1 83 31" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 86 36 A 38 38 0 0 1 86 64" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 83 69 A 38 38 0 0 1 54 88" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <!-- Segment 4: Lit Electric Purple -->
-                  <path d="M 46 88 A 38 38 0 0 1 17 69" fill="none" stroke="#8B5CF6" stroke-width="8" stroke-linecap="round"/>
-                  <path d="M 14 64 A 38 38 0 0 1 14 36" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 17 31 A 38 38 0 0 1 46 12" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 32 30 L 50 70 L 68 30" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+          <!-- Sentences -->
+          <div class="lab-tab-panel" id="labSentencesPanel">
+            <div class="studio">
+              <div class="studio-top-bar">
+                <span class="studio-badge" id="sentenceLevelTag">HSK 1 &bull; Challenge 1 of 5</span>
+                <span class="studio-badge gold" id="studioScore">Score: 0 / 5</span>
               </div>
-              <div class="division-titles-group">
-                <span class="division-brand-parent">VasEntra</span>
-                <span class="division-brand-sub division-sub-recruitment">RECRUITMENT</span>
+              <div class="studio-prompt-box">
+                <span class="prompt-label">Build this sentence in the correct Mandarin order</span>
+                <h3 class="target-sentence-en" id="targetSentenceEn">"I am Indian."</h3>
               </div>
-            </div>
-            <div class="division-badge badge-purple">Talent</div>
-          </div>
-          <div class="division-body">
-            <span class="division-step-num">04</span>
-            <h3 class="division-title">VasEntra Recruitment</h3>
-            <span class="division-subtitle">Bilingual Talent & Staff Outsourcing</span>
-            <p class="division-desc">Connecting Indian and Chinese enterprises with verified Chinese-speaking professionals. Supplying contract translators, technical site engineers, cross-border sales reps, and executive bilingual leadership.</p>
-            <div class="division-offerings">
-              <span class="offering-chip">Bilingual Project Engineers</span>
-              <span class="offering-chip">Contract Interpreters & Translators</span>
-              <span class="offering-chip">Factory Machinery Specialists</span>
-              <span class="offering-chip">Executive Headhunting</span>
-            </div>
-            <div class="division-cta-row">
-              <a href="https://wa.me/919903544047?text=Hi%20VasEntra%20Recruitment%2C%20I%20am%20looking%20to%20hire%20Chinese-speaking%20talent." target="_blank" rel="noopener" class="btn-division-cta btn-div-purple">Hire Bilingual Talent</a>
-              <button class="btn-division-link" onclick="openQuoteModal()">Staff Quote →</button>
+              <div class="assembly-zone" id="assemblyZone">
+                <span class="zone-placeholder" id="zonePlaceholder">Tap the word blocks below to build your sentence here…</span>
+                <div class="assembled-chips-container" id="assembledChipsContainer"></div>
+              </div>
+              <div class="source-chips-zone">
+                <span class="chips-label">Word blocks</span>
+                <div class="chips-container" id="sourceChipsContainer"></div>
+              </div>
+              <div class="studio-actions-row">
+                <button class="btn btn-navy" id="btnCheckSentence" onclick="checkSentenceSolution()">Check sentence <svg class="ic"><use href="#i-check"/></svg></button>
+                <button class="btn btn-outline" onclick="resetCurrentSentence()">Reset</button>
+                <button class="btn btn-outline" id="btnHearSentence" onclick="speakCurrentSentence()"><svg class="ic"><use href="#i-sound"/></svg> Hear it</button>
+                <button class="btn btn-gold" id="btnNextSentence" onclick="nextSentenceChallenge()" style="display:none;">Next challenge <svg class="ic"><use href="#i-arrow"/></svg></button>
+              </div>
+              <div class="sentence-feedback-box" id="sentenceFeedbackBox" style="display:none;"></div>
             </div>
           </div>
-        </div>
 
-        <!-- DIVISION 5: CHINA DESK (Mandarin Amber #EA580C - Left) -->
-        <div class="division-card glass-panel" data-division="chinadesk">
-          <div class="division-card-header">
-            <div class="division-brand-lockup">
-              <div class="division-logo-wrap">
-                <svg viewBox="0 0 100 100" class="division-svg" aria-label="VasEntra China Desk Logo">
-                  <path d="M 50 12 A 38 38 0 0 1 83 31" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 86 36 A 38 38 0 0 1 86 64" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 83 69 A 38 38 0 0 1 54 88" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 46 88 A 38 38 0 0 1 17 69" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <!-- Segment 5: Lit Mandarin Amber -->
-                  <path d="M 14 64 A 38 38 0 0 1 14 36" fill="none" stroke="#EA580C" stroke-width="8" stroke-linecap="round"/>
-                  <path d="M 17 31 A 38 38 0 0 1 46 12" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 32 30 L 50 70 L 68 30" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+          <!-- PDFs -->
+          <div class="lab-tab-panel" id="labPdfPanel">
+            <div class="pdf-grid">
+              <div class="pdf-card">
+                <span class="pdf-icon" style="--c:#C8102E"><svg class="ic"><use href="#i-file"/></svg></span>
+                <h4>HSK 1–3 Essential 500 Vocabulary Cheatsheet</h4>
+                <p>Stroke guide, pinyin and English meanings, with daily memory checkpoints.</p>
+                <button class="btn btn-outline btn-sm" onclick="openDemoModalForCohort('Myself')"><svg class="ic"><use href="#i-wa"/></svg> Request on WhatsApp</button>
               </div>
-              <div class="division-titles-group">
-                <span class="division-brand-parent">VasEntra</span>
-                <span class="division-brand-sub division-sub-chinadesk">CHINA DESK</span>
+              <div class="pdf-card">
+                <span class="pdf-icon" style="--c:#2563EB"><svg class="ic"><use href="#i-file"/></svg></span>
+                <h4>Chinese Sentence Formation &amp; Grammar Blueprint</h4>
+                <p>Master Subject + Time + Place + Verb + Object without confusion over word order.</p>
+                <button class="btn btn-outline btn-sm" onclick="openDemoModalForCohort('Myself')"><svg class="ic"><use href="#i-wa"/></svg> Request on WhatsApp</button>
               </div>
-            </div>
-            <div class="division-badge badge-amber">Bilateral Concierge</div>
-          </div>
-          <div class="division-body">
-            <span class="division-step-num">05</span>
-            <h3 class="division-title">VasEntra China Desk</h3>
-            <span class="division-subtitle">On-Ground Facilitation & Escorts</span>
-            <p class="division-desc">Your trusted on-ground presence in mainland China and India. Professional interpretation at Canton Fair, factory visits, business delegations, and cross-border commercial negotiation support.</p>
-            <div class="division-offerings">
-              <span class="offering-chip">Canton Fair & Expo Escorts</span>
-              <span class="offering-chip">Factory Audit Interpretation</span>
-              <span class="offering-chip">Delegation Concierge</span>
-              <span class="offering-chip">Bilingual Mediation</span>
-            </div>
-            <div class="division-cta-row">
-              <a href="https://wa.me/919903544047?text=Hi%20VasEntra%2C%20I%20need%20China%20Desk%20or%20Interpretation%20services." target="_blank" rel="noopener" class="btn-division-cta btn-div-amber">Request Concierge</a>
-              <button class="btn-division-link" onclick="openQuoteModal()">Get Quote →</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- DIVISION 6: CONSULTING (Plum Rose #BE123C - Top-Left) -->
-        <div class="division-card glass-panel" data-division="consulting">
-          <div class="division-card-header">
-            <div class="division-brand-lockup">
-              <div class="division-logo-wrap">
-                <svg viewBox="0 0 100 100" class="division-svg" aria-label="VasEntra Consulting Logo">
-                  <path d="M 50 12 A 38 38 0 0 1 83 31" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 86 36 A 38 38 0 0 1 86 64" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 83 69 A 38 38 0 0 1 54 88" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 46 88 A 38 38 0 0 1 17 69" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M 14 64 A 38 38 0 0 1 14 36" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
-                  <!-- Segment 6: Lit Plum Rose -->
-                  <path d="M 17 31 A 38 38 0 0 1 46 12" fill="none" stroke="#BE123C" stroke-width="8" stroke-linecap="round"/>
-                  <path d="M 32 30 L 50 70 L 68 30" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+              <div class="pdf-card">
+                <span class="pdf-icon" style="--c:#138A72"><svg class="ic"><use href="#i-file"/></svg></span>
+                <h4>100 Essential Business Chinese Phrases</h4>
+                <p>Dialogue for factory visits, Canton Fair price talks and WeChat supplier chats.</p>
+                <button class="btn btn-outline btn-sm" onclick="openDemoModalForCohort('Myself')"><svg class="ic"><use href="#i-wa"/></svg> Request on WhatsApp</button>
               </div>
-              <div class="division-titles-group">
-                <span class="division-brand-parent">VasEntra</span>
-                <span class="division-brand-sub division-sub-consulting">CONSULTING</span>
-              </div>
-            </div>
-            <div class="division-badge badge-plum">Strategic Advisory</div>
-          </div>
-          <div class="division-body">
-            <span class="division-step-num">06</span>
-            <h3 class="division-title">VasEntra Consulting</h3>
-            <span class="division-subtitle">Market Entry & Commercial Advisory</span>
-            <p class="division-desc">High-level strategic guidance for cross-border expansion. Advising Indian firms scaling into Chinese markets and Chinese conglomerates investing in India, covering Joint Ventures, entity formation, and dispute mediation.</p>
-            <div class="division-offerings">
-              <span class="offering-chip">Cross-Border Market Entry</span>
-              <span class="offering-chip">Joint Venture & Entity Structuring</span>
-              <span class="offering-chip">Commercial Dispute Mediation</span>
-              <span class="offering-chip">Regulatory & FDI Advisory</span>
-            </div>
-            <div class="division-cta-row">
-              <a href="mailto:info@vasentra.co?subject=VasEntra%20Strategic%20Consulting%20Inquiry" class="btn-division-cta btn-div-plum">Consult Advisors</a>
-              <a href="https://wa.me/919903544047?text=Hi%20VasEntra%2C%20I%20need%20cross-border%20consulting%20advice." target="_blank" rel="noopener" class="btn-division-link">WhatsApp →</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================================
-         INTERACTIVE STUDY LAB (PAGE-IN-PAGE LEARNING HUB)
-         Vocabulary Vault + Interactive Sentence Formation Practice Studio
-         ==================================================================== -->
-    <section class="section-container" id="study-lab">
-      <div class="lab-glass-container glass-panel">
-        <div class="lab-header">
-          <span class="section-tag">Interactive Learning Hub</span>
-          <h2 class="section-title">VasEntra Study Materials & Practice Studio</h2>
-          <p class="section-desc">Explore level-wise curated words with native audio, or practice assembling complete Mandarin sentences with instant feedback.</p>
-
-          <!-- Studio Navigation Switcher -->
-          <div class="lab-nav-pills" role="tablist">
-            <button class="lab-pill-btn active" id="tabBtnWords" onclick="switchLabTab('words')">
-              <span>📖 Vocabulary Vault</span>
-            </button>
-            <button class="lab-pill-btn" id="tabBtnSentences" onclick="switchLabTab('sentences')">
-              <span>🧩 Sentence Formation Studio</span>
-            </button>
-            <button class="lab-pill-btn" id="tabBtnPdf" onclick="switchLabTab('pdf')">
-              <span>📥 Downloadable Guides</span>
-            </button>
+    <!-- WORD OF THE DAY -->
+    <section class="section wotd-section" id="wotd">
+      <div class="container">
+        <div class="wotd">
+          <div class="wotd-stroke">
+            <div class="stroke-board" id="strokeBoard" aria-label="Stroke order animation"></div>
+            <button class="btn btn-ghost-light btn-sm" onclick="replayStrokes()"><svg class="ic"><use href="#i-play"/></svg> Replay stroke order</button>
           </div>
-        </div>
-
-        <!-- 1. TAB: VOCABULARY VAULT -->
-        <div class="lab-tab-panel active" id="labWordsPanel">
-          <div class="vault-controls-bar">
-            <!-- Level Selector -->
-            <div class="vault-level-selector">
-              <button class="vault-btn active" data-vlevel="HSK 1" onclick="filterVaultLevel('HSK 1')">HSK 1 (Beginner)</button>
-              <button class="vault-btn" data-vlevel="HSK 2" onclick="filterVaultLevel('HSK 2')">HSK 2 (Elementary)</button>
-              <button class="vault-btn" data-vlevel="HSK 3" onclick="filterVaultLevel('HSK 3')">HSK 3 (Intermediate)</button>
-              <button class="vault-btn" data-vlevel="Business" onclick="filterVaultLevel('Business')">💼 Business & Trade</button>
+          <div class="wotd-info">
+            <div class="wotd-head">
+              <span class="kicker kicker-light">Today's 5 words</span>
+              <span class="wotd-refresh">New words in <b id="wotdCountdown">--:--:--</b> <small>(every night at 11:59 PM)</small></span>
             </div>
-
-            <!-- Search input -->
-            <div class="vault-search-box">
-              <input type="text" id="vaultSearch" placeholder="Search by English, Hanzi, or Pinyin..." oninput="handleVaultSearch(event)" class="form-input">
-            </div>
-          </div>
-
-          <!-- Vocabulary Cards Grid -->
-          <div class="vault-words-grid" id="vaultWordsGrid">
-            <!-- Dynamically populated by app.js -->
-          </div>
-
-          <div class="vault-footer-note">
-            <span>💡 Tip: Click any card to hear pronunciation and view sample usage.</span>
-          </div>
-        </div>
-
-        <!-- 2. TAB: SENTENCE FORMATION PRACTICE STUDIO -->
-        <div class="lab-tab-panel" id="labSentencesPanel">
-          <div class="sentence-studio-card">
-            <div class="studio-top-bar">
-              <div class="studio-level-badge" id="sentenceLevelTag">HSK 1 &bull; Challenge 1 of 5</div>
-              <div class="studio-score-badge" id="studioScore">Score: 0 / 5</div>
-            </div>
-
-            <!-- Target English Sentence to Translate -->
-            <div class="studio-prompt-box">
-              <span class="prompt-label">Construct this sentence in correct Mandarin order:</span>
-              <h3 class="target-sentence-en" id="targetSentenceEn">"I am Indian."</h3>
-            </div>
-
-            <!-- Sentence Assembly Construction Area -->
-            <div class="assembly-zone" id="assemblyZone">
-              <span class="zone-placeholder" id="zonePlaceholder">Click word blocks below to build the sentence here...</span>
-              <div class="assembled-chips-container" id="assembledChipsContainer"></div>
-            </div>
-
-            <!-- Source Scrambled Word Chips -->
-            <div class="source-chips-zone">
-              <span class="chips-label">Available Word Blocks (Tap in correct order):</span>
-              <div class="chips-container" id="sourceChipsContainer">
-                <!-- Dynamically populated by app.js -->
+            <div class="wotd-dots" id="wotdDots"></div>
+            <span class="wotd-step"><span id="wotdStep">Word 1 of 5</span> · <span id="wotdLevel">HSK 1</span></span>
+            <div class="wotd-main">
+              <span class="wotd-hanzi" id="wotdHanzi">朋友</span>
+              <div>
+                <span class="wotd-pinyin" id="wotdPinyin">péngyou</span>
+                <span class="wotd-meaning" id="wotdMeaning" data-no-i18n>Friend / Companion</span>
               </div>
             </div>
-
-            <!-- Action Controls -->
-            <div class="studio-actions-row">
-              <button class="btn-check-sentence" id="btnCheckSentence" onclick="checkSentenceSolution()">
-                <span>Verify Sentence ✓</span>
-              </button>
-              <button class="btn-reset-sentence" onclick="resetCurrentSentence()">
-                <span>Reset</span>
-              </button>
-              <button class="btn-audio-sentence" id="btnHearSentence" onclick="speakCurrentSentence()" title="Listen to sentence">
-                <span>🔊 Hear Sentence</span>
-              </button>
-              <button class="btn-next-sentence" id="btnNextSentence" onclick="nextSentenceChallenge()" style="display:none;">
-                <span>Next Challenge →</span>
-              </button>
+            <p class="wotd-sentence" id="wotdSentence">我们都是好朋友。(Wǒmen dōu shì hǎo péngyou.) — We are all good friends.</p>
+            <div class="wotd-actions">
+              <button class="btn btn-ghost-light" onclick="cycleWotd(-1)" aria-label="Previous word"><svg class="ic flip-x"><use href="#i-arrow"/></svg> Previous</button>
+              <button class="btn btn-gold" onclick="playWotdAudio()"><svg class="ic"><use href="#i-sound"/></svg> Listen</button>
+              <button class="btn btn-ghost-light" onclick="cycleWotd(1)">Next word <svg class="ic"><use href="#i-arrow"/></svg></button>
             </div>
-
-            <!-- Feedback Alert Box -->
-            <div class="sentence-feedback-box" id="sentenceFeedbackBox" style="display:none;"></div>
-          </div>
-        </div>
-
-        <!-- 3. TAB: DOWNLOADABLE PDF GUIDES -->
-        <div class="lab-tab-panel" id="labPdfPanel">
-          <div class="pdf-downloads-grid">
-            <div class="pdf-card glass-panel">
-              <div class="pdf-icon bg-amber">📄</div>
-              <h4>HSK 1–3 Essential 500 Vocabulary Cheatsheet</h4>
-              <p>Complete character stroke guide, pinyin, and English meanings with daily memory checkpoints.</p>
-              <button class="btn-primary-glass" onclick="openDemoModalForCohort('Myself')">Request Free PDF on WhatsApp</button>
-            </div>
-
-            <div class="pdf-card glass-panel">
-              <div class="pdf-icon bg-blue">📑</div>
-              <h4>Chinese Sentence Formation & Grammar Blueprint</h4>
-              <p>Master Subject + Time + Location + Verb + Object without getting confused by word order.</p>
-              <button class="btn-primary-glass" onclick="openDemoModalForCohort('Myself')">Request Free PDF on WhatsApp</button>
-            </div>
-
-            <div class="pdf-card glass-panel">
-              <div class="pdf-icon bg-emerald">📊</div>
-              <h4>100 Essential Business Chinese Phrases for Importers</h4>
-              <p>Essential dialogue for factory visits, Canton Fair price negotiation, and WeChat supplier chats.</p>
-              <button class="btn-primary-glass" onclick="openDemoModalForCohort('Myself')">Request Free PDF on WhatsApp</button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- WORD OF THE DAY (Interactive Widget) -->
-    <section class="section-container" id="wotd">
-      <div class="wotd-card glass-panel animate-fade-in">
-        <div class="wotd-badge">
-          <span class="wotd-dot"></span>
-          <span>DAILY CHINESE PRACTICE WIDGET</span>
-        </div>
-        <div class="wotd-content">
-          <div class="wotd-main">
-            <span class="wotd-hanzi" id="wotdHanzi">朋友</span>
-            <div class="wotd-meta">
-              <span class="wotd-pinyin" id="wotdPinyin">péngyou</span>
-              <span class="wotd-meaning" id="wotdMeaning">Friend / Companion</span>
-            </div>
-          </div>
-          <div class="wotd-sentence">
-            <span class="wotd-sample-label">Example sentence:</span>
-            <p id="wotdSentence">我们都是好朋友。(Wǒmen dōu shì hǎo péngyou.) — We are all good friends.</p>
-          </div>
-        </div>
-        <div class="wotd-actions">
-          <button class="btn-wotd-listen" onclick="playWotdAudio()">
-            <span>🔊 Listen Pronunciation</span>
-          </button>
-          <button class="btn-wotd-next" onclick="cycleWotd()">
-            <span>Next Word →</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- WHO IS THIS FOR? (4 PILLARS) -->
-    <section id="learners" class="section-container">
-      <div class="section-header">
-        <span class="section-tag">Customized Programs</span>
-        <h2 class="section-title">Who Is This For?</h2>
-        <p class="section-desc">Practical linguistic and professional pathways designed for your exact career and academic trajectory.</p>
-      </div>
-
-      <div class="personas-grid">
-        <!-- 1. For Kids -->
-        <div class="persona-card glass-panel" onclick="scrollToSection('kids')">
-          <div class="persona-badge-wrap bg-rose">
-            <span class="hanzi-badge">🐼</span>
-          </div>
-          <h3 class="persona-title">For Kids (Ages 5–15)</h3>
-          <p class="persona-desc">Fun, game-based learning with songs, calligraphy, and Chinese folk stories. Builds native-like pronunciation naturally early in life.</p>
-          <div class="persona-action-row">
-            <span class="persona-focus-tag">YCT Exam & Phonics</span>
-            <span class="link-arrow">Explore Kids →</span>
-          </div>
-        </div>
-
-        <!-- 2. For Business Professionals -->
-        <div class="persona-card glass-panel featured-persona" onclick="scrollToSection('business')">
-          <div class="persona-badge-wrap bg-amber">
-            <span class="hanzi-badge">商</span>
-          </div>
-          <div class="card-ribbon">Most Popular</div>
-          <h3 class="persona-title">For Business & Traders</h3>
-          <p class="persona-desc">Master supplier negotiation, quality audits, factory visits in Yiwu/Guangzhou, and Canton Fair preparation with cultural business etiquette.</p>
-          <div class="persona-action-row">
-            <span class="persona-focus-tag">B2B Trade & Sourcing</span>
-            <span class="link-arrow">Explore Business →</span>
-          </div>
-        </div>
-
-        <!-- 3. For Students Going to China -->
-        <div class="persona-card glass-panel" onclick="scrollToSection('study-china')">
-          <div class="persona-badge-wrap bg-blue">
-            <span class="hanzi-badge">学</span>
-          </div>
-          <h3 class="persona-title">For Students & Study in China</h3>
-          <p class="persona-desc">End-to-end guidance for university admissions, CSC Chinese Government Scholarships, document legalization, and HSK 1–6 exam prep.</p>
-          <div class="persona-action-row">
-            <span class="persona-focus-tag">CSC Scholarships & HSK</span>
-            <span class="link-arrow">Check Eligibility →</span>
-          </div>
-        </div>
-
-        <!-- 4. For Businesses & Chinese Visitors -->
-        <div class="persona-card glass-panel" onclick="scrollToSection('services')">
-          <div class="persona-badge-wrap bg-emerald">
-            <span class="hanzi-badge">译</span>
-          </div>
-          <h3 class="persona-title">For Companies & Visitors</h3>
-          <p class="persona-desc">On-demand certified interpreters in India and China, certified document translation (Chinese ↔ English ↔ Hindi), and corporate language staffing.</p>
-          <div class="persona-action-row">
-            <span class="persona-focus-tag">Interpretation & Translation</span>
-            <span class="link-arrow">Get a Quote →</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION: CHINESE FOR KIDS -->
-    <section id="kids" class="section-container">
-      <div class="kids-banner glass-panel">
-        <div class="kids-grid">
-          <div class="kids-content">
-            <span class="kids-tag">🐼 Ages 5 to 15 Years</span>
-            <h2 class="kids-title">Make Your Child Fluent in the Language of the Future</h2>
-            <p class="kids-desc">Interactive, joyful Mandarin lessons blending cartoons, songs, games, and cultural workshops that make tones effortless for young minds.</p>
-            
-            <div class="kids-highlights-list">
-              <div class="highlight-item">
-                <span class="highlight-icon">🎨</span>
-                <span><strong>Character Drawing Games:</strong> Visual stroke-order games that build cognitive memory.</span>
-              </div>
-              <div class="highlight-item">
-                <span class="highlight-icon">🏮</span>
-                <span><strong>Cultural Celebrations:</strong> Chinese New Year, lantern riddles & Mid-Autumn storytelling.</span>
-              </div>
-              <div class="highlight-item">
-                <span class="highlight-icon">🏆</span>
-                <span><strong>Small Batches (4–6 Kids):</strong> High-attention 1-on-1 focus with verified, child-friendly teachers.</span>
-              </div>
-            </div>
+    <!-- KIDS -->
+    <section class="section" id="kids">
+      <div class="container">
+        <div class="kids">
+          <div class="kids-copy">
+            <span class="kicker" style="color:#C8102E">Ages 5 to 15</span>
+            <h2 class="section-title left">Make your child fluent in the language of the future</h2>
+            <p class="section-desc left">Joyful Mandarin lessons that blend cartoons, songs, games and cultural workshops, so tones feel effortless for young minds.</p>
 
-            <!-- Age Cohorts -->
-            <div class="cohorts-row">
-              <div class="cohort-pill">
-                <strong>Little Pandas</strong>
-                <span>5–7 yrs • Sounds & Songs</span>
-              </div>
-              <div class="cohort-pill">
-                <strong>Young Explorers</strong>
-                <span>8–11 yrs • YCT Level 1–2</span>
-              </div>
-              <div class="cohort-pill">
-                <strong>Junior Achievers</strong>
-                <span>12–15 yrs • HSK & Reading</span>
-              </div>
-            </div>
-
-            <div class="kids-cta-row">
-              <button class="btn-kids-cta" onclick="openDemoModalForCohort('Child')">Book a Free Trial Class for Your Child</button>
-              <a href="https://wa.me/919903544047?text=Hi%20VasEntra%2C%20I%20want%20to%20know%20more%20about%20Chinese%20for%20Kids." target="_blank" rel="noopener" class="btn-whatsapp-simple">
-                <span>WhatsApp Parent Desk</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="kids-visual-card glass-panel">
-            <div class="panda-mascot-circle">🐼</div>
-            <h3>Parent Peace of Mind</h3>
-            <ul class="kids-perks-list">
-              <li>✓ Monthly recorded video progress reports</li>
-              <li>✓ Regular Parent-Teacher feedback meets</li>
-              <li>✓ Safe, background-verified educators</li>
-              <li>✓ Official YCT (Youth Chinese Test) certification</li>
+            <ul class="feature-list">
+              <li><span class="fi" style="--c:#E07BB5">画</span><div><strong>Character drawing games</strong><span>Visual stroke-order games that build memory.</span></div></li>
+              <li><span class="fi" style="--c:#EC6B6B">灯</span><div><strong>Cultural celebrations</strong><span>Chinese New Year, lantern riddles and Mid-Autumn stories.</span></div></li>
+              <li><span class="fi" style="--c:#5B8DEF">小</span><div><strong>Small batches (4–6 kids)</strong><span>Plenty of individual attention from child-friendly teachers.</span></div></li>
             </ul>
-            <div class="guarantee-box">
-              <span>⭐️ 100% Fun Guarantee: If your child doesn't love the first class, it's completely free.</span>
+
+            <div class="cohorts">
+              <div class="cohort"><strong>Little Pandas</strong><span>5–7 yrs · Sounds &amp; songs</span></div>
+              <div class="cohort"><strong>Young Explorers</strong><span>8–11 yrs · YCT 1–2</span></div>
+              <div class="cohort"><strong>Junior Achievers</strong><span>12–15 yrs · HSK &amp; reading</span></div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-navy" onclick="openDemoModalForCohort('Child')">Book a free trial for your child</button>
+              <a href="https://wa.me/919903544047?text=Hi%20VasEntra%2C%20I%20want%20to%20know%20more%20about%20Chinese%20for%20Kids." target="_blank" rel="noopener" class="btn btn-outline"><svg class="ic"><use href="#i-wa"/></svg> WhatsApp parent desk</a>
+            </div>
+          </div>
+
+          <div class="kids-card">
+            <div class="kids-card-top"><span class="panda">🐼</span><h3>Parent peace of mind</h3></div>
+            <ul class="check-list">
+              <li><svg class="ic"><use href="#i-check"/></svg> Monthly video progress reports</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Regular parent-teacher feedback meets</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Safe, background-verified educators</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Official YCT (Youth Chinese Test) certification</li>
+            </ul>
+            <div class="guarantee">If your child doesn't love the first class, it's completely free.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSINESS -->
+    <section class="section section-tint" id="business">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Corporate &amp; trade</span>
+          <h2 class="section-title">Chinese for business professionals</h2>
+          <p class="section-desc">Practical business Mandarin for importers, exporters, manufacturers and corporate teams who deal directly with China.</p>
+        </div>
+
+        <div class="biz-grid">
+          <div class="biz-card reveal" style="--c:#D35400">
+            <span class="biz-tag">B2B Trade</span>
+            <h3>Sourcing &amp; supplier negotiation</h3>
+            <p>Hold your own in factory tours, sample reviews, price discussions and WeChat chats in Yiwu, Guangzhou and Shenzhen.</p>
+            <ul class="check-list sm">
+              <li><svg class="ic"><use href="#i-check"/></svg> Raw material, MOQ and shipping vocabulary</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> WeChat business phrasing and invoices</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Guanxi, face and banquet etiquette</li>
+            </ul>
+          </div>
+          <div class="biz-card reveal" style="--c:#2563EB">
+            <span class="biz-tag">Events &amp; expos</span>
+            <h3>Canton Fair &amp; trade show prep</h3>
+            <p>A fast-track course for entrepreneurs attending the Canton Fair, China Hi-Tech Fair or trade delegations.</p>
+            <ul class="check-list sm">
+              <li><svg class="ic"><use href="#i-check"/></svg> Pitches and company introductions</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Product specifications and lead times</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Price bargaining and contract terms</li>
+            </ul>
+          </div>
+          <div class="biz-card reveal" style="--c:#138A72">
+            <span class="biz-tag">Corporate teams</span>
+            <h3>Corporate group training</h3>
+            <p>Online or on-site programmes for engineering, logistics, procurement and supply-chain teams.</p>
+            <ul class="check-list sm">
+              <li><svg class="ic"><use href="#i-check"/></svg> Industry terminology (machinery, electronics, pharma)</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Weekend batches for working executives</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Post-course competence assessments</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div>
+            <h4>Need an interpreter or contract translation for your next China trip?</h4>
+            <p>Interpreters available in Beijing, Shanghai, Guangzhou and Yiwu.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-gold" onclick="openQuoteModal('Interpretation')">Hire an interpreter</button>
+            <button class="btn btn-ghost-light" onclick="openDemoModalForCohort('Myself')">Book a consultation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDY IN CHINA -->
+    <section class="section" id="study-china">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Study in China assistance</span>
+          <h2 class="section-title">Study in China, with complete admission support</h2>
+          <p class="section-desc">University shortlisting, CSC government scholarships, document translation, JW202 and visa processing, plus a Mandarin foundation before you fly.</p>
+        </div>
+
+        <div class="programs">
+          <span class="program">Bachelor's</span>
+          <span class="program">Master's</span>
+          <span class="program">MBA</span>
+          <span class="program">Ph.D.</span>
+          <span class="program">MBBS</span>
+          <span class="program">Chinese Language Program</span>
+        </div>
+
+        <div class="china-grid">
+          <div class="china-intro">
+            <h3>Why choose China for higher studies?</h3>
+            <p>China is home to world-renowned universities such as Tsinghua, Peking, Fudan and Zhejiang, with programmes taught in English and Chinese, modern campuses and generous scholarships.</p>
+            <div class="grants">
+              <div class="grant"><h4>Chinese Government Scholarship (CSC)</h4><p>Tuition waiver, free accommodation and a monthly living allowance (¥2,500 – ¥3,500/month).</p></div>
+              <div class="grant"><h4>Provincial &amp; city grants</h4><p>Tuition relief from Shanghai, Jiangsu, Zhejiang and Beijing municipal foundations.</p></div>
+              <div class="grant"><h4>University &amp; merit grants</h4><p>Academic scholarships for Bachelor's, Master's, Ph.D. and one-year language programmes.</p></div>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <h3>Our 7-step admission &amp; visa roadmap</h3>
+            <ol class="steps">
+              <li><strong>Free profile evaluation</strong><span>Marks, language background and career goals.</span></li>
+              <li><strong>University selection</strong><span>Shortlist universities and English or Chinese-taught degrees.</span></li>
+              <li><strong>Scholarship preparation</strong><span>SOP, study plan, research proposal and recommendation letters.</span></li>
+              <li><strong>Legal translation</strong><span>Translate and notarise transcripts, degrees and police clearance.</span></li>
+              <li><strong>Application filing</strong><span>Submission to university portals and CSC authorities.</span></li>
+              <li><strong>JW202 &amp; visa (X1/X2)</strong><span>Admission letter, JW202 form and student visa.</span></li>
+              <li><strong>Pre-departure briefing</strong><span>Survival Mandarin, WeChat and Alipay setup, airport pickup.</span></li>
+            </ol>
+            <button class="btn btn-gold btn-block" onclick="openEligibilityModal()">Check your eligibility for free</button>
+            <span class="fine">No obligation · Personalised report within 24 hours</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section section-tint" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Language services</span>
+          <h2 class="section-title">Interpretation, translation &amp; localisation</h2>
+          <p class="section-desc">Professional language support for business, education, medical, legal and other sectors, delivered across India, China, Nepal and Bhutan.</p>
+        </div>
+
+        <div class="service-grid">
+          <div class="service-card reveal"><span class="service-icon"><svg class="ic"><use href="#i-mic"/></svg></span><h3>Interpretation</h3><p>Simultaneous, consecutive and telephone interpretation for meetings, factory floors, hospitals and expos.</p></div>
+          <div class="service-card reveal"><span class="service-icon"><svg class="ic"><use href="#i-lang"/></svg></span><h3>Translation</h3><p>Chinese ↔ English ↔ Hindi translation of legal, technical, business and academic documents, with certified stamping.</p></div>
+          <div class="service-card reveal"><span class="service-icon"><svg class="ic"><use href="#i-edit"/></svg></span><h3>Proofreading &amp; Editing</h3><p>A second expert review so your translated content is accurate, consistent and reads naturally.</p></div>
+          <div class="service-card reveal"><span class="service-icon"><svg class="ic"><use href="#i-wave"/></svg></span><h3>Transcription</h3><p>Audio and video recordings turned into accurate written text, reviewed by a professional.</p></div>
+          <div class="service-card reveal"><span class="service-icon"><svg class="ic"><use href="#i-cc"/></svg></span><h3>Captioning &amp; Subtitling</h3><p>Closed captions, open captions and burned-in subtitles in the formats your platform needs.</p></div>
+          <div class="service-card reveal"><span class="service-icon"><svg class="ic"><use href="#i-phone2"/></svg></span><h3>App &amp; Website Localisation</h3><p>Adapt language, design, images and functionality so your product feels local in every market.</p></div>
+          <div class="service-card reveal"><span class="service-icon"><svg class="ic"><use href="#i-globe"/></svg></span><h3>Internationalisation (i18n)</h3><p>Prepare websites and apps for many languages, so future localisation is quick and affordable.</p></div>
+          <div class="service-card reveal"><span class="service-icon"><svg class="ic"><use href="#i-plane"/></svg></span><h3>Tours &amp; Travel</h3><p>Travel assistance and customised tours for foreign visitors in India, with bilingual support throughout.</p></div>
+        </div>
+
+        <div class="service-detail">
+          <div class="detail-col">
+            <h4>Interpretation in India</h4>
+            <ul class="check-list sm">
+              <li><svg class="ic"><use href="#i-check"/></svg> Chinese delegations and technical visits</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Factory machine installations</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Legal, tax and corporate appointments</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Hospital and travel accompaniment</li>
+            </ul>
+          </div>
+          <div class="detail-col">
+            <h4>Interpretation in China</h4>
+            <ul class="check-list sm">
+              <li><svg class="ic"><use href="#i-check"/></svg> Canton Fair and industry trade shows</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Supplier audits in Yiwu and Shenzhen</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Contract and settlement talks</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Factory inspection and quality checks</li>
+            </ul>
+          </div>
+          <div class="detail-col">
+            <h4>Why clients trust us</h4>
+            <ul class="check-list sm">
+              <li><svg class="ic"><use href="#i-check"/></svg> Strict NDA on every document</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Urgent 24–48 hour turnaround available</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Hourly, half-day and multi-day packages</li>
+            </ul>
+            <div class="btn-col">
+              <button class="btn btn-navy btn-block" onclick="openQuoteModal('Interpretation')">Request interpretation quote</button>
+              <button class="btn btn-outline btn-block" onclick="openQuoteModal('Translation')">Get a translation quote</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION: CHINESE FOR BUSINESS PROFESSIONALS -->
-    <section id="business" class="section-container">
-      <div class="section-header">
-        <span class="section-tag">Corporate & Trade Mastery</span>
-        <h2 class="section-title">Chinese for Business Professionals</h2>
-        <p class="section-desc">Practical Business Mandarin designed for importers, exporters, manufacturers, and corporate leaders dealing directly with China.</p>
-      </div>
-
-      <div class="business-grid">
-        <div class="biz-feature-card glass-panel">
-          <div class="biz-card-header">
-            <span class="biz-badge bg-amber">B2B Trade</span>
-            <h3>Sourcing & Supplier Negotiation</h3>
+    <!-- OUTSOURCING -->
+    <section class="section" id="outsourcing">
+      <div class="container">
+        <div class="banner-navy">
+          <div>
+            <span class="kicker kicker-light">Staffing &amp; enterprise solutions</span>
+            <h2>Chinese language experts for your business, on demand</h2>
+            <p>Hiring Chinese-speaking staff in India is hard. We provide vetted bilingual professionals, contract translators, customer support executives and on-site factory interpreters.</p>
+            <div class="pill-row">
+              <span>Contract interpreters</span><span>Sourcing specialists</span><span>Factory on-site support</span><span>App &amp; web localisation</span>
+            </div>
           </div>
-          <p>Gain the upper hand in factory tours, sample evaluations, pricing disputes, and WeChat conversations in Yiwu, Guangzhou, and Shenzhen.</p>
-          <ul class="biz-points">
-            <li>• Raw material, MOQ, and shipping vocabulary</li>
-            <li>• WeChat business phrasing and invoice drafting</li>
-            <li>• Understanding *Guanxi*, face, and banquet etiquette</li>
-          </ul>
-        </div>
-
-        <div class="biz-feature-card glass-panel">
-          <div class="biz-card-header">
-            <span class="biz-badge bg-blue">Events & Expos</span>
-            <h3>Canton Fair & Trade Show Prep</h3>
+          <div class="btn-col">
+            <button class="btn btn-gold btn-block" onclick="openQuoteModal('Outsourcing')">Talk to our enterprise team</button>
+            <a href="tel:+919903544047" class="btn btn-ghost-light btn-block"><svg class="ic"><use href="#i-phone"/></svg> +91 99035 44047</a>
           </div>
-          <p>A fast-track crash course designed specifically for entrepreneurs attending the Canton Fair, China Hi-Tech Fair, or bilateral trade delegations.</p>
-          <ul class="biz-points">
-            <li>• Elevator pitches and company introductions</li>
-            <li>• Asking product specifications and lead times</li>
-            <li>• On-the-spot price bargaining and contract terms</li>
-          </ul>
-        </div>
-
-        <div class="biz-feature-card glass-panel">
-          <div class="biz-card-header">
-            <span class="biz-badge bg-emerald">Corporate Teams</span>
-            <h3>Corporate Group Training</h3>
-          </div>
-          <p>Tailored online or on-site language programs for engineering, logistics, procurement, and supply-chain divisions of leading enterprises.</p>
-          <ul class="biz-points">
-            <li>• Customized industry terminology (machinery, electronics, pharma)</li>
-            <li>• Weekend flexible batches for working executives</li>
-            <li>• Post-course bilingual competence assessments</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="biz-bottom-bar glass-panel">
-        <div>
-          <h4>Need an interpreter or contract translation for your next China trip?</h4>
-          <p>We provide certified interpreters across Beijing, Shanghai, Guangzhou & Yiwu.</p>
-        </div>
-        <div class="biz-action-group">
-          <button class="btn-primary-glass" onclick="openQuoteModal('Interpretation')">Hire an Interpreter</button>
-          <button class="btn-secondary-glass" onclick="openDemoModalForCohort('Myself')">Book Business Consultation</button>
         </div>
       </div>
     </section>
 
-    <!-- HSK LEARNING JOURNEY (INTERACTIVE ROADMAP) -->
-    <section id="courses" class="section-container">
-      <div class="section-header">
-        <span class="section-tag">Step-by-Step Pathway</span>
-        <h2 class="section-title">HSK 1 to HSK 6 Curriculum</h2>
-        <p class="section-desc">The international gold standard for Mandarin Chinese certification. Click any level to view vocabulary, duration, and course outline.</p>
-      </div>
-
-      <!-- Segmented Level Switcher -->
-      <div class="level-segmented-control" role="tablist">
-        <button class="level-tab active" data-level="1" onclick="selectLevel(1)">
-          <span class="tab-level-num">1</span>
-          <span class="tab-level-text">HSK 1</span>
-        </button>
-        <button class="level-tab" data-level="2" onclick="selectLevel(2)">
-          <span class="tab-level-num">2</span>
-          <span class="tab-level-text">HSK 2</span>
-        </button>
-        <button class="level-tab" data-level="3" onclick="selectLevel(3)">
-          <span class="tab-level-num">3</span>
-          <span class="tab-level-text">HSK 3</span>
-        </button>
-        <button class="level-tab" data-level="4" onclick="selectLevel(4)">
-          <span class="tab-level-num">4</span>
-          <span class="tab-level-text">HSK 4</span>
-        </button>
-        <button class="level-tab" data-level="5" onclick="selectLevel(5)">
-          <span class="tab-level-num">5</span>
-          <span class="tab-level-text">HSK 5</span>
-        </button>
-        <button class="level-tab" data-level="6" onclick="selectLevel(6)">
-          <span class="tab-level-num">6</span>
-          <span class="tab-level-text">HSK 6</span>
-        </button>
-      </div>
-
-      <!-- Dynamic Level Display Card -->
-      <div class="level-detail-card glass-panel" id="levelDisplay">
-        <!-- Rendered dynamically by app.js -->
-      </div>
-    </section>
-
-    <!-- SECTION: STUDY IN CHINA & SCHOLARSHIPS -->
-    <section id="study-china" class="section-container">
-      <div class="section-header">
-        <span class="section-tag">Global Education Gateway</span>
-        <h2 class="section-title">Study in China on a Scholarship</h2>
-        <p class="section-desc">Comprehensive guidance: university shortlisting, CSC government scholarships, JW202 visa processing, and language foundation.</p>
-      </div>
-
-      <div class="scholarship-hero-card glass-panel">
-        <div class="scholarship-intro">
-          <span class="scholarship-tag">Full & Partial Grants</span>
-          <h3>Why Choose China for Higher Studies?</h3>
-          <p>China is home to world-renowned universities (Tsinghua, Peking, Fudan, Zhejiang) offering programs taught in English and Chinese with subsidized tuition, modern infrastructure, and generous government stipends.</p>
-          
-          <div class="scholarship-types-grid">
-            <div class="grant-card">
-              <h4>Chinese Govt. Scholarship (CSC)</h4>
-              <p>100% Tuition waiver, free accommodation + monthly living allowance (¥2,500 – ¥3,500/mo).</p>
-            </div>
-            <div class="grant-card">
-              <h4>Provincial & City Grants</h4>
-              <p>Tuition relief across Shanghai, Jiangsu, Zhejiang, and Beijing municipal foundations.</p>
-            </div>
-            <div class="grant-card">
-              <h4>University & Merit Grants</h4>
-              <p>Direct academic scholarships for Bachelor's, Master's, PhD, and 1-year language immersion.</p>
-            </div>
-          </div>
+    <!-- RESOURCES -->
+    <section class="section section-tint" id="resources">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Free learning resources</span>
+          <h2 class="section-title">Trusted tools we recommend to every learner</h2>
+          <p class="section-desc">Official sites and free tools to use alongside your classes. These are independent websites, not run by VasEntra.</p>
         </div>
-      </div>
-
-      <!-- 7-Step Process Timeline -->
-      <div class="timeline-wrapper glass-panel">
-        <h3 class="timeline-title">Our 7-Step Admission & Visa Roadmap</h3>
-        <div class="timeline-steps">
-          <div class="timeline-step">
-            <div class="step-circle">1</div>
-            <h4>Free Profile Evaluation</h4>
-            <p>Assess academic CGPA, language background & career objectives.</p>
-          </div>
-          <div class="timeline-step">
-            <div class="step-circle">2</div>
-            <h4>University Selection</h4>
-            <p>Shortlist target universities & English-taught or Chinese-taught degrees.</p>
-          </div>
-          <div class="timeline-step">
-            <div class="step-circle">3</div>
-            <h4>Scholarship Prep</h4>
-            <p>Draft compelling SOP, study plan, research proposal & recommendation letters.</p>
-          </div>
-          <div class="timeline-step">
-            <div class="step-circle">4</div>
-            <h4>Legal Translation</h4>
-            <p>Translate & notarize transcripts, degree certificates, and police clearances.</p>
-          </div>
-          <div class="timeline-step">
-            <div class="step-circle">5</div>
-            <h4>Application Filing</h4>
-            <p>Official submission to university portals & CSC scholarship authorities.</p>
-          </div>
-          <div class="timeline-step">
-            <div class="step-circle">6</div>
-            <h4>JW202 & Visa (X1/X2)</h4>
-            <p>Secure official admission letter, JW202 form & student visa endorsement.</p>
-          </div>
-          <div class="timeline-step">
-            <div class="step-circle">7</div>
-            <h4>Pre-Departure Briefing</h4>
-            <p>Survival Mandarin crash course, WeChat/Alipay setup & airport pickup.</p>
-          </div>
-        </div>
-
-        <div class="timeline-cta-box">
-          <button class="btn-enrol-gold" onclick="openEligibilityModal()">Check Your Eligibility for Free</button>
-          <span class="timeline-note">No obligation • Personalized report within 24 hours</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION: INTERPRETATION & TRANSLATION SERVICES -->
-    <section id="services" class="section-container">
-      <div class="section-header">
-        <span class="section-tag">B2B Language Operations</span>
-        <h2 class="section-title">Professional Interpretation & Translation</h2>
-        <p class="section-desc">Bridging communication friction across commercial negotiations, technical machinery setups, and legal agreements.</p>
-      </div>
-
-      <div class="services-dual-grid">
-        <!-- Service Block 1: Interpretation -->
-        <div class="service-box glass-panel">
-          <div class="service-icon-wrap bg-blue">
-            <span class="service-emoji">🎙️</span>
-          </div>
-          <h3>Interpretation Services</h3>
-          <p class="service-sub">Native-fluent bilingual specialists for meetings, plant floors, and international expos.</p>
-
-          <div class="service-sub-columns">
-            <div class="service-sub-col">
-              <h4>🇮🇳 In India:</h4>
-              <ul>
-                <li>• Chinese delegations & tech visits</li>
-                <li>• Factory machine installations</li>
-                <li>• Legal, tax, and corporate appointments</li>
-                <li>• Hospital & travel accompaniment</li>
-              </ul>
-            </div>
-            <div class="service-sub-col">
-              <h4>🇨🇳 In China:</h4>
-              <ul>
-                <li>• Canton Fair & industry trade shows</li>
-                <li>• Supplier audits in Yiwu & Shenzhen</li>
-                <li>• Contract disputes & settlement talks</li>
-                <li>• Factory inspection & quality checks</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="service-pricing-badge">
-            <span>Flexible Packages: Hourly • Half-Day • Multi-Day Deployments</span>
-          </div>
-          <button class="btn-primary-glass" style="width:100%;" onclick="openQuoteModal('Interpretation')">Request Interpretation Quote</button>
-        </div>
-
-        <!-- Service Block 2: Translation -->
-        <div class="service-box glass-panel">
-          <div class="service-icon-wrap bg-emerald">
-            <span class="service-emoji">📄</span>
-          </div>
-          <h3>Document Translation</h3>
-          <p class="service-sub">High-precision translation across <strong>Chinese ↔ English ↔ Hindi</strong> with certified stamping.</p>
-
-          <div class="service-types-list">
-            <div class="doc-type-pill">
-              <strong>Legal:</strong> Contracts, NDAs, court papers, MoUs
-            </div>
-            <div class="doc-type-pill">
-              <strong>Technical:</strong> Machinery user guides, CAD drawings, patents
-            </div>
-            <div class="doc-type-pill">
-              <strong>Business:</strong> Product catalogs, presentations, websites
-            </div>
-            <div class="doc-type-pill">
-              <strong>Academic:</strong> Degrees, marksheets, medical clearance forms
-            </div>
-          </div>
-
-          <div class="service-trust-features">
-            <span>🔒 Strict Non-Disclosure Agreement (NDA) guarantee</span>
-            <span>⚡ Urgent turnaround within 24–48 hours available</span>
-          </div>
-          <button class="btn-primary-glass" style="width:100%;" onclick="openQuoteModal('Translation')">Upload Document for Free Quote</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION: CORPORATE OUTSOURCING -->
-    <section class="section-container" id="outsourcing">
-      <div class="outsourcing-banner glass-panel">
-        <div class="outsourcing-left">
-          <span class="outsourcing-tag">Staffing & Enterprise Solutions</span>
-          <h2>Chinese Language Experts for Your Business, On Demand</h2>
-          <p>Struggling to hire Chinese-speaking staff in India? We provide pre-vetted bilingual professionals, long-term contract translators, customer support executives, and on-site factory interpreters.</p>
-          <div class="outsourcing-pills">
-            <span>✓ Contract Interpreters</span>
-            <span>✓ Sourcing Specialists</span>
-            <span>✓ Factory On-Site Support</span>
-            <span>✓ App & Web Localization</span>
-          </div>
-        </div>
-        <div class="outsourcing-right">
-          <button class="btn-enrol-gold" onclick="openQuoteModal('Outsourcing')">Talk to Our Enterprise Team</button>
-          <a href="tel:+919903544047" class="btn-secondary-glass">
-            <span class="btn-icon">📞</span>
-            <span>Call Corporate Desk: +91 99035 44047</span>
+        <div class="resource-grid">
+          <a class="resource" href="https://www.chinesetest.cn/" target="_blank" rel="noopener">
+            <span class="resource-hanzi" style="--c:#C8102E">考</span>
+            <div><h4>Official HSK test registration <svg class="ic"><use href="#i-ext"/></svg></h4><p>Chinese Tests Service website: find test centres and dates and register for HSK, HSKK and YCT.</p><span class="resource-url">chinesetest.cn</span></div>
+          </a>
+          <a class="resource" href="https://www.campuschina.org/" target="_blank" rel="noopener">
+            <span class="resource-hanzi" style="--c:#2563EB">留</span>
+            <div><h4>CSC Study in China portal <svg class="ic"><use href="#i-ext"/></svg></h4><p>The China Scholarship Council's official site for Chinese Government Scholarship information.</p><span class="resource-url">campuschina.org</span></div>
+          </a>
+          <a class="resource" href="https://www.mdbg.net/chinese/dictionary" target="_blank" rel="noopener">
+            <span class="resource-hanzi" style="--c:#138A72">词</span>
+            <div><h4>MDBG Chinese dictionary <svg class="ic"><use href="#i-ext"/></svg></h4><p>Free online Chinese–English dictionary with pinyin, examples and handwriting lookup.</p><span class="resource-url">mdbg.net</span></div>
+          </a>
+          <a class="resource" href="https://www.pleco.com/" target="_blank" rel="noopener">
+            <span class="resource-hanzi" style="--c:#D35400">典</span>
+            <div><h4>Pleco dictionary app <svg class="ic"><use href="#i-ext"/></svg></h4><p>The most popular Chinese dictionary app for phones, with flashcards and a camera reader.</p><span class="resource-url">pleco.com</span></div>
+          </a>
+          <a class="resource" href="https://hanziwriter.org/" target="_blank" rel="noopener">
+            <span class="resource-hanzi" style="--c:#7C3AED">写</span>
+            <div><h4>Stroke order practice <svg class="ic"><use href="#i-ext"/></svg></h4><p>See how any character is written stroke by stroke and practise writing it yourself.</p><span class="resource-url">hanziwriter.org</span></div>
+          </a>
+          <a class="resource" href="#study-lab">
+            <span class="resource-hanzi" style="--c:#9D174D">练</span>
+            <div><h4>VasEntra Study Lab</h4><p>Our own free vocabulary vault and sentence builder, right here on this page.</p><span class="resource-url">Open the lab ↑</span></div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- WHAT YOU WILL GAIN -->
-    <section id="outcomes" class="section-container">
-      <div class="section-header">
-        <span class="section-tag">Proven Results</span>
-        <h2 class="section-title">What You Will Gain</h2>
-        <p class="section-desc">Practical linguistic capability built for tangible personal, academic, and business returns.</p>
-      </div>
-
-      <div class="outcomes-grid">
-        <div class="outcome-card glass-panel">
-          <div class="outcome-icon-check">✓</div>
-          <div>
-            <h4>Accurate Pinyin and Tones</h4>
-            <p>Master tone inflection early to be understood naturally by native Mandarin speakers.</p>
-          </div>
+    <!-- OUTCOMES -->
+    <section class="section" id="outcomes">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">What you will gain</span>
+          <h2 class="section-title">Real skills you can use from week one</h2>
         </div>
-        <div class="outcome-card glass-panel">
-          <div class="outcome-icon-check">✓</div>
-          <div>
-            <h4>Solid Grammar and Vocabulary</h4>
-            <p>Intuitive sentence construction without robotic memorization or syntactic confusion.</p>
-          </div>
+        <div class="outcome-grid">
+          <div class="outcome"><svg class="ic"><use href="#i-check"/></svg><div><h4>Accurate pinyin and tones</h4><p>Be understood naturally by native speakers.</p></div></div>
+          <div class="outcome"><svg class="ic"><use href="#i-check"/></svg><div><h4>Solid grammar and vocabulary</h4><p>Build sentences intuitively, without rote memorisation.</p></div></div>
+          <div class="outcome"><svg class="ic"><use href="#i-check"/></svg><div><h4>Read, write, type and email</h4><p>Communicate on WeChat, email and business messaging.</p></div></div>
+          <div class="outcome"><svg class="ic"><use href="#i-check"/></svg><div><h4>Cultural and business etiquette</h4><p>Guanxi, banquet protocol and negotiation styles.</p></div></div>
+          <div class="outcome"><svg class="ic"><use href="#i-check"/></svg><div><h4>Confidence for the HSK exam</h4><p>Regular mock exams before the real test.</p></div></div>
+          <div class="outcome"><svg class="ic"><use href="#i-check"/></svg><div><h4>Career opportunities</h4><p>Qualify for bilingual roles in translation and corporate support.</p></div></div>
         </div>
-        <div class="outcome-card glass-panel">
-          <div class="outcome-icon-check">✓</div>
-          <div>
-            <h4>Read, Write, Type & Email in Chinese</h4>
-            <p>Communicate seamlessly via WeChat, email correspondence, and business messaging.</p>
-          </div>
-        </div>
-        <div class="outcome-card glass-panel">
-          <div class="outcome-icon-check">✓</div>
-          <div>
-            <h4>Cross-Cultural and Business Etiquette</h4>
-            <p>Understand *Guanxi*, banquet protocols, dining etiquette, and high-trust negotiation styles.</p>
-          </div>
-        </div>
-        <div class="outcome-card glass-panel">
-          <div class="outcome-icon-check">✓</div>
-          <div>
-            <h4>Confidence for the HSK Exam</h4>
-            <p>Real-time mock exams that ensure high percentile performance in official testing centers.</p>
-          </div>
-        </div>
-        <div class="outcome-card glass-panel">
-          <div class="outcome-icon-check">✓</div>
-          <div>
-            <h4>Roles in Translation & Corporate Support</h4>
-            <p>Direct qualification for high-demand bilingual opportunities across global industries.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Methodology Badges -->
-      <div class="assurance-strip glass-panel">
-        <div class="badge-pill">
-          <span class="pill-dot"></span>
-          <span>Weekly Quizzes</span>
-        </div>
-        <div class="badge-pill">
-          <span class="pill-dot"></span>
-          <span>Monthly Speaking Checks</span>
-        </div>
-        <div class="badge-pill">
-          <span class="pill-dot"></span>
-          <span>HSK Mock Exams</span>
-        </div>
-        <div class="badge-pill">
-          <span class="pill-dot"></span>
-          <span>Certificate for Every Module</span>
+        <div class="assurance">
+          <span>Weekly quizzes</span><span>Monthly speaking checks</span><span>HSK mock exams</span><span>Certificate for every module</span>
         </div>
       </div>
     </section>
 
-    <!-- TESTIMONIALS SECTION -->
-    <section class="section-container" id="testimonials">
-      <div class="section-header">
-        <span class="section-tag">Success Stories</span>
-        <h2 class="section-title">What Our Learners & Clients Say</h2>
-        <p class="section-desc">Real journeys from classrooms in India to factories and top universities in China.</p>
+    <!-- TESTIMONIALS -->
+    <section class="section section-tint" id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Success stories</span>
+          <h2 class="section-title">What our learners and clients say</h2>
+        </div>
+        <div class="testi-grid">
+          <figure class="testi">
+            <div class="stars">★★★★★</div>
+            <blockquote>"Before VasEntra, travelling to Yiwu was terrifying because of the language barrier. After their 3-month Business Mandarin course, I can negotiate MOQs and prices directly with factory owners."</blockquote>
+            <figcaption><span class="avatar" style="--c:#D35400">R</span><span><strong>Rajesh Mehta</strong><small>Electronics importer, New Delhi</small></span></figcaption>
+          </figure>
+          <figure class="testi">
+            <div class="stars">★★★★★</div>
+            <blockquote>"VasEntra helped me clear HSK 4 and guided my CSC scholarship application to Zhejiang University. I received a full tuition waiver plus a monthly stipend."</blockquote>
+            <figcaption><span class="avatar" style="--c:#2563EB">A</span><span><strong>Ananya Sen</strong><small>CSC scholar, Master's in Computer Science</small></span></figcaption>
+          </figure>
+          <figure class="testi">
+            <div class="stars">★★★★★</div>
+            <blockquote>"My 8-year-old daughter looks forward to her Mandarin class every weekend. She has already started writing characters and pronouncing tones accurately!"</blockquote>
+            <figcaption><span class="avatar" style="--c:#C8102E">P</span><span><strong>Priya Nair</strong><small>Parent of a Little Pandas student, Mumbai</small></span></figcaption>
+          </figure>
+        </div>
       </div>
+    </section>
 
-      <div class="testimonials-grid">
-        <div class="testi-card glass-panel">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">"Before VasEntra, traveling to Yiwu was terrifying with the language barrier. After their 3-month Business Mandarin crash course, I can negotiate MOQs and prices directly with factory owners without relying on brokers."</p>
-          <div class="testi-user">
-            <div class="testi-avatar bg-amber">R</div>
-            <div>
-              <strong class="user-name">Rajesh Mehta</strong>
-              <span class="user-sub">Electronics Importer, New Delhi</span>
-            </div>
-          </div>
+    <!-- DIVISIONS -->
+    <section class="section" id="divisions">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Every division, one family</span>
+          <h2 class="section-title">The VasEntra family</h2>
+          <p class="section-desc">Beyond languages, our specialist divisions support every part of working between India and China.</p>
         </div>
-
-        <div class="testi-card glass-panel">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">"VasEntra helped me clear HSK 4 and guided my CSC Chinese Government Scholarship application to Zhejiang University. I received a 100% tuition waiver plus monthly stipend. Their SOP editing was game-changing."</p>
-          <div class="testi-user">
-            <div class="testi-avatar bg-blue">A</div>
-            <div>
-              <strong class="user-name">Ananya Sen</strong>
-              <span class="user-sub">CSC Scholar, Master's in Computer Science</span>
-            </div>
+        <div class="division-grid">
+          <div class="division" style="--c:#EC6B6B">
+            <span class="division-num">01</span><h3>VasEntra Languages</h3><span class="division-sub">Mandarin mastery &amp; cultural fluency</span>
+            <p>HSK 1–5 courses, kids' Mandarin (YCT), business Chinese and the interactive Study Lab.</p>
+            <button class="division-link" onclick="openDemoModal()">Book free demo →</button>
           </div>
-        </div>
-
-        <div class="testi-card glass-panel">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">"My 8-year-old daughter looks forward to her Mandarin class every weekend. The cartoon flashcards and singing games keep her engaged. She has already started writing characters and pronouncing tones accurately!"</p>
-          <div class="testi-user">
-            <div class="testi-avatar bg-rose">P</div>
-            <div>
-              <strong class="user-name">Priya Nair</strong>
-              <span class="user-sub">Parent of Little Panda Student, Mumbai</span>
-            </div>
+          <div class="division" style="--c:#5B8DEF">
+            <span class="division-num">02</span><h3>VasEntra Sourcing</h3><span class="division-sub">Direct factory procurement &amp; audits</span>
+            <p>Verified manufacturers in Yiwu, Guangzhou, Shenzhen and Ningbo, with factory audits and sample checks.</p>
+            <a class="division-link" href="https://wa.me/919903544047?text=Hi%20VasEntra%20Sourcing%20Team%2C%20I%20want%20to%20source%20products%20from%20China." target="_blank" rel="noopener">Source from China →</a>
+          </div>
+          <div class="division" style="--c:#5CC2A6">
+            <span class="division-num">03</span><h3>VasEntra Trade</h3><span class="division-sub">Cross-border commerce &amp; logistics</span>
+            <p>Sales contracts, HS-code classification, customs documentation, freight and trade compliance.</p>
+            <a class="division-link" href="https://wa.me/919903544047?text=Hi%20VasEntra%20Trade%20Team%2C%20I%20need%20trade%20and%20customs%20assistance." target="_blank" rel="noopener">Trade consultation →</a>
+          </div>
+          <div class="division" style="--c:#A88BEB">
+            <span class="division-num">04</span><h3>VasEntra Recruitment</h3><span class="division-sub">Bilingual talent &amp; staffing</span>
+            <p>Chinese-speaking translators, site engineers, sales reps and bilingual leaders for Indian and Chinese firms.</p>
+            <a class="division-link" href="https://wa.me/919903544047?text=Hi%20VasEntra%20Recruitment%2C%20I%20am%20looking%20to%20hire%20Chinese-speaking%20talent." target="_blank" rel="noopener">Hire bilingual talent →</a>
+          </div>
+          <div class="division" style="--c:#F0A35E">
+            <span class="division-num">05</span><h3>VasEntra China Desk</h3><span class="division-sub">On-ground facilitation</span>
+            <p>Interpretation at the Canton Fair, factory visits, business delegations and negotiation support.</p>
+            <button class="division-link" onclick="openQuoteModal()">Get a quote →</button>
+          </div>
+          <div class="division" style="--c:#E07BB5">
+            <span class="division-num">06</span><h3>VasEntra Consulting</h3><span class="division-sub">Market entry &amp; advisory</span>
+            <p>Strategy for Indian firms entering China and Chinese companies investing in India: JVs, entities and mediation.</p>
+            <a class="division-link" href="mailto:info@vasentra.co?subject=VasEntra%20Strategic%20Consulting%20Inquiry">Email our advisors →</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ SECTION -->
-    <section class="section-container" id="faq">
-      <div class="section-header">
-        <span class="section-tag">Got Questions?</span>
-        <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-desc">Everything you need to know about our courses, certifications, and bilateral services.</p>
-      </div>
-
-      <div class="faq-accordion glass-panel">
-        <div class="faq-item active">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>Is Chinese difficult to learn for Indians?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>Mandarin grammar is actually simpler than Hindi or English: no verb conjugations, no genders, and no tenses! The only challenge is the 4 tones and Chinese characters. With our step-by-step pinyin method, learners start speaking complete sentences within the first 2 weeks.</p>
-          </div>
+    <!-- FAQ -->
+    <section class="section section-tint" id="faq">
+      <div class="container narrow">
+        <div class="section-head">
+          <span class="kicker">Got questions?</span>
+          <h2 class="section-title">Frequently asked questions</h2>
         </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>What happens in the Free 30-Minute Demo class?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>You meet a live native/certified teacher, experience our interactive pronunciation training, practice the four tones, and receive a customized roadmap matching your timeline (exams, business trip, or kids' learning).</p>
+        <div class="faq">
+          <div class="faq-item active">
+            <button class="faq-question" onclick="toggleFaq(this)"><span>Is Chinese difficult to learn for Indians?</span><span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>Mandarin grammar is simpler than many people expect: no verb conjugations, no genders and no tense endings. The main challenges are the four tones and the characters. With our step-by-step pinyin method, learners start speaking complete sentences within the first two weeks.</p></div>
           </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>Can I really get a full scholarship to study in China?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>Yes. The Chinese Government Scholarship (CSC) and provincial funds offer thousands of fully funded seats covering 100% tuition, campus housing, and a monthly stipend (¥2,500 – ¥3,500). We evaluate your eligibility and assist with university shortlisting and SOP preparation.</p>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)"><span>What happens in the free 30-minute demo class?</span><span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>You meet a certified teacher, try our pronunciation training, practise the four tones and receive a roadmap that matches your goal: exams, a business trip or kids' learning.</p></div>
           </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>How do your interpretation services work in China?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>We deploy on-ground bilingual interpreters across major business hubs like Guangzhou (Canton Fair), Yiwu, Shanghai, and Beijing. They accompany you to exhibitions, supplier meetings, and factory audits to ensure flawless negotiations.</p>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)"><span>What are Lifetime Free Revision Classes?</span><span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>Once you complete a level with us, you can rejoin revision classes for that level at any time, free for life.</p></div>
           </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>Do you provide certificates upon course completion?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>Yes. Every student who completes an HSK or Business Mandarin module receives a verified VasEntra Certificate of Completion, recognized by multinational corporate employers.</p>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)"><span>Can I really get a full scholarship to study in China?</span><span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>Yes. The Chinese Government Scholarship (CSC) and provincial funds offer fully funded seats covering tuition, campus housing and a monthly stipend (¥2,500 – ¥3,500). We evaluate your eligibility and help with university shortlisting and SOP preparation.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)"><span>How do your interpretation services work in China?</span><span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>We provide on-ground bilingual interpreters in business hubs such as Guangzhou (Canton Fair), Yiwu, Shanghai and Beijing. They accompany you to exhibitions, supplier meetings and factory audits.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)"><span>Do you provide certificates when I complete a course?</span><span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>Yes. Every student who completes an HSK or Business Mandarin module receives a VasEntra Certificate of Completion.</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BOTTOM ENROLMENT CTA BANNER -->
-    <section class="section-container" id="enrol">
-      <div class="enrol-banner glass-panel">
-        <div class="enrol-content">
-          <span class="enrol-eyebrow">Your First Class is Free</span>
-          <h2 class="enrol-title">Start your China journey today with VasEntra</h2>
-          <p class="enrol-desc">Call, email, or chat on WhatsApp to book your free demo, check scholarship eligibility, or get an instant interpretation quote.</p>
-          <div class="enrol-buttons">
-            <button class="btn-enrol-gold" onclick="openDemoModal()">Book Free Demo Class</button>
-            <a href="https://wa.me/919903544047?text=Hi%20VasEntra%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener" class="btn-enrol-whatsapp">
-              <span>Chat on WhatsApp</span>
-            </a>
+    <!-- ENROL CTA -->
+    <section class="section" id="enrol">
+      <div class="container">
+        <div class="enrol">
+          <div class="enrol-watermark" aria-hidden="true">中文</div>
+          <div class="enrol-copy">
+            <span class="kicker kicker-light">Your first class is free</span>
+            <h2>Start your Mandarin journey today!</h2>
+            <p>Book a free demo, check your Study in China eligibility, or get a quick interpretation quote.</p>
+            <div class="btn-row">
+              <button class="btn btn-gold btn-lg" onclick="openDemoModal()">Enrol now</button>
+              <a href="https://wa.me/919903544047?text=Hi%20VasEntra%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener" class="btn btn-ghost-light btn-lg"><svg class="ic"><use href="#i-wa"/></svg> Chat on WhatsApp</a>
+            </div>
+          </div>
+          <div class="enrol-contacts">
+            <a href="tel:+919903544047"><span class="ec-icon" style="--c:#F4B400"><svg class="ic"><use href="#i-phone"/></svg></span>+91 99035 44047</a>
+            <a href="mailto:info@vasentra.co"><span class="ec-icon" style="--c:#E07BB5"><svg class="ic"><use href="#i-mail"/></svg></span>info@vasentra.co</a>
           </div>
         </div>
       </div>
@@ -1199,219 +818,153 @@
   </main>
 
   <!-- FOOTER -->
-  <footer id="contact" class="glass-footer">
-    <div class="footer-container">
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
       <div class="footer-brand">
-        <div class="footer-logo-row">
-          <div class="brand-text">
-            <span class="brand-name">VasEntra Languages</span>
-            <span class="brand-division">INDIA • CHINA BRIDGE</span>
-          </div>
-        </div>
-        <p class="footer-tagline">Building a trusted bridge between India and China through language mastery, professional interpretation, document translation, and academic scholarship guidance.</p>
-        
-        <div class="newsletter-box">
-          <label for="newsletterEmail">Get a free Chinese word & cultural tip every week:</label>
+        <a href="#top" class="brand brand-light">
+          <span class="brand-mark"><svg viewBox="0 0 100 100"><use href="#vlogo"/></svg></span>
+          <span class="brand-text"><span class="brand-name">Vas<em>Entra</em> Languages</span><span class="brand-tag">Connecting people through languages and opportunities</span></span>
+        </a>
+        <p>Language training, Study in China guidance, interpretation, translation and travel services, bridging India and China.</p>
+        <div class="newsletter">
+          <label for="newsletterEmail">Get a free Chinese word and culture tip every week</label>
           <div class="newsletter-row">
-            <input type="email" id="newsletterEmail" placeholder="Enter your email" class="form-input">
-            <button class="btn-primary-glass" onclick="handleNewsletter()">Subscribe</button>
+            <input type="email" id="newsletterEmail" placeholder="Your email address" class="form-input">
+            <button class="btn btn-gold" onclick="handleNewsletter()">Subscribe</button>
           </div>
         </div>
       </div>
 
-      <div class="footer-contacts">
-        <a href="tel:+919903544047" class="footer-contact-card glass-panel">
-          <div class="contact-icon bg-amber">📞</div>
-          <div>
-            <span class="contact-label">Call or WhatsApp</span>
-            <span class="contact-val">+91 99035 44047</span>
-          </div>
-        </a>
-
-        <a href="mailto:info@vasentra.co" class="footer-contact-card glass-panel">
-          <div class="contact-icon bg-purple">✉️</div>
-          <div>
-            <span class="contact-label">Email Us</span>
-            <span class="contact-val">info@vasentra.co</span>
-          </div>
-        </a>
-
-        <div class="footer-office-hours glass-panel">
-          <span class="hours-title">Support Hours:</span>
-          <p>🇮🇳 India (IST): 9:00 AM – 8:00 PM</p>
-          <p>🇨🇳 China (CST): 11:30 AM – 10:30 PM</p>
-        </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="#courses">HSK courses</a>
+        <a href="#kids">Kids' Mandarin</a>
+        <a href="#business">Business Chinese</a>
+        <a href="#study-lab">Free Study Lab</a>
+        <a href="#resources">Resources</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#study-china">Study in China</a>
+        <a href="#services">Interpretation</a>
+        <a href="#services">Translation</a>
+        <a href="#services">Tours &amp; travel</a>
+        <a href="#divisions">Our divisions</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+919903544047"><svg class="ic"><use href="#i-phone"/></svg> +91 99035 44047</a>
+        <a href="mailto:info@vasentra.co"><svg class="ic"><use href="#i-mail"/></svg> info@vasentra.co</a>
+        <a href="https://wa.me/919903544047" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg> WhatsApp</a>
+        <p class="hours">India (IST): 9:00 AM – 8:00 PM<br>China (CST): 11:30 AM – 10:30 PM</p>
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <p>&copy; <span id="year"></span> VasEntra Languages. All rights reserved. Strictly non-listed entity.</p>
-      <div class="footer-links">
-        <a href="#divisions">Divisions</a>
-        <a href="#courses">Courses</a>
-        <a href="#kids">Kids</a>
-        <a href="#business">Business</a>
-        <a href="#study-lab">Study Lab</a>
-        <a href="#study-china">Study in China</a>
-        <a href="#services">Services</a>
-        <a href="https://wa.me/919903544047">Support</a>
-      </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> VasEntra Languages. All rights reserved.</p>
+      <p>www.vasentra.co</p>
     </div>
   </footer>
 
-  <!-- STICKY MOBILE CONVERSION DOCK (Mobile Viewport Only) -->
-  <aside class="mobile-sticky-dock" aria-label="Mobile Contact Dock">
-    <a href="tel:+919903544047" class="dock-btn dock-call" title="Call Us Directly">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      <span>Call</span>
-    </a>
-    <a href="https://wa.me/919903544047?text=Hi%20VasEntra%2C%20I%20want%20to%20learn%20more." target="_blank" rel="noopener" class="dock-btn dock-whatsapp" title="Chat on WhatsApp">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.78 14.07c-.24.67-1.39 1.28-1.92 1.36-.51.08-1.17.11-3.41-.8-2.86-1.16-4.7-4.08-4.84-4.27-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09 1-2.37.26-.28.58-.35.77-.35.19 0 .39.01.56.01.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.03 1.12.99 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.26.1 1.66.78 1.95.92.29.15.49.22.56.34.07.12.07.72-.17 1.39z"/></svg>
-      <span>WhatsApp</span>
-    </a>
-    <button class="dock-btn dock-demo" onclick="openDemoModal()">
-      <span>Book Free Demo</span>
-    </button>
+  <!-- MOBILE DOCK -->
+  <aside class="mobile-dock" aria-label="Quick contact">
+    <a href="tel:+919903544047" class="dock-btn"><svg class="ic"><use href="#i-phone"/></svg><span>Call</span></a>
+    <a href="https://wa.me/919903544047?text=Hi%20VasEntra%2C%20I%20want%20to%20learn%20more." target="_blank" rel="noopener" class="dock-btn dock-wa"><svg class="ic"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+    <button class="dock-btn dock-demo" onclick="openDemoModal()">Book Free Demo</button>
   </aside>
 
-  <!-- MODAL 1: BOOK FREE DEMO -->
+  <!-- MODAL: DEMO -->
   <div class="modal-overlay" id="demoModal" aria-hidden="true" onclick="handleModalClick(event, 'demoModal')">
-    <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close-btn" onclick="closeModal('demoModal')" aria-label="Close dialog">&times;</button>
       <div class="modal-header">
-        <span class="modal-eyebrow">Complimentary 30-Min Session</span>
-        <h3 id="modalTitle" class="modal-heading">Book Your Free Demo Class</h3>
-        <p class="modal-sub">Experience our live interactive teaching, practice Chinese tones, and receive a customized roadmap.</p>
+        <span class="kicker">Free 30-minute session</span>
+        <h3 id="modalTitle" class="modal-heading">Book your free demo class</h3>
+        <p class="modal-sub">Experience a live class, practise the tones and get a personal learning roadmap.</p>
       </div>
-
       <form id="demoForm" onsubmit="handleDemoSubmit(event)">
-        <div class="form-group">
-          <label for="userName">Full Name *</label>
-          <input type="text" id="userName" name="name" required placeholder="e.g. Rahul Sharma" class="form-input">
-        </div>
-
-        <div class="form-group">
-          <label for="userPhone">Phone / WhatsApp Number *</label>
-          <input type="tel" id="userPhone" name="phone" required placeholder="e.g. +91 98765 43210" class="form-input">
-        </div>
-
-        <div class="form-group">
-          <label for="userCohort">Who is Learning? *</label>
+        <div class="form-group"><label for="userName">Full name *</label><input type="text" id="userName" name="name" required placeholder="e.g. Niraj Goyal" class="form-input"></div>
+        <div class="form-group"><label for="userPhone">Phone / WhatsApp number *</label><input type="tel" id="userPhone" name="phone" required placeholder="e.g. +91 98765 43210" class="form-input"></div>
+        <div class="form-group"><label for="userCohort">Who is learning? *</label>
           <select id="userCohort" name="cohort" class="form-select">
-            <option value="Child (Age 5-15)">My Child (Kids Program, Age 5–15)</option>
-            <option value="Myself (Adult/Professional)">Myself (Business / Career Growth)</option>
-            <option value="College Student (HSK/Study in China)">College Student (HSK Prep / Study in China)</option>
-            <option value="Corporate Team">Corporate Team (Company Training)</option>
+            <option value="Child (Age 5-15)">My child (Kids programme, age 5–15)</option>
+            <option value="Myself (Adult/Professional)">Myself (business / career growth)</option>
+            <option value="College Student (HSK/Study in China)">College student (HSK prep / Study in China)</option>
+            <option value="Corporate Team">Corporate team (company training)</option>
           </select>
         </div>
-
-        <div class="form-group">
-          <label for="userPreferredTime">Preferred Batch Time</label>
+        <div class="form-group"><label for="userPreferredTime">Preferred batch time</label>
           <select id="userPreferredTime" name="time" class="form-select">
-            <option value="Weekday Evening">Weekday Evening (7:00 PM – 9:00 PM)</option>
-            <option value="Weekend Morning">Weekend Morning (10:00 AM – 1:00 PM)</option>
-            <option value="Weekend Evening">Weekend Evening (4:00 PM – 7:00 PM)</option>
-            <option value="Flexible / 1-on-1">Flexible / Private 1-on-1</option>
+            <option value="Weekday Evening">Weekday evening (7:00 PM – 9:00 PM)</option>
+            <option value="Weekend Morning">Weekend morning (10:00 AM – 12:00 PM)</option>
+            <option value="Weekend Evening">Weekend evening (5:00 PM – 7:00 PM)</option>
+            <option value="Flexible 1-on-1">Flexible 1-on-1 batch (timing as per your request)</option>
           </select>
         </div>
-
-        <button type="submit" class="btn-submit-modal">
-          <span>Confirm & Connect on WhatsApp</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
+        <button type="submit" class="btn btn-gold btn-block">Confirm &amp; connect on WhatsApp <svg class="ic"><use href="#i-arrow"/></svg></button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL 2: STUDY IN CHINA ELIGIBILITY CHECK -->
+  <!-- MODAL: ELIGIBILITY -->
   <div class="modal-overlay" id="eligibilityModal" aria-hidden="true" onclick="handleModalClick(event, 'eligibilityModal')">
-    <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="eligibilityTitle">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="eligibilityTitle">
       <button class="modal-close-btn" onclick="closeModal('eligibilityModal')" aria-label="Close dialog">&times;</button>
       <div class="modal-header">
-        <span class="modal-eyebrow">Free Assessment</span>
-        <h3 id="eligibilityTitle" class="modal-heading">Check Study in China Eligibility</h3>
-        <p class="modal-sub">Tell us about your background to receive university recommendations and CSC scholarship feasibility.</p>
+        <span class="kicker">Free assessment</span>
+        <h3 id="eligibilityTitle" class="modal-heading">Check Study in China eligibility</h3>
+        <p class="modal-sub">Tell us about your background to receive university recommendations and scholarship feasibility.</p>
       </div>
-
       <form id="eligibilityForm" onsubmit="handleEligibilitySubmit(event)">
-        <div class="form-group">
-          <label for="elName">Full Name *</label>
-          <input type="text" id="elName" name="name" required placeholder="e.g. Ananya Sen" class="form-input">
-        </div>
-
-        <div class="form-group">
-          <label for="elPhone">WhatsApp Number *</label>
-          <input type="tel" id="elPhone" name="phone" required placeholder="e.g. +91 99035 44047" class="form-input">
-        </div>
-
-        <div class="form-group">
-          <label for="elDegree">Current Education & Percentage / CGPA *</label>
-          <input type="text" id="elDegree" name="degree" required placeholder="e.g. 12th (85%) or B.Tech (8.2 CGPA)" class="form-input">
-        </div>
-
-        <div class="form-group">
-          <label for="elTarget">Desired Program in China</label>
+        <div class="form-group"><label for="elName">Full name *</label><input type="text" id="elName" name="name" required placeholder="e.g. Ananya Sen" class="form-input"></div>
+        <div class="form-group"><label for="elPhone">WhatsApp number *</label><input type="tel" id="elPhone" name="phone" required placeholder="e.g. +91 98765 43210" class="form-input"></div>
+        <div class="form-group"><label for="elDegree">Current education &amp; percentage / CGPA *</label><input type="text" id="elDegree" name="degree" required placeholder="e.g. 12th (85%) or B.Tech (8.2 CGPA)" class="form-input"></div>
+        <div class="form-group"><label for="elTarget">Desired programme in China</label>
           <select id="elTarget" name="targetProgram" class="form-select">
-            <option value="Bachelor's Degree (English/Chinese)">Bachelor's Degree (Engineering / Business / CS)</option>
-            <option value="Master's / PhD on Scholarship">Master's / PhD on Scholarship (CSC)</option>
-            <option value="1-Year Chinese Language Immersion">1-Year / 1-Semester Chinese Language Program</option>
+            <option value="Bachelor's Degree (English/Chinese)">Bachelor's degree (Engineering / Business / CS)</option>
+            <option value="Master's / PhD on Scholarship">Master's / Ph.D. on scholarship (CSC)</option>
+            <option value="MBA">MBA</option>
+            <option value="1-Year Chinese Language Immersion">1-year / 1-semester Chinese language programme</option>
             <option value="MBBS / Medicine">MBBS / Medicine</option>
           </select>
         </div>
-
-        <button type="submit" class="btn-submit-modal">
-          <span>Get Free Eligibility Report</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
+        <button type="submit" class="btn btn-gold btn-block">Get free eligibility report <svg class="ic"><use href="#i-arrow"/></svg></button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL 3: TRANSLATION & INTERPRETATION QUOTE -->
+  <!-- MODAL: QUOTE -->
   <div class="modal-overlay" id="quoteModal" aria-hidden="true" onclick="handleModalClick(event, 'quoteModal')">
-    <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
       <button class="modal-close-btn" onclick="closeModal('quoteModal')" aria-label="Close dialog">&times;</button>
       <div class="modal-header">
-        <span class="modal-eyebrow">Enterprise & Services</span>
-        <h3 id="quoteTitle" class="modal-heading">Request a Service Quote</h3>
-        <p class="modal-sub">Fast estimate for certified document translation, on-ground interpretation, or corporate outsourcing.</p>
+        <span class="kicker">Enterprise &amp; services</span>
+        <h3 id="quoteTitle" class="modal-heading">Request a service quote</h3>
+        <p class="modal-sub">A fast estimate for translation, interpretation, localisation, travel or staffing.</p>
       </div>
-
       <form id="quoteForm" onsubmit="handleQuoteSubmit(event)">
-        <div class="form-group">
-          <label for="quoteName">Contact Person / Company *</label>
-          <input type="text" id="quoteName" name="name" required placeholder="e.g. Rajesh Mehta (Apex Exports)" class="form-input">
-        </div>
-
-        <div class="form-group">
-          <label for="quotePhone">Phone / WhatsApp *</label>
-          <input type="tel" id="quotePhone" name="phone" required placeholder="e.g. +91 99035 44047" class="form-input">
-        </div>
-
-        <div class="form-group">
-          <label for="quoteServiceType">Service Needed *</label>
+        <div class="form-group"><label for="quoteName">Contact person / company *</label><input type="text" id="quoteName" name="name" required placeholder="e.g. Rajesh Mehta (Apex Exports)" class="form-input"></div>
+        <div class="form-group"><label for="quotePhone">Phone / WhatsApp *</label><input type="tel" id="quotePhone" name="phone" required placeholder="e.g. +91 98765 43210" class="form-input"></div>
+        <div class="form-group"><label for="quoteServiceType">Service needed *</label>
           <select id="quoteServiceType" name="service" class="form-select">
-            <option value="Interpretation in China (Canton Fair / Sourcing)">Interpretation in China (Canton Fair / Factory Audit)</option>
-            <option value="Interpretation in India (Delegation / Factory)">Interpretation in India (Chinese Delegation / Plant Visit)</option>
-            <option value="Document Translation (Chinese <-> English/Hindi)">Document Translation (Chinese ↔ English / Hindi)</option>
-            <option value="Corporate Language Outsourcing">Corporate Language Outsourcing & Contract Staff</option>
+            <option value="Interpretation in China (Canton Fair / Sourcing)">Interpretation in China (Canton Fair / factory audit)</option>
+            <option value="Interpretation in India (Delegation / Factory)">Interpretation in India (delegation / plant visit)</option>
+            <option value="Document Translation (Chinese <-> English/Hindi)">Document translation (Chinese ↔ English / Hindi)</option>
+            <option value="Proofreading, Transcription or Subtitling">Proofreading, transcription or subtitling</option>
+            <option value="App / Website Localisation">App / website localisation</option>
+            <option value="Tours and Travel in India">Tours and travel in India</option>
+            <option value="Corporate Language Outsourcing">Corporate language outsourcing &amp; contract staff</option>
           </select>
         </div>
-
-        <div class="form-group">
-          <label for="quoteDetails">Details / Dates / Word Count</label>
-          <textarea id="quoteDetails" name="details" rows="3" placeholder="e.g. 5 days in Guangzhou in April, or 20-page legal contract" class="form-input" style="resize:vertical;"></textarea>
-        </div>
-
-        <button type="submit" class="btn-submit-modal">
-          <span>Submit & Get Instant Quote via WhatsApp</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
+        <div class="form-group"><label for="quoteDetails">Details / dates / word count</label><textarea id="quoteDetails" name="details" rows="3" placeholder="e.g. 5 days in Guangzhou in April, or a 20-page legal contract" class="form-input"></textarea></div>
+        <button type="submit" class="btn btn-gold btn-block">Submit &amp; get a quote on WhatsApp <svg class="ic"><use href="#i-arrow"/></svg></button>
       </form>
     </div>
   </div>
 
-  <script src="app.js"></script>
-  <script type="module" src="/agentation.jsx"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7/dist/hanzi-writer.min.js" defer></script>
+  <script src="/site-config.js" defer></script>
+  <script src="/vocab-data.js" defer></script>
+  <script src="/i18n-zh.js" defer></script>
+  <script src="/app.js" defer></script>
 </body>
 </html>

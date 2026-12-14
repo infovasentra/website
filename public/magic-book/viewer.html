@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Magic Book · VasEntra Languages</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0f1b30;font-family:'Poppins',sans-serif;user-select:none}
+body{display:flex;flex-direction:column}
+
+/* ── TOP TOOLBAR — always visible ─────────────────────────────────────────── */
+.toolbar{
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 12px;
+  background:#0a1526;
+  border-bottom:1px solid rgba(201,162,39,.2);
+  z-index:100;
+}
+.logo{font-weight:700;font-size:.75rem;letter-spacing:.5px;color:#c9a227;white-space:nowrap;text-decoration:none}
+.logo:hover span{color:#c9a227}
+.book-msg{margin:auto;color:#cfd6e4;text-align:center;font-size:.9rem;line-height:1.7}
+.book-msg a{color:#c9a227}
+.logo span{color:#fff;font-weight:400}
+.tsep{width:1px;height:16px;background:rgba(255,255,255,.12);margin:0 2px}
+.spacer{flex:1}
+
+/* Nav buttons in toolbar */
+.tnav{background:none;border:1px solid rgba(201,162,39,.35);color:#c9a227;font-size:.95rem;cursor:pointer;padding:3px 10px;border-radius:6px;line-height:1.3;transition:background .15s;white-space:nowrap}
+.tnav:hover{background:rgba(201,162,39,.14)}
+.tnav:disabled{opacity:.22;cursor:default}
+
+/* Page info */
+.tpg{color:#888;font-size:.68rem;min-width:70px;text-align:center;white-space:nowrap}
+
+/* Zoom */
+.zoom-wrap{display:flex;align-items:center;gap:1px;background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.28);border-radius:16px;padding:2px 7px}
+.zbtn{background:none;border:none;color:#c9a227;font-size:.95rem;cursor:pointer;padding:0 4px;font-weight:700;line-height:1.4}
+.zbtn:hover{color:#fff}
+.zbtn:disabled{color:#3a3a3a;cursor:default}
+.zlevel{color:#999;font-size:.66rem;min-width:34px;text-align:center}
+
+/* Jump */
+.jump-sel{background:#0a1526;border:1px solid rgba(201,162,39,.3);color:#c9a227;padding:3px 7px;border-radius:6px;font-size:.66rem;cursor:pointer;max-width:130px}
+
+/* ── MAIN VIEWER — fills remaining height ──────────────────────────────────── */
+.viewer{
+  flex:1;
+  display:flex;
+  align-items:stretch;
+  overflow:hidden;
+  background:linear-gradient(135deg,#0d1a2e 0%,#152238 100%);
+}
+
+/* Side arrow nav */
+.nav-side{
+  flex-shrink:0;
+  background:none;
+  border:none;
+  color:#c9a227;
+  font-size:2.5rem;
+  cursor:pointer;
+  width:46px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:.5;
+  transition:opacity .2s, background .2s;
+}
+.nav-side:hover{opacity:1;background:rgba(201,162,39,.07)}
+.nav-side:disabled{opacity:.12;cursor:default}
+
+/* Scroller: scrollable overflow when zoomed */
+.spread-scroller{
+  flex:1;
+  overflow:auto;
+  display:block;
+  position:relative;
+}
+
+/* Spread container: sized by JS to hold scaled content */
+#spreadWrap{
+  position:relative;
+  margin:10px auto;
+  /* width and height set by JS */
+}
+
+/* Spread: two pages side by side, transform-scaled */
+.spread{
+  display:flex;
+  position:absolute;
+  top:0;left:0;
+  transform-origin:top left;
+  box-shadow:0 20px 60px rgba(0,0,0,.7),0 2px 8px rgba(0,0,0,.5);
+}
+
+/* Book spine */
+.spine{
+  position:absolute;
+  left:50%;top:0;bottom:0;width:5px;
+  background:linear-gradient(to right,#7a5230,#c4875a,#7a5230);
+  z-index:5;
+  transform:translateX(-50%);
+  box-shadow:0 0 10px rgba(0,0,0,.4);
+  pointer-events:none;
+}
+
+/* Page */
+.spread{align-items:flex-start}
+/* each page keeps its own image ratio, so buttons (in % of the image) stay put */
+.pg{flex:1;position:relative;overflow:hidden;min-width:0;cursor:pointer}
+.pg img{width:100%;height:auto;display:block}
+.pg.empty{background:#f0ddd4;min-height:400px;align-self:stretch}
+
+/* Overlay */
+.pg-overlay{position:absolute;inset:0;pointer-events:none}
+
+/* ── Play button: sized relative to page width so it scales with zoom ── */
+.ob{
+  position:absolute;
+  pointer-events:all;
+  border:none;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+  width:2.5%;
+  min-width:9px;
+  aspect-ratio:1;
+  padding:0;
+  border-radius:50%;
+  background:#e0481f;
+  box-shadow:0 1px 3px rgba(0,0,0,.35);
+  transform:translate(-50%,-50%);
+  transition:transform .15s,background .15s;
+}
+.ob svg{width:52%;height:52%;fill:#fff;flex-shrink:0;margin-left:8%}
+.ob:hover{transform:translate(-50%,-50%) scale(1.3);background:#c9360f}
+.ob.playing{background:#27ae60;animation:pulse .6s infinite}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.25)}}
+
+/* Fade animation on page turn */
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.spread.fadein{animation:fadein .18s ease}
+
+/* Hint bar at bottom */
+.hint-bar{
+  flex-shrink:0;
+  text-align:center;
+  font-size:.6rem;
+  color:#3a4a60;
+  padding:4px 0;
+  background:#0a1526;
+  border-top:1px solid rgba(255,255,255,.04);
+}
+</style>
+</head>
+<body>
+
+<!-- ── ALWAYS-VISIBLE TOOLBAR ─────────────────────────────────────────────── -->
+<div class="toolbar">
+  <a class="logo" href="index.html" title="Back to the Magic Book library">✨ Magic Book&nbsp;<span id="bookTitle">· VasEntra Languages</span></a>
+  <div class="tsep"></div>
+
+  <!-- Navigation -->
+  <button class="tnav" id="prevBtn" onclick="go(-1)">‹ Prev</button>
+  <span class="tpg" id="pgInfo">Cover</span>
+  <button class="tnav" id="nextBtn" onclick="go(1)">Next ›</button>
+
+  <div class="tsep"></div>
+
+  <!-- Zoom -->
+  <div class="zoom-wrap">
+    <button class="zbtn" id="zOutBtn" onclick="adjustZoom(-0.25)" title="Zoom out">−</button>
+    <span class="zlevel" id="zLabel">100%</span>
+    <button class="zbtn" id="zInBtn"  onclick="adjustZoom( 0.25)" title="Zoom in">+</button>
+  </div>
+
+  <div class="spacer"></div>
+
+  <!-- Jump to lesson -->
+  <select class="jump-sel" id="jumpSel" onchange="jumpTo(this.value)">
+    <option value="">📖 Jump to...</option>
+    <!-- filled from the book's book.js -->
+  </select>
+</div>
+
+<!-- ── VIEWER ─────────────────────────────────────────────────────────────── -->
+<div class="viewer">
+  <button class="nav-side" id="navL" onclick="go(-1)">‹</button>
+
+  <div class="spread-scroller" id="spreadScroller">
+    <div id="spreadWrap">
+      <div class="spread" id="spread">
+        <div class="spine"></div>
+        <div class="pg" id="leftPg"></div>
+        <div class="pg" id="rightPg"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="nav-side" id="navR" onclick="go(1)">›</button>
+</div>
+
+<!-- ── HINT BAR ───────────────────────────────────────────────────────────── -->
+<div class="hint-bar">← → keys to flip pages &nbsp;·&nbsp; + / − to zoom &nbsp;·&nbsp; zoom in then tap ▶ for audio</div>
+
+<script src="/site-config.js"></script>
+<script src="/access/access.js"></script>
+<script src="library.js"></script>
+<script>
+const PLAY_SVG = `<svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg>`;
+
+// ── TTS ──────────────────────────────────────────────────────────────────────
+let curUtter = null;
+function speak(text, btn) {
+  if (curUtter) { speechSynthesis.cancel(); curUtter = null; }
+  document.querySelectorAll('.ob.playing').forEach(b => b.classList.remove('playing'));
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN'; u.rate = 0.80; u.pitch = 1;
+  u.onend = () => { if (btn) btn.classList.remove('playing'); curUtter = null; };
+  curUtter = u;
+  if (btn) btn.classList.add('playing');
+  speechSynthesis.speak(u);
+}
+
+// ── Book data: loaded from books/<id>/book.js (see library.js) ───────────────
+let BOOK = null, overlays = {}, BOOK_DIR = '';
+
+
+// ── Spreads: pair PDF pages like a printed book ──────────────────────────────
+// The cover (PDF 1) is alone on the right. Book page 1 (PDF printedPageOffset+1)
+// and every odd book page sit on the right, so the PDF pages on the right are
+// those with the same parity as printedPageOffset+1.
+let TOTAL = 0;
+const spreads = [];
+function buildSpreads() {
+  spreads.length = 0;
+  spreads.push([0,1]);
+  const rightParity = ((BOOK.printedPageOffset || 0) + 1) % 2;
+  let p = 2;
+  if (p % 2 === rightParity) { spreads.push([0, 2]); p = 3; }
+  for (; p <= TOTAL; p += 2) spreads.push([p, p+1<=TOTAL ? p+1 : 0]);
+}
+function spreadOf(pdfPage) {
+  const i = spreads.findIndex(([l, r]) => l === pdfPage || r === pdfPage);
+  return i < 0 ? 0 : i;
+}
+
+function imgSrc(p) {
+  if (!p||p<1) return null;
+  return `${BOOK_DIR}pages/page-${String(p).padStart(3,'0')}.jpg`;
+}
+
+// ── Build overlay HTML ────────────────────────────────────────────────────────
+function buildOverlay(pdfPage) {
+  const btns = overlays[pdfPage];
+  if (!btns||!btns.length) return '';
+  let html = `<div class="pg-overlay">`;
+  btns.forEach(b => {
+    const cls = b.nw ? 'ob ob-nw' : 'ob';
+    const tx = String(b.tx).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    html += `<button class="${cls}" style="top:${b.t}%;left:${b.l}%"
+      data-tx="${tx}" title="▶ ${tx}">${PLAY_SVG}</button>`;
+  });
+  html += '</div>';
+  return html;
+}
+
+// ── Render page ───────────────────────────────────────────────────────────────
+function renderPage(el, pdfPage) {
+  if (!pdfPage||pdfPage<1) {
+    el.innerHTML=''; el.className='pg empty'; return;
+  }
+  el.className='pg';
+  el.innerHTML=`<img src="${imgSrc(pdfPage)}" alt="p${pdfPage}" draggable="false" onload="if(BOOK)applyZoom()">${buildOverlay(pdfPage)}`;
+}
+
+// Play buttons: one listener for both pages
+document.getElementById('spread').addEventListener('click', e => {
+  const b = e.target.closest('.ob');
+  if (!b) return;
+  e.stopPropagation();
+  speak(b.dataset.tx, b);
+}, true);
+
+// Lazy loading: only the visible spread is in the page; warm the next one
+const preloaded = new Set();
+function preloadSpread(i) {
+  (spreads[i] || []).forEach(p => {
+    const src = imgSrc(p);
+    if (src && !preloaded.has(src)) { preloaded.add(src); new Image().src = src; }
+  });
+}
+
+// ── Zoom ──────────────────────────────────────────────────────────────────────
+let zoom = 1.0;
+const ZOOM_STEP = 0.25, ZOOM_MIN = 0.5, ZOOM_MAX = 4.0;
+
+function applyZoom() {
+  const sp   = document.getElementById('spread');
+  const sc   = document.getElementById('spreadScroller');
+  const wrap = document.getElementById('spreadWrap');
+  const RATIO = BOOK.pageHeight / (2 * BOOK.pageWidth);
+  const availW = sc.clientWidth - 24, availH = sc.clientHeight - 24;
+  const baseW = Math.max(300, Math.min(availW, availH / RATIO));
+  sp.style.width = baseW + 'px';
+  // a taller page (e.g. a cover) can make the spread taller than the book ratio
+  const baseH = Math.max(baseW * RATIO, sp.offsetHeight);
+  sp.style.transformOrigin = 'top left';
+  sp.style.transform = `scale(${zoom})`;
+  wrap.style.width  = Math.round(baseW * zoom) + 'px';
+  wrap.style.height = Math.round(baseH * zoom) + 'px';
+  document.getElementById('zLabel').textContent = Math.round(zoom*100)+'%';
+  document.getElementById('zOutBtn').disabled = zoom <= ZOOM_MIN;
+  document.getElementById('zInBtn').disabled  = zoom >= ZOOM_MAX;
+}
+
+function adjustZoom(delta) {
+  zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, parseFloat((zoom + delta).toFixed(2))));
+  applyZoom();
+}
+
+// ── State & navigation ────────────────────────────────────────────────────────
+let cur = 0;
+
+function render(animate) {
+  if (curUtter) { speechSynthesis.cancel(); curUtter = null; }
+  const [lp, rp] = spreads[cur];
+  renderPage(document.getElementById('leftPg'),  lp);
+  renderPage(document.getElementById('rightPg'), rp);
+  preloadSpread(cur + 1);
+
+  document.getElementById('prevBtn').disabled = cur===0;
+  document.getElementById('nextBtn').disabled = cur===spreads.length-1;
+  document.getElementById('navL').disabled    = cur===0;
+  document.getElementById('navR').disabled    = cur===spreads.length-1;
+
+  const off = BOOK.printedPageOffset || 0;
+  const bL = lp>off ? String(lp-off).padStart(3,'0') : null;
+  const bR = rp&&rp>off ? String(rp-off).padStart(3,'0') : null;
+  document.getElementById('pgInfo').textContent =
+    cur===0 ? 'Cover' : (bL&&bR) ? `p.${bL} – ${bR}` : (bL||bR) ? `p.${bL||bR}` : `PDF ${[lp,rp].filter(Boolean).join(' – ')}`;
+
+  // Fade animation
+  const sp = document.getElementById('spread');
+  if (animate) {
+    sp.classList.remove('fadein');
+    void sp.offsetWidth;
+    sp.classList.add('fadein');
+  }
+
+  // Reset scroll and reapply zoom
+  const sc = document.getElementById('spreadScroller');
+  sc.scrollTop = 0; sc.scrollLeft = 0;
+
+  // Wait for images to give natural height, then set zoom layout
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => { applyZoom(); });
+  });
+}
+
+function go(dir) {
+  if (dir<0&&cur===0) return;
+  if (dir>0&&cur===spreads.length-1) return;
+  cur = Math.max(0,Math.min(spreads.length-1, cur+dir));
+  render(true);
+}
+
+function jumpTo(val) {
+  if(val==='') return;
+  cur = spreadOf(parseInt(val));
+  render(true);
+  document.getElementById('jumpSel').value='';
+}
+
+// ── Keyboard ──────────────────────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if(!BOOK) return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ') { e.preventDefault(); go(1); }
+  if(e.key==='ArrowLeft' ||e.key==='ArrowUp')                { e.preventDefault(); go(-1); }
+  if(e.key==='+'||e.key==='=') adjustZoom( ZOOM_STEP);
+  if(e.key==='-')              adjustZoom(-ZOOM_STEP);
+});
+
+// ── Touch swipe ───────────────────────────────────────────────────────────────
+let tx0=0,ty0=0;
+const sc = document.getElementById('spreadScroller');
+sc.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;ty0=e.touches[0].clientY;},{passive:true});
+sc.addEventListener('touchend',e=>{
+  if(zoom>1.05) return;
+  const dx=e.changedTouches[0].clientX-tx0;
+  const dy=e.changedTouches[0].clientY-ty0;
+  if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>50) go(dx<0?1:-1);
+},{passive:true});
+
+// ── Click: left pg = back, right pg = forward (only at zoom=1) ───────────────
+document.getElementById('leftPg').addEventListener('click', e=>{
+  if(!e.target.closest('.ob')&&zoom<1.1) go(-1);
+});
+document.getElementById('rightPg').addEventListener('click', e=>{
+  if(!e.target.closest('.ob')&&zoom<1.1) go(1);
+});
+
+// ── Reapply zoom on window resize ────────────────────────────────────────────
+window.addEventListener('resize', ()=>{ if (BOOK) applyZoom(); }, {passive:true});
+
+// ── Init: access check, then load the chosen book ────────────────────────────
+function showBookMessage(html) {
+  document.getElementById('spreadScroller').innerHTML = `<div class="book-msg">${html}</div>`;
+  document.getElementById('spreadScroller').style.display = 'flex';
+}
+
+function startBook() {
+  const id = new URLSearchParams(location.search).get('book') || 'hsk30-l1';
+  const entry = (window.MAGIC_BOOK_LIBRARY || []).flatMap(g => g.books).find(b => b.id === id);
+  if (!entry || entry.status !== 'live') {
+    showBookMessage(`${entry ? entry.title + ' is coming soon.' : 'Book not found.'}<br><a href="index.html">Back to the Magic Book library</a>`);
+    return;
+  }
+  BOOK_DIR = `books/${id}/`;
+  const s = document.createElement('script');
+  s.src = `${BOOK_DIR}book.js`;
+  s.onload = () => {
+    BOOK = window.MAGIC_BOOK;
+    overlays = BOOK.overlays || {};
+    TOTAL = BOOK.totalPages;
+    buildSpreads();
+    document.title = `${BOOK.title} · Magic Book · VasEntra Languages`;
+    document.getElementById('bookTitle').textContent = '· ' + BOOK.title;
+    const sel = document.getElementById('jumpSel');
+    (BOOK.jump || []).forEach(j => {
+      const o = document.createElement('option');
+      o.value = j.pdfPage != null ? j.pdfPage : (2 * j.spread || 1); o.textContent = j.label;
+      sel.appendChild(o);
+    });
+    render(false);
+  };
+  s.onerror = () => showBookMessage('Could not load this book. Please refresh the page.');
+  document.head.appendChild(s);
+}
+
+VasEntraAccess.require({ feature: 'Magic Book', onGranted: startBook });
+</script>
+</body>
+</html>
