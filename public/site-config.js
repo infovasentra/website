@@ -17,7 +17,7 @@ window.VASENTRA_CONFIG = {
   // While it is empty, a student's request is sent by email/WhatsApp and
   // approval works through APPROVED_EMAIL_HASHES below.
   // ------------------------------------------------------------------
-  ACCESS_ENDPOINT: '',
+  ACCESS_ENDPOINT: 'https://script.google.com/macros/s/AKfycbz903sx62OXG7BYyrjdWOn18Lb4bQOlj0axLdFaR_3wMUmxzd3wJ5CHyrM7NECjUA5RBA/exec',
 
   // Interim approval list used while ACCESS_ENDPOINT is empty.
   // Each entry is the SHA-256 of a lower-case email address, so emails are not
