@@ -94,7 +94,7 @@ footer a{color:var(--gold)}
       <div class="group-head"><h2>${esc(g.group)}</h2><span>${esc(g.note || '')}</span></div>
       <div class="shelf">${g.books.map(b => b.status === 'live' ? `
         <a class="book" href="viewer.html?book=${encodeURIComponent(b.id)}">
-          <div class="cover"><img src="${esc(b.cover || `books/${b.id}/pages/page-001.jpg`)}" alt="${esc(b.title)} cover" loading="lazy"></div>
+          <div class="cover"><img src="${esc(b.cover || `books/${b.id}/cover.jpg`)}" alt="${esc(b.title)} cover" loading="lazy"></div>
           <div class="title">${esc(b.title)}</div>
           <div class="meta"><span class="live">● Available now</span></div>
           <span class="open">Open book</span>
