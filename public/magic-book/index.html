@@ -129,7 +129,13 @@ footer a{color:var(--gold)}
     box.innerHTML = `<span>✓ Access approved for <b>${esc(r.email)}</b></span><button type="button" class="ghost" id="outBtn">Sign out</button>`;
     document.getElementById('outBtn').onclick = VasEntraAccess.signOut;
   }
-  if (rec && rec.status === 'approved') approvedView(rec);
+  if (rec && rec.status === 'approved') {
+    approvedView(rec);
+    // Confirm with the server now and then; if the owner removed access, lock again.
+    VasEntraAccess.recheck(rec).then(st => {
+      if (st === 'denied' || st === 'pending' || st === 'unknown') location.reload();
+    });
+  }
   else if (rec && rec.status === 'pending') box.querySelector('span').textContent = '⏳ Your request is waiting for approval';
   const btn = document.getElementById('accessBtn');
   if (btn) {
