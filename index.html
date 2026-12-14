@@ -59,6 +59,7 @@
     <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" fill="currentColor"/></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></g></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   </svg>
 
@@ -94,7 +95,15 @@
         <a href="#business">Business</a>
         <a href="#study-china">Study in China</a>
         <a href="#services">Services</a>
-        <a href="#resources">Resources</a>
+        <div class="nav-dd" id="navResources">
+          <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="navResourcesMenu" onclick="toggleResourcesMenu()">Resources <svg class="ic nav-dd-chev"><use href="#i-chev"/></svg></button>
+          <div class="nav-dd-menu" id="navResourcesMenu">
+            <a class="dd-item" href="#study-lab"><span class="dd-ico" aria-hidden="true">🧠</span><span class="dd-txt"><span class="dd-t">VasEntra Study Lab</span><span class="dd-s">Vocabulary Vault, flashcards, Words of the Day</span></span></a>
+            <a class="dd-item" href="/magic-book/index.html"><span class="dd-ico" aria-hidden="true">📖</span><span class="dd-txt"><span class="dd-t">Magic Book</span><span class="dd-s">HSK textbooks with tap-to-hear audio</span></span><span class="dd-lock">🔒 Subscribers</span></a>
+            <a class="dd-item" href="/quiz-arena/index.html"><span class="dd-ico" aria-hidden="true">🎯</span><span class="dd-txt"><span class="dd-t" data-quiz-name>Quiz Arena</span><span class="dd-s">Match, Jumble, Flashcards, Multiple Choice</span></span><span class="dd-lock">🔒 Subscribers</span></a>
+            <a class="dd-more" href="#resources">More free learning links</a>
+          </div>
+        </div>
         <a href="#contact">Contact</a>
         <button class="btn btn-gold nav-mobile-cta" onclick="openDemoModal()">Book Free Demo</button>
       </nav>
@@ -953,6 +962,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7/dist/hanzi-writer.min.js" defer></script>
+  <script src="/site-config.js" defer></script>
   <script src="/vocab-data.js" defer></script>
   <script src="/i18n-zh.js" defer></script>
   <script src="/app.js" defer></script>

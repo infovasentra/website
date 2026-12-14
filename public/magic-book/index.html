@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magic Book · VasEntra Languages</title>
+<meta name="description" content="Magic Book by VasEntra Languages: HSK textbooks you can read online, with tap-to-hear Chinese audio on every dialogue line and new word.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B1F3B;--navy-2:#252A52;--gold:#F4B400;--gold-2:#FFC933;--cream:#FBF8F2;--line:#E8E2D5;--text:#3C4260;--muted:#6B7090}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--text);background:var(--cream);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{background:var(--navy);color:#fff}
+.bar{display:flex;align-items:center;gap:16px;height:68px}
+.brand{font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand em{font-style:normal;color:var(--gold)}
+.bar nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font-size:14px;padding:8px 12px;border-radius:8px;color:rgba(255,255,255,.8)}
+.bar nav a:hover,.bar nav a.on{color:var(--gold);background:rgba(255,255,255,.06)}
+.hero{background:radial-gradient(800px 400px at 85% 0%,rgba(244,180,0,.16),transparent 60%),var(--navy);color:rgba(255,255,255,.82);padding:48px 0 64px}
+.kicker{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.hero h1{margin:0 0 12px;color:#fff;font-size:clamp(30px,4vw,44px);line-height:1.15}
+.hero p{margin:0;max-width:640px;font-size:16px;line-height:1.7}
+.access{margin-top:22px;display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.06);border:1px solid rgba(244,180,0,.3);border-radius:12px;padding:10px 14px;font-size:14px}
+.access button{font:inherit;font-weight:600;font-size:13.5px;border:0;border-radius:8px;padding:8px 14px;background:var(--gold);color:var(--navy);cursor:pointer}
+.access button.ghost{background:transparent;color:var(--gold);border:1px solid rgba(244,180,0,.45)}
+main.wrap{padding-top:44px;padding-bottom:70px}
+.group{margin-bottom:46px}
+.group-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.group-head h2{margin:0;color:var(--navy);font-size:22px}
+.group-head span{color:var(--muted);font-size:14px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:26px}
+.book{display:flex;flex-direction:column;gap:10px}
+.cover{position:relative;aspect-ratio:827/1122;border-radius:6px 12px 12px 6px;overflow:hidden;background:#fff;box-shadow:0 14px 30px -12px rgba(27,31,59,.45),0 2px 6px rgba(27,31,59,.12);transition:transform .2s,box-shadow .2s}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(to right,rgba(0,0,0,.25),rgba(0,0,0,0));z-index:2}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+a.book:hover .cover{transform:translateY(-4px);box-shadow:0 22px 40px -14px rgba(27,31,59,.55)}
+.cover.soon{display:flex;flex-direction:column;justify-content:space-between;padding:18px 16px 18px 22px;color:#fff;background:linear-gradient(160deg,var(--c),var(--navy) 120%)}
+.cover.soon .zh{font-family:"Noto Sans SC",sans-serif;font-weight:700;font-size:19px;line-height:1.3;margin-top:14px}
+.cover.soon .mid{margin:auto 0}
+.cover.soon .lvl{font-size:30px;font-weight:700;line-height:1.1}
+.cover.soon .brand-s{font-size:11px;letter-spacing:.14em;opacity:.75}
+.ribbon{align-self:flex-start;background:var(--gold);color:var(--navy);font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.06em}
+.cover.soon{filter:saturate(.75)}
+.title{font-weight:600;color:var(--navy);font-size:15px}
+.meta{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.meta .live{color:#138A72;font-weight:600}
+.open{font-size:13px;font-weight:600;color:var(--navy);background:var(--gold);border-radius:8px;padding:8px 12px;text-align:center}
+a.book:hover .open{background:var(--gold-2)}
+footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;padding:22px 0;text-align:center}
+footer a{color:var(--gold)}
+@media (max-width:640px){.bar nav{display:none}.shelf{grid-template-columns:repeat(2,1fr);gap:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">Vas<em>Entra</em> Languages</a>
+    <nav aria-label="Resources">
+      <a href="/#study-lab">VasEntra Study Lab</a>
+      <a href="/magic-book/index.html" class="on">Magic Book</a>
+      <a href="/quiz-arena/index.html" data-quiz-name>Quiz Arena</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">✨ Magic Book</span>
+    <h1>Your HSK textbook, with a voice.</h1>
+    <p>Read the full textbook online, page by page. Tap the ▶ button next to any dialogue line or new word and hear it read aloud in Mandarin. Zoom in, flip pages and jump straight to any lesson.</p>
+    <div class="access" id="accessBox"><span>🔒 For VasEntra subscribers</span><button type="button" id="accessBtn">Request access</button></div>
+  </div>
+</section>
+
+<main class="wrap" id="library"></main>
+
+<footer><div class="wrap">© VasEntra Languages · <a href="/">Back to the main site</a></div></footer>
+
+<script src="/site-config.js"></script>
+<script src="/access/access.js"></script>
+<script src="library.js"></script>
+<script>
+(function () {
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  const main = document.getElementById('library');
+  main.innerHTML = window.MAGIC_BOOK_LIBRARY.map(g => `
+    <section class="group">
+      <div class="group-head"><h2>${esc(g.group)}</h2><span>${esc(g.note || '')}</span></div>
+      <div class="shelf">${g.books.map(b => b.status === 'live' ? `
+        <a class="book" href="viewer.html?book=${encodeURIComponent(b.id)}">
+          <div class="cover"><img src="${esc(b.cover || `books/${b.id}/pages/page-001.jpg`)}" alt="${esc(b.title)} cover" loading="lazy"></div>
+          <div class="title">${esc(b.title)}</div>
+          <div class="meta"><span class="live">● Available now</span></div>
+          <span class="open">Open book</span>
+        </a>` : `
+        <div class="book" aria-label="${esc(b.title)}, coming soon">
+          <div class="cover soon" style="--c:${esc(b.color || '#5B8DEF')}">
+            <span class="ribbon">COMING SOON</span>
+            <span class="mid"><span class="lvl">${esc(b.title)}</span><span class="zh" style="display:block">${esc(b.zh || '')}</span></span>
+            <span class="brand-s">VASENTRA · MAGIC BOOK</span>
+          </div>
+          <div class="title">${esc(b.title)}</div>
+          <div class="meta">Coming soon</div>
+        </div>`).join('')}
+      </div>
+    </section>`).join('');
+
+  // Access status chip
+  const box = document.getElementById('accessBox');
+  const rec = VasEntraAccess.current();
+  function approvedView(r) {
+    box.innerHTML = `<span>✓ Access approved for <b>${esc(r.email)}</b></span><button type="button" class="ghost" id="outBtn">Sign out</button>`;
+    document.getElementById('outBtn').onclick = VasEntraAccess.signOut;
+  }
+  if (rec && rec.status === 'approved') approvedView(rec);
+  else if (rec && rec.status === 'pending') box.querySelector('span').textContent = '⏳ Your request is waiting for approval';
+  const btn = document.getElementById('accessBtn');
+  if (btn) {
+    if (rec && rec.status === 'pending') btn.textContent = 'Check status';
+    btn.onclick = () => VasEntraAccess.require({ feature: 'Magic Book', dismissible: true, onGranted: approvedView });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1000,6 +1000,19 @@ function toggleMobileNav(force) {
   if (btn) btn.setAttribute("aria-expanded", String(open));
 }
 
+function toggleResourcesMenu(force) {
+  const dd = document.getElementById("navResources");
+  if (!dd) return;
+  const open = typeof force === "boolean" ? force : !dd.classList.contains("open");
+  dd.classList.toggle("open", open);
+  const btn = dd.querySelector(".nav-dd-btn");
+  if (btn) btn.setAttribute("aria-expanded", String(open));
+}
+document.addEventListener("click", e => {
+  if (!e.target.closest("#navResources") || e.target.closest(".nav-dd-menu a")) toggleResourcesMenu(false);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") toggleResourcesMenu(false); });
+
 function scrollToSection(id) {
   const el = document.getElementById(id);
   if (el) {
