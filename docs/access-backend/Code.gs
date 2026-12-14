@@ -9,7 +9,9 @@
  * The approval list is the "Requests" sheet. You can also approve or block by
  * typing approved / denied in the Status column.
  */
-var OWNER_EMAIL = 'info@vasentra.co';
+// Where new-request emails go. Leave it empty to use the Gmail account that owns this script
+// (the one you are signed in with in Apps Script). Or put an address, e.g. 'you@example.com'.
+var OWNER_EMAIL = '';
 var SHEET_NAME = 'Requests';
 var HEADERS = ['Requested at', 'Name', 'Email', 'Feature', 'Page', 'Status', 'Approved at'];
 
@@ -36,6 +38,10 @@ function approveKey_() {
   var key = props.getProperty('APPROVE_KEY');
   if (!key) { key = Utilities.getUuid(); props.setProperty('APPROVE_KEY', key); }
   return key;
+}
+
+function ownerEmail_() {
+  return OWNER_EMAIL || Session.getEffectiveUser().getEmail();
 }
 
 function esc_(s) {
@@ -67,7 +73,7 @@ function doPost(e) {
 
   var approveUrl = ScriptApp.getService().getUrl() + '?action=approve&email=' + encodeURIComponent(email) + '&key=' + approveKey_();
   MailApp.sendEmail({
-    to: OWNER_EMAIL,
+    to: ownerEmail_(),
     subject: 'Magic Book access request: ' + name,
     htmlBody: '<p><b>' + esc_(name) + '</b> (' + esc_(email) + ') asked for access to Magic Book and the quiz section.</p>' +
       '<p><a href="' + approveUrl + '">Approve ' + esc_(email) + '</a></p>' +

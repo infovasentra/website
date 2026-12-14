@@ -16,7 +16,7 @@ This works, but every approval needs a site update.
 This uses your own Google account. Requests land in a Google Sheet, you get an email with a one-click **Approve** link, and the student is emailed when approved. No redeploy is needed.
 
 1. Sign in to the Google account that should receive the requests, then create a new Google Sheet named "VasEntra access".
-2. In the sheet, open **Extensions → Apps Script**. Delete the sample code and paste in everything from `docs/access-backend/Code.gs`. Check that `OWNER_EMAIL` at the top is the address that should get the notifications.
+2. In the sheet, open **Extensions → Apps Script**. Delete the sample code and paste in everything from `docs/access-backend/Code.gs`. `OWNER_EMAIL` at the top is empty by default, which sends the notifications to the Gmail account that owns the script. Put an address there only if you want them somewhere else.
 3. Click **Deploy → New deployment**. Choose the type **Web app**. Set **Execute as: Me** and **Who has access: Anyone**. Click Deploy and allow the permissions it asks for (Sheets and sending email).
 4. Copy the **Web app URL** (it ends in `/exec`) and paste it into `ACCESS_ENDPOINT` in `public/site-config.js`. Redeploy the site once.
 
@@ -34,3 +34,13 @@ To fully protect the book pages, the images need to be served only after a serve
 ## Changing the quiz section's name
 
 Edit `QUIZ_NAME` in `public/site-config.js`. The menu, the quiz page and the access form all follow it.
+
+## After you change Code.gs
+
+Apps Script keeps running the old code until you publish a new version: **Deploy → Manage deployments → pencil icon → Version: New version → Deploy**. The web app URL stays the same, so the website needs no change. If it asks for permissions again, allow them.
+
+## Not getting the request emails?
+
+- Open the **Requests** tab of the sheet: if the student's row is there, the website side works.
+- In Apps Script, open **Executions** (left menu) to see any error from `doPost`.
+- Look in the **Sent** folder of the Gmail that owns the script: each notification is sent from there, so you can see which address it went to and click **Approve** from it.
