@@ -6,8 +6,8 @@
  *  totalPages   number of page images (pages/page-001.jpg ... page-NNN.jpg)
  *  pageWidth / pageHeight   size of one page image, used for the spread ratio
  *  printedPageOffset   PDF page minus printed page number (PDF 16 = printed p.001)
- *  jump         entries for the "Jump to..." menu; spread 0 is the cover,
- *               spread n shows PDF pages 2n and 2n+1
+ *  jump         entries for the "Jump to..." menu: label + pdfPage (the
+ *               viewer opens the spread that holds that page)
  *  overlays     play buttons per PDF page: t = top %, l = left %, tx = Chinese
  *               text read aloud, nw = 1 for a New Words button
  */
@@ -19,22 +19,22 @@ window.MAGIC_BOOK = {
   pageHeight: 1122,
   printedPageOffset: 15,
   jump: [
-    { label: 'Cover', spread: 0 },
-    { label: 'Lesson 1', spread: 8 },
-    { label: 'Lesson 2', spread: 10 },
-    { label: 'Lesson 3', spread: 12 },
-    { label: 'Lesson 4', spread: 16 },
-    { label: 'Lesson 5', spread: 21 },
-    { label: 'Lesson 6', spread: 25 },
-    { label: 'Lesson 7', spread: 30 },
-    { label: 'Lesson 8', spread: 34 },
-    { label: 'Lesson 9', spread: 38 },
-    { label: 'Lesson 10', spread: 42 },
-    { label: 'Lesson 11', spread: 46 },
-    { label: 'Lesson 12', spread: 50 },
-    { label: 'Lesson 13', spread: 55 },
-    { label: 'Lesson 14', spread: 59 },
-    { label: 'Lesson 15', spread: 63 },
+    { label: 'Cover', pdfPage: 1 },
+    { label: 'Lesson 1', pdfPage: 16 },
+    { label: 'Lesson 2', pdfPage: 20 },
+    { label: 'Lesson 3', pdfPage: 24 },
+    { label: 'Lesson 4', pdfPage: 32 },
+    { label: 'Lesson 5', pdfPage: 42 },
+    { label: 'Lesson 6', pdfPage: 50 },
+    { label: 'Lesson 7', pdfPage: 60 },
+    { label: 'Lesson 8', pdfPage: 68 },
+    { label: 'Lesson 9', pdfPage: 76 },
+    { label: 'Lesson 10', pdfPage: 84 },
+    { label: 'Lesson 11', pdfPage: 92 },
+    { label: 'Lesson 12', pdfPage: 100 },
+    { label: 'Lesson 13', pdfPage: 110 },
+    { label: 'Lesson 14', pdfPage: 118 },
+    { label: 'Lesson 15', pdfPage: 126 },
   ],
   overlays: {
   // p.001 · Lesson 1 Text 1 + New Words

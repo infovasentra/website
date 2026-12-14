@@ -112,9 +112,11 @@ body{display:flex;flex-direction:column}
 }
 
 /* Page */
+.spread{align-items:flex-start}
+/* each page keeps its own image ratio, so buttons (in % of the image) stay put */
 .pg{flex:1;position:relative;overflow:hidden;min-width:0;cursor:pointer}
 .pg img{width:100%;height:auto;display:block}
-.pg.empty{background:#f0ddd4;min-height:400px}
+.pg.empty{background:#f0ddd4;min-height:400px;align-self:stretch}
 
 /* Overlay */
 .pg-overlay{position:absolute;inset:0;pointer-events:none}
@@ -233,13 +235,23 @@ function speak(text, btn) {
 let BOOK = null, overlays = {}, BOOK_DIR = '';
 
 
-// ── Spreads: pair PDF pages left+right ───────────────────────────────────────
+// ── Spreads: pair PDF pages like a printed book ──────────────────────────────
+// The cover (PDF 1) is alone on the right. Book page 1 (PDF printedPageOffset+1)
+// and every odd book page sit on the right, so the PDF pages on the right are
+// those with the same parity as printedPageOffset+1.
 let TOTAL = 0;
 const spreads = [];
 function buildSpreads() {
   spreads.length = 0;
   spreads.push([0,1]);
-  for (let p = 2; p <= TOTAL; p += 2) spreads.push([p, p+1<=TOTAL ? p+1 : 0]);
+  const rightParity = ((BOOK.printedPageOffset || 0) + 1) % 2;
+  let p = 2;
+  if (p % 2 === rightParity) { spreads.push([0, 2]); p = 3; }
+  for (; p <= TOTAL; p += 2) spreads.push([p, p+1<=TOTAL ? p+1 : 0]);
+}
+function spreadOf(pdfPage) {
+  const i = spreads.findIndex(([l, r]) => l === pdfPage || r === pdfPage);
+  return i < 0 ? 0 : i;
 }
 
 function imgSrc(p) {
@@ -254,10 +266,9 @@ function buildOverlay(pdfPage) {
   let html = `<div class="pg-overlay">`;
   btns.forEach(b => {
     const cls = b.nw ? 'ob ob-nw' : 'ob';
-    const esc = b.tx.replace(/'/g,"\\'");
+    const tx = String(b.tx).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     html += `<button class="${cls}" style="top:${b.t}%;left:${b.l}%"
-      onclick="event.stopPropagation();speak('${esc}',this)"
-      title="▶ ${b.tx}">${PLAY_SVG}</button>`;
+      data-tx="${tx}" title="▶ ${tx}">${PLAY_SVG}</button>`;
   });
   html += '</div>';
   return html;
@@ -269,7 +280,24 @@ function renderPage(el, pdfPage) {
     el.innerHTML=''; el.className='pg empty'; return;
   }
   el.className='pg';
-  el.innerHTML=`<img src="${imgSrc(pdfPage)}" alt="p${pdfPage}" draggable="false">${buildOverlay(pdfPage)}`;
+  el.innerHTML=`<img src="${imgSrc(pdfPage)}" alt="p${pdfPage}" draggable="false" onload="if(BOOK)applyZoom()">${buildOverlay(pdfPage)}`;
+}
+
+// Play buttons: one listener for both pages
+document.getElementById('spread').addEventListener('click', e => {
+  const b = e.target.closest('.ob');
+  if (!b) return;
+  e.stopPropagation();
+  speak(b.dataset.tx, b);
+}, true);
+
+// Lazy loading: only the visible spread is in the page; warm the next one
+const preloaded = new Set();
+function preloadSpread(i) {
+  (spreads[i] || []).forEach(p => {
+    const src = imgSrc(p);
+    if (src && !preloaded.has(src)) { preloaded.add(src); new Image().src = src; }
+  });
 }
 
 // ── Zoom ──────────────────────────────────────────────────────────────────────
@@ -283,8 +311,9 @@ function applyZoom() {
   const RATIO = BOOK.pageHeight / (2 * BOOK.pageWidth);
   const availW = sc.clientWidth - 24, availH = sc.clientHeight - 24;
   const baseW = Math.max(300, Math.min(availW, availH / RATIO));
-  const baseH = baseW * RATIO;
   sp.style.width = baseW + 'px';
+  // a taller page (e.g. a cover) can make the spread taller than the book ratio
+  const baseH = Math.max(baseW * RATIO, sp.offsetHeight);
   sp.style.transformOrigin = 'top left';
   sp.style.transform = `scale(${zoom})`;
   wrap.style.width  = Math.round(baseW * zoom) + 'px';
@@ -307,6 +336,7 @@ function render(animate) {
   const [lp, rp] = spreads[cur];
   renderPage(document.getElementById('leftPg'),  lp);
   renderPage(document.getElementById('rightPg'), rp);
+  preloadSpread(cur + 1);
 
   document.getElementById('prevBtn').disabled = cur===0;
   document.getElementById('nextBtn').disabled = cur===spreads.length-1;
@@ -317,7 +347,7 @@ function render(animate) {
   const bL = lp>off ? String(lp-off).padStart(3,'0') : null;
   const bR = rp&&rp>off ? String(rp-off).padStart(3,'0') : null;
   document.getElementById('pgInfo').textContent =
-    bL ? `p.${bL}${bR?' – '+bR:''}` : (lp ? `PDF ${lp}${rp?' – '+rp:''}` : 'Cover');
+    cur===0 ? 'Cover' : (bL&&bR) ? `p.${bL} – ${bR}` : (bL||bR) ? `p.${bL||bR}` : `PDF ${[lp,rp].filter(Boolean).join(' – ')}`;
 
   // Fade animation
   const sp = document.getElementById('spread');
@@ -346,7 +376,7 @@ function go(dir) {
 
 function jumpTo(val) {
   if(val==='') return;
-  cur = parseInt(val);
+  cur = spreadOf(parseInt(val));
   render(true);
   document.getElementById('jumpSel').value='';
 }
@@ -408,7 +438,7 @@ function startBook() {
     const sel = document.getElementById('jumpSel');
     (BOOK.jump || []).forEach(j => {
       const o = document.createElement('option');
-      o.value = j.spread; o.textContent = j.label;
+      o.value = j.pdfPage != null ? j.pdfPage : (2 * j.spread || 1); o.textContent = j.label;
       sel.appendChild(o);
     });
     render(false);
