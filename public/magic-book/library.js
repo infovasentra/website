@@ -24,7 +24,7 @@ window.MAGIC_BOOK_LIBRARY = [
     note: 'New HSK Course (HSK 3.0)',
     books: [
       { id: 'hsk30-l1',  title: 'HSK 3.0 Level 1',  zh: '新HSK教程 1',  status: 'live', color: '#EC6B6B' },
-      { id: 'hsk30-l2',  title: 'HSK 3.0 Level 2',  zh: '新HSK教程 2',  status: 'soon', color: '#F0A35E' },
+      { id: 'hsk30-l2',  title: 'HSK 3.0 Level 2',  zh: '新HSK教程 2',  status: 'live', color: '#F0A35E' },
       { id: 'hsk30-l3',  title: 'HSK 3.0 Level 3',  zh: '新HSK教程 3',  status: 'live', color: '#5CC2A6' },
       { id: 'hsk30-l4a', title: 'HSK 3.0 Level 4A', zh: '新HSK教程 4上', status: 'live', color: '#5B8DEF' },
       { id: 'hsk30-l4b', title: 'HSK 3.0 Level 4B', zh: '新HSK教程 4下', status: 'live', color: '#A88BEB' },
