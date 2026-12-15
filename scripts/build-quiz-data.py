@@ -31,7 +31,7 @@ for lv in LEVELS:
         all_vocab[lv] = json.load(open(f, encoding='utf-8'))
 DICT = set(e['w'] for v in all_vocab.values() for e in v if len(e['w']) > 1 and all(HAN.match(c) for c in e['w']))
 
-def tokenize(s):
+def _fwd(s):
     toks, i = [], 0
     while i < len(s):
         for L in range(min(5, len(s) - i), 0, -1):
@@ -39,6 +39,22 @@ def tokenize(s):
             if L == 1 or piece in DICT:
                 toks.append(piece); i += L; break
     return toks
+
+def _bwd(s):
+    toks, j = [], len(s)
+    while j > 0:
+        for L in range(min(5, j), 0, -1):
+            piece = s[j - L:j]
+            if L == 1 or piece in DICT:
+                toks.insert(0, piece); j -= L; break
+    return toks
+
+def tokenize(s):
+    # bidirectional maximum matching: fewer tiles wins, then fewer single
+    # characters, then the backward cut (keeps 有+时间 instead of 有时+间)
+    f, b = _fwd(s), _bwd(s)
+    key = lambda t: (len(t), sum(len(x) == 1 for x in t))
+    return f if key(f) < key(b) else b
 
 def split_sentences(tx):
     tx = re.sub(r'^[A-Z一-鿿]{1,4}[：:]', '', tx.strip())  # speaker labels like "A：" / "王方："
