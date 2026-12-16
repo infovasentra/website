@@ -7,7 +7,7 @@
 > - *"Learn Chinese. Connect with China."*  
 > - *"Language. Business. Opportunity."*  
 > **Official Email:** `info@vasentra.co`  
-> **Official Hotline / WhatsApp:** `+91 99035 44047`  
+> **Official Hotline / WhatsApp:** `+91 96199 99497` / `+91 96199 99498`  
 > **Repository:** `https://github.com/infovasentra/website.git`  
 > **Core Offerings:** Chinese Language Training • Interactive Study Lab • Sourcing • Trade • Recruitment • China Desk • Consulting  
 > **Luxury Palette:** Burgundy (`#5E1122`), Dusty Rose (`#C58B8B`), Champagne (`#FAF5EE`), Gold (`#C5982E` / `#E5B73E`)  

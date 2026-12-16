@@ -8,7 +8,7 @@ window.VASENTRA_CONFIG = {
 
   // Where access requests are announced and who approves them.
   OWNER_EMAIL: 'info@vasentra.co',
-  OWNER_WHATSAPP: '919903544047',
+  OWNER_WHATSAPP: '919619999497',
 
   // ------------------------------------------------------------------
   // ACCESS BACKEND ENDPOINT  (see docs/ACCESS-BACKEND.md)
