@@ -408,16 +408,6 @@ window.I18N_ZH = {
   "HSK mock exams": "HSK 模拟考试",
   "Certificate for every module": "每个模块颁发证书",
 
-  // Testimonials
-  "Success stories": "学员故事",
-  "What our learners and clients say": "学员和客户怎么说",
-  "\"Before VasEntra, travelling to Yiwu was terrifying because of the language barrier. After their 3-month Business Mandarin course, I can negotiate MOQs and prices directly with factory owners.\"": "“来 VasEntra 之前，因为语言障碍，去义乌让我非常发怵。上完三个月的商务中文课程后，我可以直接和工厂老板谈起订量和价格了。”",
-  "Electronics importer, New Delhi": "电子产品进口商，新德里",
-  "\"VasEntra helped me clear HSK 4 and guided my CSC scholarship application to Zhejiang University. I received a full tuition waiver plus a monthly stipend.\"": "“VasEntra 帮助我通过了 HSK 4，并指导我申请浙江大学的 CSC 奖学金。我获得了全额学费减免和每月生活费。”",
-  "CSC scholar, Master's in Computer Science": "CSC 奖学金获得者，计算机科学硕士",
-  "\"My 8-year-old daughter looks forward to her Mandarin class every weekend. She has already started writing characters and pronouncing tones accurately!\"": "“我 8 岁的女儿每个周末都盼着上中文课。她已经开始写汉字，声调也读得很准！”",
-  "Parent of a Little Pandas student, Mumbai": "小熊猫班学员家长，孟买",
-
   // Divisions
   "Every division, one family": "各个事业部，同一个大家庭",
   "The VasEntra family": "VasEntra 大家庭",

@@ -533,17 +533,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .assurance span { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14.5px; color: var(--navy); }
 .assurance span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
 
-/* ---------- Testimonials ---------- */
-.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.testi { margin: 0; background: #fff; border-radius: var(--radius); padding: 28px; border: 1px solid var(--line); display: flex; flex-direction: column; position: relative; }
-.testi::before { content: "“"; position: absolute; right: 22px; top: 4px; font-size: 90px; font-family: Georgia, serif; color: var(--cream-2); line-height: 1; }
-.stars { color: var(--gold); letter-spacing: 2px; }
-.testi blockquote { margin: 12px 0 20px; font-size: 15px; color: var(--text); flex: 1; position: relative; }
-.testi figcaption { display: flex; align-items: center; gap: 12px; }
-.avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; background: var(--c); }
-.testi figcaption strong { display: block; color: var(--ink); font-size: 15px; }
-.testi figcaption small { color: var(--muted); font-size: 13px; }
-
 /* ---------- Divisions ---------- */
 .division-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .division { position: relative; background: #fff; border-radius: var(--radius); padding: 26px; border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; }
@@ -645,7 +634,7 @@ textarea.form-input { resize: vertical; }
   .wotd-main, .wotd-actions, .wotd-dots, .wotd-head { justify-content: center; }
   .wotd-sentence { text-align: left; }
   .kids, .china-grid, .banner-navy, .enrol { grid-template-columns: 1fr; }
-  .biz-grid, .resource-grid, .outcome-grid, .testi-grid, .division-grid, .pdf-grid { grid-template-columns: repeat(2, 1fr); }
+  .biz-grid, .resource-grid, .outcome-grid, .division-grid, .pdf-grid { grid-template-columns: repeat(2, 1fr); }
   .service-detail { grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -668,7 +657,7 @@ textarea.form-input { resize: vertical; }
   .stat:nth-child(3) { border-left: 0; }
   .section { padding: 68px 0; }
   .section-head { margin-bottom: 36px; }
-  .pillars, .persona-grid, .service-grid, .biz-grid, .resource-grid, .outcome-grid, .testi-grid, .division-grid, .pdf-grid, .service-detail, .cohorts { grid-template-columns: 1fr; }
+  .pillars, .persona-grid, .service-grid, .biz-grid, .resource-grid, .outcome-grid, .division-grid, .pdf-grid, .service-detail, .cohorts { grid-template-columns: 1fr; }
   .course-grid { grid-template-columns: 1fr; }
   .lab { padding: 18px; border-radius: 20px; }
   .lab-tabs { width: 100%; border-radius: 18px; }
