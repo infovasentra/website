@@ -348,6 +348,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .flash-back { background: var(--navy); color: #fff; transform: rotateY(180deg); box-shadow: var(--shadow); }
 .flash-tag { position: absolute; top: 20px; left: 22px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .flash-back .flash-tag { color: var(--gold); }
+.flash-daily { position: absolute; top: 16px; right: 18px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); background: var(--gold); padding: 4px 10px; border-radius: 999px; }
 .flash-hanzi { font-family: var(--font-zh-serif); font-weight: 900; font-size: clamp(64px, 14vw, 120px); line-height: 1.1; color: var(--navy); }
 .flash-hanzi.is-phrase { font-size: clamp(34px, 7vw, 56px); }
 .flash-hint { font-size: 13px; color: var(--muted); margin-top: 14px; }
