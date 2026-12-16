@@ -7,7 +7,7 @@
  * - Five Words of the Day (new set daily at 11:59 PM) & Audio
  * - Multilingual Switcher (EN, ZH)
  * - FAQ Accordion
- * - Direct WhatsApp Lead Routing (+91 99035 44047)
+ * - Direct WhatsApp Lead Routing (+91 96199 99497)
  */
 
 // ==========================================================================
@@ -1133,7 +1133,7 @@ function initLanguage() {
 }
 
 // ==========================================================================
-// 8. MODALS & FORMS ROUTED TO WHATSAPP (+91 99035 44047)
+// 8. MODALS & FORMS ROUTED TO WHATSAPP (+91 96199 99497)
 // ==========================================================================
 function openModal(id) {
   const modal = document.getElementById(id);
@@ -1217,7 +1217,7 @@ function handleDemoSubmit(event) {
   const text = `Hi VasEntra! 🌟%0A%0AI want to book a *Free 30-Min Demo Session*.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Who is Learning:* ${encodeURIComponent(cohort)}%0A*Preferred Batch:* ${encodeURIComponent(time)}%0A%0APlease let me know the upcoming batch schedule!`;
 
   closeModal("demoModal");
-  window.open(`https://wa.me/919903544047?text=${text}`, "_blank", "noopener,noreferrer");
+  window.open(`https://wa.me/919619999497?text=${text}`, "_blank", "noopener,noreferrer");
 }
 
 function handleEligibilitySubmit(event) {
@@ -1231,7 +1231,7 @@ function handleEligibilitySubmit(event) {
   const text = `Hi VasEntra Study in China Team! 🎓%0A%0AI would like a *Free Eligibility Evaluation*.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Current Education/Marks:* ${encodeURIComponent(degree)}%0A*Target Program:* ${encodeURIComponent(targetProgram)}%0A%0APlease evaluate my profile for CSC scholarships & university options!`;
 
   closeModal("eligibilityModal");
-  window.open(`https://wa.me/919903544047?text=${text}`, "_blank", "noopener,noreferrer");
+  window.open(`https://wa.me/919619999497?text=${text}`, "_blank", "noopener,noreferrer");
 }
 
 function handleQuoteSubmit(event) {
@@ -1245,7 +1245,7 @@ function handleQuoteSubmit(event) {
   const text = `Hi VasEntra Enterprise Team! 💼%0A%0AI want to request a *Quote*.%0A%0A*Name/Company:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Service:* ${encodeURIComponent(service)}%0A*Details:* ${encodeURIComponent(details)}%0A%0APlease share the pricing and availability!`;
 
   closeModal("quoteModal");
-  window.open(`https://wa.me/919903544047?text=${text}`, "_blank", "noopener,noreferrer");
+  window.open(`https://wa.me/919619999497?text=${text}`, "_blank", "noopener,noreferrer");
 }
 
 function handleNewsletter() {
