@@ -197,6 +197,7 @@ let vaultCumulative = true;   // HSK 2 / HSK 3 include the words of earlier leve
 let vaultDeck = [];
 let vaultIndex = 0;
 let vaultFlipped = false;
+let vaultDailyWord = "";      // hanzi of today's "word of the day" in the current deck
 const VAULT_ORDER = ["HSK 1", "HSK 2", "HSK 3"];
 
 // Curated example sentences, matched to deck words by hanzi
@@ -224,7 +225,21 @@ function buildVaultDeck() {
     w.p.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().includes(q) ||
     w.m.toLowerCase().includes(q));
   vaultIndex = 0;
+  vaultDailyWord = "";
+  if (!q && vaultDeck.length) {
+    // Word of the day: same card for everyone on a given (local) date, moves on at midnight.
+    // In "all words up to this level" decks, pick from this level's own new words.
+    let pool = vaultDeck.map((w, i) => (w.lv === activeVaultLevel ? i : -1)).filter(i => i >= 0);
+    if (!pool.length) pool = vaultDeck.map((_, i) => i);
+    vaultIndex = pool[vaultDayNumber() % pool.length];
+    vaultDailyWord = vaultDeck[vaultIndex].h;
+  }
   vaultFlipped = false;
+}
+
+function vaultDayNumber() {
+  const d = new Date();
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
 }
 
 function escapeHtml(s) {
@@ -251,6 +266,7 @@ function renderVaultCards() {
       <div class="flash-inner">
         <div class="flash-face flash-front">
           <span class="flash-tag">${escapeHtml(tag)}</span>
+          ${vaultDailyWord && w.h === vaultDailyWord ? `<span class="flash-daily">${currentLang === "zh" ? "今日一词" : "Word of the day"}</span>` : ""}
           <span class="flash-hanzi${isPhrase ? " is-phrase" : ""}" translate="no">${escapeHtml(w.h)}</span>
           <span class="flash-hint">Tap the card to see pinyin and meaning</span>
         </div>
