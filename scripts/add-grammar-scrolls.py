@@ -52,7 +52,7 @@ def describe(page):
     """Title, pinyin, English and grammar points from a scroll's cover page."""
     found = list(spans(page))
     # The type is scaled a little per chapter, so go by position as well as size.
-    quote = next(s for s in found if s['text'].startswith('“') and 'ExtraBold' in s['font'])
+    quote = next(s for s in found if s['text'].startswith('“') and s['size'] < 25 and 'ExtraBold' in s['font'])
     top = quote['bbox'][1]
     title = ''.join(s['text'] for s in found if s['size'] > 36 and s['bbox'][1] < top)
     english = ''.join(s['text'] for s in found if 'ExtraBold' in s['font'] and abs(s['size'] - quote['size']) < .1)
