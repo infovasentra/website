@@ -79,7 +79,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
       "可 · Really, by no means",
       "恐怕 · I’m afraid that",
       "到底 · On earth, after all",
-      "拿来说 · Take … for example",
+      "拿…来说 · Take … for example",
       "敢 · Dare"
     ],
     "pages": 10
@@ -93,7 +93,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
       "倒 · Yet, on the other hand",
       "干 · Do (spoken)",
       "趟 · One trip",
-      "为了而 · Do … for the sake of",
+      "为了…而… · Do … for the sake of",
       "仍然 · Still, as before"
     ],
     "pages": 10
@@ -108,7 +108,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
       "受不了 · Can’t stand",
       "接着 · Then, carry on",
       "除此以外 · Besides this",
-      "把叫作 · Call A B"
+      "把…叫作… · Call A B"
     ],
     "pages": 10
   },
@@ -132,11 +132,11 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "lùshang de fēngjǐng",
     "english": "The view along the way",
     "points": [
-      "V着V着 · While doing, suddenly…",
-      "一就 · As soon as",
+      "V 着 V 着 · While doing, suddenly…",
+      "一…就… · As soon as",
       "究竟 · On earth, exactly",
       "起来 · It seems when you…",
-      "V起 · Verb + 起: about, up"
+      "V + 起 · Verb + 起: about, up"
     ],
     "pages": 10
   }

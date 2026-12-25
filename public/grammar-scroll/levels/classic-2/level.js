@@ -8,7 +8,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "points": [
       "要 · Want to, going to",
       "最 · The most",
-      "几和多 · A few, and more than"
+      "几 / 多 · A few, and more than"
     ],
     "pages": 8
   },
@@ -20,7 +20,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "points": [
       "是不是 · Is it or isn’t it?",
       "每 · Every",
-      "多问 · How tall, how long…?"
+      "多 + 形容词 · How tall, how long…?"
     ],
     "pages": 8
   },
@@ -42,8 +42,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "zhège gōngzuò shì tā bāng wǒ jièshào de",
     "english": "He recommended me for this job",
     "points": [
-      "是人的 · It was X who did it",
-      "的时候 · When…",
+      "是 + 人 + 的 · It was X who did it",
+      "…的时候 · When…",
       "已经 · Already"
     ],
     "pages": 8
@@ -66,9 +66,9 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "nǐ zěnme bù chī le",
     "english": "Why don’t you eat more",
     "points": [
-      "怎么为什么 · How come…?",
+      "怎么 (为什么) · How come…?",
       "量词重叠 · Every single one",
-      "因为所以 · Because… so…"
+      "因为…所以… · Because… so…"
     ],
     "pages": 8
   },
@@ -79,9 +79,9 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "Do you live far from your company",
     "points": [
       "还在 · Still",
-      "就时间 · Soon, already, as early as",
+      "就 (时间) · Soon, already, as early as",
       "离 · Distance from A to B",
-      "呢强调 · It really is…!"
+      "呢 (强调) · It really is…!"
     ],
     "pages": 9
   },
@@ -116,7 +116,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "bié zhǎo le shǒujī zài zhuōzi shàng ne",
     "english": "Stop looking for your cell phone; it’s on the desk",
     "points": [
-      "别了 · Stop doing it!",
+      "别…了 · Stop doing it!",
       "对 · Towards, for, to"
     ],
     "pages": 7
@@ -127,8 +127,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "tā bǐ wǒ dà sān suì",
     "english": "He is three years older than me",
     "points": [
-      "动词做定语 · The person who…",
-      "比1 · Than",
+      "动词 + 的 · The person who…",
+      "比 (1) · Than",
       "可能 · Maybe, probably"
     ],
     "pages": 8
@@ -140,7 +140,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "You wear too little",
     "points": [
       "得 · How well you do it",
-      "比2 · Do it better than"
+      "比 (2) · Do it better than"
     ],
     "pages": 7
   },
@@ -151,7 +151,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "The door is open",
     "points": [
       "着 · A state that goes on",
-      "不是吗 · Isn’t it…?",
+      "不是…吗 · Isn’t it…?",
       "往 · Towards"
     ],
     "pages": 8
@@ -163,7 +163,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "Have you seen that movie",
     "points": [
       "过 · Have ever done",
-      "虽然但是 · Although… but…",
+      "虽然…但是… · Although… but…",
       "次 · How many times"
     ],
     "pages": 8
@@ -174,8 +174,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "xīnnián jiù yào dào le",
     "english": "The New Year is coming",
     "points": [
-      "要了 · About to happen",
-      "都了 · Already (so late, so much)!"
+      "要…了 · About to happen",
+      "都…了 · Already (so late, so much)!"
     ],
     "pages": 7
   }
