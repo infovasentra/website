@@ -85,8 +85,9 @@ $('soundBtn').onclick = () => { soundOn = !soundOn; store('vasentra.flipSound', 
 showSound();
 
 // ── Spreads: pair PDF pages like a printed book ─────────────────────────────
-// The cover (PDF 1) is alone. Book page 1 (PDF printedPageOffset+1) and every odd
+// The cover (PDF 1) sits beside the VasEntra page (AD). Book page 1 (PDF printedPageOffset+1) and every odd
 // book page sit on the right, so PDF pages on the right share that parity.
+const AD = -1;
 function wantSingle() {
   return window.innerWidth < 700 || window.innerWidth / window.innerHeight < 0.75;
 }
@@ -96,9 +97,10 @@ function setMode(single) {
   spreads = [];
   if (SINGLE) {
     for (let p = 1; p <= TOTAL; p++) spreads.push([p, 0]);
+    spreads.splice(1, 0, [AD, 0]);
     return;
   }
-  spreads.push([0, 1]);
+  spreads.push([AD, 1]);
   const rightParity = ((BOOK.printedPageOffset || 0) + 1) % 2;
   let p = 2;
   if (p % 2 === rightParity) { spreads.push([0, 2]); p = 3; }
@@ -108,10 +110,10 @@ function spreadOf(pdfPage) {
   const i = spreads.findIndex(([l, r]) => l === pdfPage || r === pdfPage);
   return i < 0 ? 0 : i;
 }
-// The front cover and a last page with no partner are shown as a closed book.
+// A front cover or a last page with no partner is shown as a closed book.
 function soloSide(i) {
   const [l, r] = spreads[i];
-  if (l === 1 || r === 1) return 'front';
+  if (l === 1) return 'front';
   if (i === spreads.length - 1 && !(l && r)) return l ? 'back' : 'front';
   return '';
 }
@@ -120,20 +122,21 @@ function soloSide(i) {
 function imgSrc(p) { return `${BOOK_DIR}pages/page-${String(p).padStart(3, '0')}.webp`; }
 function imgTag(p) {
   // the ratio holds the space until the image arrives, then the image's own ratio applies
+  if (p === AD) return window.VASENTRA_BOOK_PAGE;
   return `<img src="${imgSrc(p)}" alt="Page ${p}" draggable="false" style="aspect-ratio:auto ${BOOK.pageWidth}/${BOOK.pageHeight}">`;
 }
 function drawPage(el, p) {
-  el.className = p ? 'pg' : 'pg empty';
+  el.className = !p ? 'pg empty' : p === AD ? 'pg ad-pg' : 'pg';
   if (!p) { el.innerHTML = ''; return; }
   const buttons = (overlays[p] || []).map(b =>
     `<button class="ob" style="top:${b.t}%;left:${b.l}%" data-tx="${esc(b.tx)}" title="▶ ${esc(b.tx)}">${PLAY_SVG}</button>`).join('');
   el.innerHTML = imgTag(p) + (buttons && `<div class="pg-overlay">${buttons}</div>`);
-  el.firstChild.onload = layout;
+  if (p !== AD) el.firstChild.onload = layout;
 }
 const warmed = new Map();
 function preload(i) {
   (spreads[i] || []).forEach(p => {
-    if (!p || warmed.has(p)) return;
+    if (p < 1 || warmed.has(p)) return;
     const im = new Image();
     im.src = imgSrc(p);
     warmed.set(p, im);
@@ -314,7 +317,7 @@ function sectionAt(i) {
 function showPlace() {
   const [l, r] = spreads[cur], off = BOOK.printedPageOffset || 0, pages = [l, r].filter(Boolean);
   const inBook = pages.filter(p => p > off).map(p => p - off);
-  const text = pages.includes(1) ? 'Cover'
+  const text = pages.includes(1) ? 'Cover' : pages[0] === AD ? 'About us'
     : inBook.length ? (inBook.length > 1 ? `Pages ${inBook.join(' – ')}` : `Page ${inBook[0]}`) : 'Introduction';
   $('pgInfo').textContent = $('mInfo').textContent = text;
   ['prevBtn', 'navL', 'mPrev'].forEach(id => { $(id).disabled = cur === 0; });
@@ -323,7 +326,7 @@ function showPlace() {
   const here = sectionAt(cur), stars = (saved.stars || []).length;
   $('lessonChip').hidden = !isLesson(here);
   if (isLesson(here)) $('lessonChip').textContent = `⭐ ${stars}/${lessonCount}  ${here.label}`;
-  if (cur > 0) { saved.page = pages[0]; store('vasentra.book.' + BOOK.id, saved); }
+  if (Math.max(...pages) > 1) { saved.page = Math.max(...pages); store('vasentra.book.' + BOOK.id, saved); }
 }
 
 let toastTimer = 0;
@@ -369,7 +372,7 @@ let clickTimer = 0, dragged = false;
 spread.addEventListener('click', e => {
   const play = e.target.closest('.ob');
   if (play) { speak(play.dataset.tx, play); return; }
-  if (dragged || !e.target.closest('.pg')) return;
+  if (dragged || !e.target.closest('.pg') || e.target.closest('a')) return;
   const x = e.clientX, y = e.clientY;
   if (clickTimer) {
     clearTimeout(clickTimer);
@@ -382,7 +385,7 @@ spread.addEventListener('click', e => {
     clickTimer = 0;
     if (zoom > 1.02) return;       // while zoomed in, a click must not lose the student's place
     if (SINGLE) { if (at < 0.25) go(-1); else if (at > 0.75) go(1); }
-    else if (solo) go(cur === 0 ? 1 : -1);
+    else if (solo) go(-1);
     else go(at < 0.5 ? -1 : 1);
   }, 260);
 });
@@ -391,7 +394,7 @@ spread.addEventListener('click', e => {
 let drag = null;
 scroller.addEventListener('pointerdown', e => {
   dragged = false;
-  if (e.pointerType !== 'mouse' || e.button || zoom <= 1.02 || !e.target.closest('.pg') || e.target.closest('.ob')) return;
+  if (e.pointerType !== 'mouse' || e.button || zoom <= 1.02 || !e.target.closest('.pg') || e.target.closest('.ob, a')) return;
   drag = { x: e.clientX, y: e.clientY, left: scroller.scrollLeft, top: scroller.scrollTop };
 });
 window.addEventListener('pointermove', e => {
@@ -449,7 +452,7 @@ window.addEventListener('resize', () => {
   if (!BOOK) return;
   finishFlip();
   if (wantSingle() !== SINGLE) {
-    const page = spreads[cur][0] || spreads[cur][1];
+    const page = Math.max(...spreads[cur]) || AD;
     setMode(!SINGLE);
     show(spreadOf(page));
   } else layout();

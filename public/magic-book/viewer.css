@@ -62,6 +62,28 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #F4B
 .spread:not(.solo) #leftPg::after{right:0;background:linear-gradient(to left,rgba(40,30,20,.3),rgba(40,30,20,.08) 35%,transparent)}
 .spread:not(.solo) #rightPg::after{left:0;background:linear-gradient(to right,rgba(40,30,20,.3),rgba(40,30,20,.08) 35%,transparent)}
 
+/* ── The VasEntra page beside the cover (sizes in cqw: % of the page width) ── */
+.ad-pg{align-self:stretch;cursor:default}
+.ad{position:absolute;inset:0;container-type:inline-size;display:flex;flex-direction:column;color:#fff;overflow:hidden;
+  background:radial-gradient(circle at 100% 0,rgba(244,180,0,.3),transparent 46%),#1b1f3b;padding:7% 8% 7%}
+body.single .ad-pg .ad{position:relative;inset:auto;aspect-ratio:1/1.37}
+.ad em{font-style:normal;color:#F4B400}
+.ad a{color:inherit;text-decoration:none}
+.ad-brand{display:flex;align-items:center;gap:2.4cqw;font-size:5cqw;font-weight:700}
+.pg .ad-brand img,.leaf .ad-brand img,.under .ad-brand img{width:12cqw;height:12cqw}
+.ad h2{font-size:9.6cqw;line-height:1.14;margin-top:6cqw;letter-spacing:-.02em}
+.ad p{font-size:3.6cqw;line-height:1.45;margin-top:2.6cqw;color:#cdd3ea}
+.ad ul{list-style:none}
+.ad-do{margin-top:4.6cqw;font-size:3.7cqw;line-height:1.75}
+.ad-do li::before{content:'✓';color:#F4B400;font-weight:700;margin-right:2cqw}
+.ad-contact{margin-top:auto;background:#fff;color:#1b1f3b;border-radius:3cqw;padding:2.6cqw 4.5cqw;font-size:3.8cqw;line-height:1.95}
+.ad-contact li{display:flex;gap:3cqw}
+.ad-contact b{width:20cqw;font-weight:400;color:#5b6180}
+.ad-contact a{font-weight:600}
+.ad-contact a:hover{text-decoration:underline}
+.ad .ad-cta{margin-top:3cqw;background:#F4B400;color:#141831;border-radius:3cqw;padding:3cqw;text-align:center;font-size:4.1cqw;font-weight:600}
+.ad .ad-cta:hover{background:#ffc933}
+
 /* ── Closed book: the front cover (and a lone last page) stands by itself ──── */
 .spread.solo .pg.empty{display:none}
 .spread.solo{border-radius:3px 9px 9px 3px;
