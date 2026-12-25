@@ -154,7 +154,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
   {
     "n": 31,
     "title": "登门槛效应",
-    "pinyin": "ménkǎn xiàoyìng",
+    "pinyin": "dēng ménkǎn xiàoyìng",
     "english": "The foot-in-the-door effect",
     "points": [
       "嗯 · Mm-hm, hmm",
