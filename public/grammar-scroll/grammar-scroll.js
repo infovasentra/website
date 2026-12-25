@@ -35,7 +35,7 @@
     document.title = `${level.title} · Grammar Scroll · VasEntra Languages`;
     $('crumb').hidden = false;
     $('heading').textContent = level.title;
-    $('intro').textContent = `${chapters.length} grammar scrolls, one for each chapter. Open one to read it here or download it as a PDF.`;
+    $('intro').textContent = `${chapters.length} grammar scrolls, one for each chapter. Open one to read it here.`;
     main.innerHTML = `<div class="chapters">${chapters.map(c => `
       <a class="chapter" href="${url(c.n)}">
         <img src="${folder(c.n)}/cover.webp" width="400" height="566" alt="" loading="lazy">
@@ -63,8 +63,6 @@
     $('next').disabled = !next;
     $('prev').onclick = () => { location.href = url(prev.n); };
     $('next').onclick = () => { location.href = url(next.n); };
-    $('pdf').href = `${folder(c.n)}.pdf`;
-    $('pdf').download = `VasEntra ${level.title} Chapter ${String(c.n).padStart(2, '0')} Grammar Scroll.pdf`;
     main.className = '';
     main.innerHTML = `
       <div class="scroll">${Array.from({ length: c.pages }, (_, p) =>
