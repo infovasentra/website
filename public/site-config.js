@@ -26,6 +26,7 @@ window.VASENTRA_CONFIG = {
   APPROVED_EMAIL_HASHES: [
     '4a72a65cc07cdf7b038d5471d97cba75744b3d31d0e05997e7974015b995beaa', // info@vasentra.co (owner)
     'd7bb8b4acf895f48a0a5270c747cb80ba92f0e0ca014bc03016e7ed767799744', // owner's Gmail (permanent access)
+    '26051a1eb423022fd7ad3956eff89bf9111a6dd2753ad0c70b6c6aa35a3b8fb5', // second owner-approved Gmail (permanent access)
   ],
 };
 
