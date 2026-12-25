@@ -57,7 +57,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
   {
     "n": 5,
     "title": "济南的泉水",
-    "pinyin": "jǐnán de quánshuǐ",
+    "pinyin": "Jǐnán de quánshuǐ",
     "english": "Spring water in Ji’nan",
     "points": [
       "Verb + 起来: start, gather, judge",
