@@ -313,5 +313,23 @@
     location.reload();
   }
 
+  // No downloads: these pages are for reading on the site only. Turn off the easy
+  // ways to save the page images (right-click "Save image", dragging an image out,
+  // long-press on phones, Ctrl/Cmd+S) and print a blank page instead of the content.
+  // This stops casual saving, not screenshots.
+  (function noSaving() {
+    function onImage(e) { return e.target && e.target.closest && e.target.closest('img, canvas, picture'); }
+    document.addEventListener('contextmenu', function (e) { if (onImage(e)) e.preventDefault(); });
+    document.addEventListener('dragstart', function (e) { if (onImage(e)) e.preventDefault(); });
+    document.addEventListener('keydown', function (e) {
+      var k = (e.key || '').toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'p')) e.preventDefault();
+    });
+    var css = document.createElement('style');
+    css.textContent = 'img,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}' +
+      '@media print{body{display:none!important}}';
+    (document.head || document.documentElement).appendChild(css);
+  })();
+
   window.VasEntraAccess = { require: require, signOut: signOut, current: load, recheck: recheck };
 })();

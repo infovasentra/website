@@ -5,9 +5,10 @@ Usage: python3 scripts/add-grammar-scrolls.py <level-id> <folder with chapter-01
 Needs: pip install pymupdf pillow
 
 For every chapter it writes public/grammar-scroll/levels/<level-id>/
-  chapter-NN.pdf         the download copy, with any retired phone number replaced
-                         and the fixes in grammar-scroll-corrections.json applied
-  chapter-NN/page-N.webp the pages shown in the reader, plus cover.webp for the list
+  chapter-NN/page-N.webp the pages shown in the reader, plus cover.webp for the list,
+                         with any retired phone number replaced and the fixes in
+                         grammar-scroll-corrections.json applied
+No PDF is published: students read the scrolls on the site and cannot download them.
 and levels/<level-id>/level.js, the chapter list (title, pinyin, English, grammar
 points, page count) read from page 1 of each PDF. Check the printed list, then set
 the level's status to 'live' in public/grammar-scroll/library.js.
@@ -168,9 +169,7 @@ def build(job):
     pages_dir = os.path.join(dst, name)
     shutil.rmtree(pages_dir, ignore_errors=True)
     os.makedirs(pages_dir)
-    pdf = os.path.join(dst, name + '.pdf')
-    doc.save(pdf, garbage=4, deflate=True)
-    done = pymupdf.open(pdf)
+    done = pymupdf.open('pdf', doc.tobytes(garbage=4, deflate=True))  # corrected copy, kept in memory only
     assert not any(OLD_PHONE in p.get_text() for p in done), name + ': old phone number still there'
     for i, page in enumerate(done, 1):
         zoom = PAGE_WIDTH / page.rect.width
