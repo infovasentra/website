@@ -11,6 +11,7 @@ book vocabulary. Run:  python3 scripts/build-quiz-data.py [books_dir] [extra_ove
 """
 import json, os, re, sys
 from pypinyin import pinyin, Style
+from pinyin_fixes import fix_parts
 
 BOOKS = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/books'
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'quiz-arena', 'data')
@@ -113,7 +114,7 @@ for lv, vocab in all_vocab.items():
                             parts.append(next(iter(py_of[core])))
                         else:
                             parts.append(''.join(x[0] for x in pinyin(core, style=Style.TONE)))
-                    sents.append([tiles, ' '.join(parts), cur, s[-1] if s[-1] in '。！？' else '。'])
+                    sents.append([tiles, ' '.join(fix_parts(tiles, parts)), cur, s[-1] if s[-1] in '。！？' else '。'])
     data = {'id': lv, 'lessons': lessons, 'words': words, 'sentences': sents}
     json.dump(data, open(os.path.join(OUT, lv + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     summary[lv] = (len(words), len(sents), lessons[0], lessons[-1])

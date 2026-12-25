@@ -23,10 +23,9 @@ function store(key, value) {
 }
 
 // ── Reading aloud ───────────────────────────────────────────────────────────
-let utter = null, said = null;
+let said = null;
 function hush() {
-  utter = null;
-  if (window.speechSynthesis) speechSynthesis.cancel();
+  VasEntraVoice.stop();
   document.querySelectorAll('.ob.playing').forEach(b => b.classList.remove('playing'));
 }
 function speak(text, btn, rate) {
@@ -34,14 +33,8 @@ function speak(text, btn, rate) {
   said = { text, btn };
   showSay(true);
   fitSay(text);
-  if (!window.speechSynthesis) return;
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'zh-CN';
-  u.rate = rate || 0.8;
-  u.onend = u.onerror = () => { if (utter === u) { if (btn) btn.classList.remove('playing'); utter = null; } };
-  utter = u;
   if (btn) btn.classList.add('playing');
-  speechSynthesis.speak(u);
+  VasEntraVoice.speak(text, { rate, onend: () => btn && btn.classList.remove('playing') });
 }
 function showSay(on) { $('say').hidden = !on; $('hint').hidden = on; }
 // Largest size that shows the whole sentence in the strip. A passage too long for it is
@@ -58,7 +51,7 @@ function fitSay(text) {
 }
 function closeSay() { hush(); showSay(false); }
 $('sayAgain').onclick = () => said && speak(said.text, said.btn);
-$('saySlow').onclick = () => said && speak(said.text, said.btn, 0.45);
+$('saySlow').onclick = () => said && speak(said.text, said.btn, 0.65);
 $('sayClose').onclick = closeSay;
 
 // ── Page-turn sound: a short paper rustle made in the browser ───────────────

@@ -472,6 +472,7 @@ window.I18N_ZH = {
   "India (IST): 9:00 AM – 8:00 PM": "印度时间：上午 9:00 – 晚上 8:00",
   "China (CST): 11:30 AM – 10:30 PM": "北京时间：上午 11:30 – 晚上 10:30",
   "VasEntra Languages. All rights reserved.": "VasEntra Languages 版权所有。",
+  "Audio credits": "音频来源",
   "Quick contact": "快速联系",
   "Call": "电话",
 

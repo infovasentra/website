@@ -3,7 +3,7 @@
  * Features:
  * - Interactive Study Lab: Level-Wise Vocabulary Vault with Native Audio
  * - Sentence Formation Studio: Word Block Assembly with Instant Verification & Grammar Insights
- * - Speech Synthesis Lab (Web Speech API + Web Audio Fallback)
+ * - Mandarin audio (recorded clips, public/audio/mandarin.js)
  * - Five Words of the Day (new set daily at 11:59 PM) & Audio
  * - Multilingual Switcher (EN, ZH)
  * - FAQ Accordion
@@ -376,7 +376,7 @@ const SENTENCE_CHALLENGES = [
     level: "HSK 1",
     english: "I like learning Chinese.",
     targetSentence: "我喜欢学中文。",
-    targetPinyin: "Wǒ xǐhuān xué Zhōngwén.",
+    targetPinyin: "Wǒ xǐhuan xué Zhōngwén.",
     chips: ["我", "喜欢", "学", "中文", "老师", "不去"],
     solutionOrder: ["我", "喜欢", "学", "中文"],
     explanation: "Grammar Rule: Subject (我) + Modal Verb (喜欢 - like) + Action Verb (学 - study) + Object (中文 - Chinese)."
@@ -972,7 +972,7 @@ async function replayStrokes() {
 }
 
 // ==========================================================================
-// 6. SPEECH SYNTHESIS & AUDIO
+// 6. MANDARIN AUDIO
 // ==========================================================================
 function speakMandarin(hanzi, pinyin) {
   event?.currentTarget?.classList.add("playing");
@@ -980,19 +980,8 @@ function speakMandarin(hanzi, pinyin) {
     document.querySelectorAll(".tone-card").forEach(c => c.classList.remove("playing"));
   }, 700);
 
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(hanzi);
-    utterance.lang = 'zh-CN';
-    utterance.rate = 0.85;
-
-    const voices = window.speechSynthesis.getVoices();
-    const zhVoice = voices.find(v => v.lang.includes('zh') || v.lang.includes('cmn'));
-    if (zhVoice) {
-      utterance.voice = zhVoice;
-    }
-    window.speechSynthesis.speak(utterance);
-  }
+  // Recorded Mandarin clips, see public/audio/mandarin.js
+  window.VasEntraVoice?.speak(hanzi, { pinyin });
 }
 
 // ==========================================================================
@@ -1289,12 +1278,6 @@ function initSite() {
   const yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
-  }
-
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.onvoiceschanged = () => {
-      window.speechSynthesis.getVoices();
-    };
   }
 
   document.querySelectorAll("#mainNav a").forEach(a => a.addEventListener("click", () => toggleMobileNav(false)));

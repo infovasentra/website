@@ -49,6 +49,7 @@
     {"page": 5, "old": "pleased", "new": "happy"}
   ],
   "hsk30-l3/chapter-18": [
+    {"page": 8, "old": "zhī", "new": "zhǐ"},
     {"page": 7, "old": "左右。", "new": "。", "align": "left"},
     {"page": 7, "old": "zuǒyòu", "new": "", "box": [460, 400, 495, 418]}
   ],
@@ -63,5 +64,17 @@
   ],
   "hsk30-l4a/chapter-10": [
     {"page": 3, "old": "zěnmezhāo", "new": "zěnmezhe"}
+  ],
+  "hsk30-l3/chapter-08": [
+    {"page": 1, "old": "zhī", "new": "zhǐ"},
+    {"page": 2, "old": "zhī", "new": "zhǐ"},
+    {"page": 4, "old": "zhī", "new": "zhǐ"},
+    {"page": 9, "old": "zhī", "new": "zhǐ"}
+  ],
+  "hsk30-l3/chapter-12": [
+    {"page": 7, "old": "zhī", "new": "zhǐ"}
+  ],
+  "hsk30-l4a/chapter-03": [
+    {"page": 2, "old": "zhī", "new": "zhǐ"}
   ]
 }

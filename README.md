@@ -33,7 +33,7 @@ The VasEntra mark features a central doorway "V" opening a 6-color segmented rin
 
 ## 2. Interactive Learning Studio & Features
 
-- **Vocabulary Vault:** Filterable HSK 1–3 and Business Chinese words with native audio pronunciation (`zh-CN` Web Speech Synthesis).
+- **Vocabulary Vault:** Filterable HSK 1–3 and Business Chinese words with recorded Mandarin audio (see `docs/AUDIO.md`).
 - **Sentence Formation Studio:** Gamified block-assembly engine verifying proper Mandarin syntax with grammar rules and audio playback.
 - **Word of the Day Widget:** Daily rotating card with character, pinyin, meaning, example sentence, and audio.
 - **Study in China Portal:** End-to-end guidance for university admissions, CSC government scholarships, JW202 visa, and 7-step timeline.
