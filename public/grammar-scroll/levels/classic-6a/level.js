@@ -7,7 +7,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "What children teach us",
     "points": [
       "巴不得 · Can’t wait, would love to",
-      "别提多了 · You can’t imagine how…",
+      "别提多…了 · You can’t imagine how…",
       "语体差别 · Formal and casual twins",
       "人家—别人 · Others, or poor me"
     ],
@@ -34,7 +34,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "points": [
       "番 · A turn, a whole round",
       "过于 · Too, overly",
-      "着呢 · Really very",
+      "…着呢 · Really very",
       "起码—至少 · At least"
     ],
     "pages": 9
@@ -97,7 +97,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "yùjiàn yuánlái de wǒ",
     "english": "Meeting my former self",
     "points": [
-      "对而言 · As far as … is concerned",
+      "对…而言 · As far as … is concerned",
       "有关 · Related to, about",
       "不瞒你说 · To be frank with you",
       "极端—极度 · Extreme or extremely"
@@ -110,9 +110,9 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "bú yòng shǒujī de rìzi",
     "english": "Days without a phone",
     "points": [
-      "通红雪白 · Bright red, snow white",
-      "说就 · No sooner said than done",
-      "得要命 · Terribly, to death",
+      "通红 / 雪白 · Bright red, snow white",
+      "说…就… · No sooner said than done",
+      "…得要命 · Terribly, to death",
       "索性—干脆 · Might as well"
     ],
     "pages": 9
@@ -137,7 +137,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "What the cat does when I’m out",
     "points": [
       "统统 · All, every bit",
-      "以为动词 · Take A as B",
+      "以…为… · Take A as B",
       "该干吗干吗 · Carry on as normal",
       "急切—急忙 · Eager or in a hurry"
     ],
@@ -164,7 +164,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "points": [
       "便于 · Easy to, for ease of",
       "犹如 · Just like",
-      "和相比 · Compared with",
+      "和…相比 · Compared with",
       "一向—一度 · Always or once"
     ],
     "pages": 9
@@ -175,7 +175,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "bēi zhe diànfànguō pāi Běijí",
     "english": "Photographing the Arctic with a rice cooker",
     "points": [
-      "数量重叠 · One by one, in heaps",
+      "一 M 一 M · One by one, in heaps",
       "难以 · Hard to",
       "免得 · So as not to",
       "鼓动—鼓励 · Stir up or encourage"
@@ -202,7 +202,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "Xu Jian and his wildlife photographers",
     "points": [
       "换句话说 · In other words",
-      "为所被动 · Passive with 为…所…",
+      "Passive with 为…所…",
       "足以 · Enough to",
       "以便—便于 · So that or easy to"
     ],
@@ -214,8 +214,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "xiǎo dòngwù yǎn zhōng de màn shìjiè",
     "english": "The slow world in small animals’ eyes",
     "points": [
-      "东A西B · Here and there",
-      "中zhòng · Hit the target",
+      "东 A 西 B · Here and there",
+      "动词 + 中 · Hit the target",
       "姑且 · For now, tentatively",
       "势必—一定 · Bound to or surely"
     ],
@@ -229,7 +229,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "points": [
       "随即 · Right after that",
       "宁愿 · Would rather",
-      "A归A · A is A, but…",
+      "A 归 A · A is A, but…",
       "连同—一起 · Along with or together"
     ],
     "pages": 9
@@ -254,7 +254,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "The golden henhouse",
     "points": [
       "况且 · Besides, moreover",
-      "大 · Really big, in the middle of",
+      "大…的 · Really big, in the middle of",
       "倒不如 · It would be better to",
       "将近—将要 · Nearly or about to"
     ],

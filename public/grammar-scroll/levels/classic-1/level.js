@@ -6,8 +6,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "nǐ hǎo",
     "english": "Hello",
     "points": [
-      "你和您 · You and polite you",
-      "们 · Many people",
+      "你 / 您 · You and polite you",
+      "…们 · Many people",
       "三声 · Two third tones"
     ],
     "pages": 8
@@ -42,7 +42,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "tā shì wǒ de Hànyǔ lǎoshī",
     "english": "She is my Chinese teacher",
     "points": [
-      "谁和哪 · Who and which",
+      "谁 / 哪 · Who and which",
       "的 · ’s / of",
       "呢 · And you?"
     ],
@@ -56,7 +56,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "points": [
       "几 · How many (few)",
       "数字 · Numbers under 100",
-      "了变化 · Now it has changed",
+      "了 (变化) · Now it has changed",
       "多大 · How old?"
     ],
     "pages": 9
@@ -68,7 +68,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "I can speak Chinese",
     "points": [
       "会 · Can (a learned skill)",
-      "很形容词 · Subject + 很 + adjective",
+      "很 + 形容词 · Subject + 很 + adjective",
       "怎么 · How to…"
     ],
     "pages": 8
@@ -81,7 +81,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "points": [
       "日期 · Saying the date",
       "名词谓语 · No 是 needed",
-      "去做 · Go somewhere to do something"
+      "去 + 动词 · Go somewhere to do something"
     ],
     "pages": 8
   },
@@ -93,7 +93,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "points": [
       "想 · Would like to",
       "多少 · How many, how much",
-      "个和口 · Measure words",
+      "个 / 口 · Measure words",
       "块 · Talking money"
     ],
     "pages": 9
@@ -106,8 +106,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "points": [
       "在 · To be at a place",
       "哪儿 · Where",
-      "在做 · Do something at a place",
-      "呢哪儿 · Where is it?"
+      "在…做… · Do something at a place",
+      "…呢？ · Where is it?"
     ],
     "pages": 9
   },
@@ -117,7 +117,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "wǒ néng zuò zhèr ma",
     "english": "Can I sit here",
     "points": [
-      "有存在 · There is…",
+      "有 (存在) · There is…",
       "和 · And",
       "能 · Can, may",
       "请 · Please…"
@@ -144,8 +144,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "points": [
       "怎么样 · How is it?",
       "主谓谓语 · Topic first, then comment",
-      "太了 · Too… / so…!",
-      "会将来 · Will, is likely to"
+      "太…了 · Too… / so…!",
+      "会 (将来) · Will, is likely to"
     ],
     "pages": 9
   },
@@ -156,7 +156,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "He is learning to cook Chinese food",
     "points": [
       "喂 · Hello? (on the phone)",
-      "在呢 · Doing it right now",
+      "在…呢 · Doing it right now",
       "电话号码 · Phone numbers",
       "吧 · Let’s… / OK?"
     ],
@@ -168,7 +168,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "tā mǎi le bùshǎo yīfu",
     "english": "She has bought quite a few clothes",
     "points": [
-      "了完成 · It happened",
+      "了 (完成) · It happened",
       "后 · After, in",
       "啊 · Oh! So…!",
       "都 · All, both"
@@ -181,7 +181,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "wǒ shì zuò fēijī lái de",
     "english": "I came here by air",
     "points": [
-      "是的 · It was then / there / like that",
+      "是…的 · It was then / there / like that",
       "年月日 · The full date"
     ],
     "pages": 7

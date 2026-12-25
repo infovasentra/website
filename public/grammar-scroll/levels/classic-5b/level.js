@@ -19,7 +19,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "xiǎorénshū tān",
     "english": "Picture-story book stalls",
     "points": [
-      "得起与不起 · Can or can’t afford",
+      "…得起 / …不起 · Can or can’t afford",
       "支 · A pen, a team, a song",
       "凭 · On the basis of, by",
       "记录—纪录 · Notes or best result"
@@ -106,7 +106,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "xiàqí",
     "english": "Playing chess",
     "points": [
-      "动词加下来 · V + 下来: down, stay, settle",
+      "动词 + 下来 · V + 下来: down, stay, settle",
       "舍不得 · Hate to part with",
       "损失—失去 · Loss or lose"
     ],
@@ -195,8 +195,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "How birds take care of their feathers",
     "points": [
       "总之 · In short",
-      "动词加过 · V + 过: turn, pass, finish",
-      "动词加开 · V + 开: open, apart, away",
+      "动词 + 过 · V + 过: turn, pass, finish",
+      "动词 + 开 · V + 开: open, apart, away",
       "反复—重复 · Again and again or repeat"
     ],
     "pages": 9

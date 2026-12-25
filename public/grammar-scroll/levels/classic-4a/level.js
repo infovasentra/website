@@ -10,7 +10,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
       "从来 · Always, never",
       "刚 · Only just",
       "即使 · Even if… still",
-      "在上 · In terms of"
+      "在…上 · In terms of"
     ],
     "pages": 10
   },
@@ -34,10 +34,10 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "jīnglǐ duì wǒ yìnxiàng búcuò",
     "english": "I’ve made a good impression on the manager",
     "points": [
-      "挺的 · Quite, rather",
+      "挺…的 · Quite, rather",
       "本来 · Originally, at first",
       "另外 · Besides, another",
-      "首先其次 · First of all… secondly",
+      "首先…其次… · First of all… secondly",
       "不管 · No matter"
     ],
     "pages": 10
@@ -65,7 +65,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
       "肯定 · Definitely",
       "再说 · Besides, what’s more",
       "实际 · Actual, in fact",
-      "对来说 · For, as far as … is concerned",
+      "对…来说 · For, as far as … is concerned",
       "尤其 · Especially"
     ],
     "pages": 10
@@ -80,7 +80,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
       "倍 · Times as much",
       "值得 · Worth doing",
       "其中 · Among them",
-      "在下 · Under, with"
+      "在…下 · Under, with"
     ],
     "pages": 10
   },
@@ -94,7 +94,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
       "来不及 · Too late to do it",
       "离合词重叠 · Take a little walk",
       "要是 · If (spoken)",
-      "既又 · Both… and…"
+      "既…又… · Both… and…"
     ],
     "pages": 10
   },
@@ -122,7 +122,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
       "通过 · Through, by means of",
       "可是 · But",
       "结果 · As a result, in the end",
-      "动词上 · Verb + 上: start and connect"
+      "动词 + 上 · Verb + 上: start and connect"
     ],
     "pages": 10
   },
@@ -134,7 +134,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "points": [
       "不过 · But; only",
       "确实 · Indeed, really",
-      "在看来 · In someone’s view",
+      "在…看来 · In someone’s view",
       "由于 · Due to, because of",
       "比如 · For example"
     ],
