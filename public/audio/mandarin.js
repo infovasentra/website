@@ -2,7 +2,7 @@
  * VasEntra Mandarin audio: the one player behind every "Listen" button
  * (home page, Study Lab, Quiz Arena and Magic Book).
  *
- *   VasEntraVoice.speak('你好', { pinyin: 'nǐ hǎo', onend: fn })
+ *   VasEntraVoice.speak('你好', { pinyin: 'nǐ hǎo', rate: 1, onend: fn })   // rate below 1 = slower, same pitch
  *   VasEntraVoice.stop()
  *
  * It plays a recorded clip from /audio/zh/<id>.mp3, so every visitor hears the same
@@ -81,7 +81,7 @@
       if (!('speechSynthesis' in window)) { end(); return; }
       var u = new SpeechSynthesisUtterance(text), v = deviceVoice();
       u.lang = 'zh-CN';
-      u.rate = 0.85;
+      u.rate = 0.85 * (opt.rate || 1);
       u.volume = 1;
       if (v) u.voice = v;
       u.onend = u.onerror = end;
@@ -93,6 +93,9 @@
     player.onerror = useDevice;
     player.volume = 1;
     player.src = clipUrl(text, opt.pinyin);
+    // set after src, because loading a new clip resets it
+    player.preservesPitch = player.webkitPreservesPitch = true;
+    player.playbackRate = opt.rate || 1;
     var started = player.play();
     // AbortError only means that another clip was started; a blocked autoplay stays silent.
     if (started) started.catch(function (e) {

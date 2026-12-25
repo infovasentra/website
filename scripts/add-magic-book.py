@@ -4,7 +4,8 @@
 Usage: python3 scripts/add-magic-book.py <data-dir> [<data-dir> ...]
 
 <data-dir> holds overlays.json (id, title, pageW, pageH, firstBookPagePdf,
-overlays, jump) and pages/page-NNN.jpg. The script copies the pages to
+overlays, jump) and pages/page-NNN.webp (make them with render-hd-pages.py;
+overlay positions are % of these images). The script copies the pages to
 public/magic-book/books/<id>/pages/, writes book.js and a small cover.jpg
 (front cover only, for the library card). Then set the book's status to
 'live' in public/magic-book/library.js.
@@ -20,9 +21,9 @@ def add(src):
     bid = d['id']
     dst = os.path.join(ROOT, bid)
     pages_src = os.path.join(src, 'pages')
-    files = sorted(f for f in os.listdir(pages_src) if f.startswith('page-') and f.endswith('.jpg'))
+    files = sorted(f for f in os.listdir(pages_src) if f.startswith('page-') and f.endswith('.webp'))
     total = len(files)
-    assert files[-1] == 'page-%03d.jpg' % total, 'pages must be numbered 1..N without gaps'
+    assert files[-1] == 'page-%03d.webp' % total, 'pages must be numbered 1..N without gaps'
     os.makedirs(os.path.join(dst, 'pages'), exist_ok=True)
     for f in files:
         shutil.copyfile(os.path.join(pages_src, f), os.path.join(dst, 'pages', f))
@@ -33,8 +34,8 @@ def add(src):
     w, h = im.size
     if h < w * 0.9:
         im = im.crop((int(w * 0.51), 0, w, h))
-        im.save(os.path.join(dst, 'pages', files[0]), quality=90)
-    im.thumbnail((400, 600))
+        im.save(os.path.join(dst, 'pages', files[0]), quality=86)
+    im.thumbnail((480, 720))
     im.save(os.path.join(dst, 'cover.jpg'), quality=82)
 
     jump = list(d.get('jump', []))
