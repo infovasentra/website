@@ -117,7 +117,30 @@ body{display:flex;flex-direction:column}
 /* each page keeps its own image ratio, so buttons (in % of the image) stay put */
 .pg{flex:1;position:relative;overflow:hidden;min-width:0;cursor:pointer}
 .pg img{width:100%;height:auto;display:block}
-.pg.empty{background:#f0ddd4;min-height:400px;align-self:stretch}
+.pg.empty{background:linear-gradient(to left,#e4dccb 0,#f6f1e6 9%,#faf7f0 100%);min-height:400px;align-self:stretch}
+
+/* ── Closed book: the front cover (and a lone last page) stands by itself ──── */
+.spread.solo .spine,
+.spread.solo .pg.empty{display:none}
+.spread.solo{
+  border-radius:3px 9px 9px 3px;
+  /* page edges showing behind the cover, then the shadow it casts */
+  box-shadow:2px 1px 0 #f4eee0,4px 2px 0 #cfc6b2,6px 3px 0 #f4eee0,8px 4px 0 #b9af9a,
+    0 30px 60px -8px rgba(0,0,0,.75),0 0 90px rgba(201,162,39,.16);
+}
+.spread.solo .pg{border-radius:inherit}
+.spread.solo .pg::after{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  /* hinge crease along the spine edge */
+  background:linear-gradient(to right,rgba(0,0,0,.28) 0,rgba(255,255,255,.16) 1.4%,rgba(0,0,0,.02) 3%,rgba(0,0,0,.22) 4.2%,rgba(0,0,0,0) 6.5%);
+}
+/* the last page has its spine on the right */
+.spread.solo.back{
+  border-radius:9px 3px 3px 9px;
+  box-shadow:-2px 1px 0 #f4eee0,-4px 2px 0 #cfc6b2,-6px 3px 0 #f4eee0,-8px 4px 0 #b9af9a,
+    0 30px 60px -8px rgba(0,0,0,.75),0 0 90px rgba(201,162,39,.16);
+}
+.spread.solo.back .pg::after{transform:scaleX(-1)}
 
 /* Overlay */
 .pg-overlay{position:absolute;inset:0;pointer-events:none}
@@ -170,7 +193,7 @@ body{display:flex;flex-direction:column}
 body.single .spine{display:none}
 body.single #rightPg{display:none}
 body.single .nav-side{display:none}
-body.single .spread{box-shadow:0 10px 30px rgba(0,0,0,.6)}
+body.single .spread:not(.solo){box-shadow:0 10px 30px rgba(0,0,0,.6)}
 body.single #spreadWrap{margin:8px auto}
 body.single .toolbar{flex-wrap:wrap;gap:8px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
 body.single .toolbar .logo{flex:1 1 100%;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -314,6 +337,14 @@ function spreadOf(pdfPage) {
   return i < 0 ? 0 : i;
 }
 
+// The front cover and a last page with no partner are shown as a closed book.
+function soloSide() {
+  const [l, r] = spreads[cur];
+  if (l === 1 || r === 1) return 'front';
+  if (cur === spreads.length - 1 && !(l && r) && (!SINGLE || l === TOTAL)) return l ? 'back' : 'front';
+  return '';
+}
+
 function imgSrc(p) {
   if (!p||p<1) return null;
   return `${BOOK_DIR}pages/page-${String(p).padStart(3,'0')}.jpg`;
@@ -368,10 +399,14 @@ function applyZoom() {
   const sp   = document.getElementById('spread');
   const sc   = document.getElementById('spreadScroller');
   const wrap = document.getElementById('spreadWrap');
-  const RATIO = BOOK.pageHeight / ((SINGLE ? 1 : 2) * BOOK.pageWidth);
-  const pad = SINGLE ? 16 : 24;
+  const solo = soloSide();
+  // a closed book is sized by its own cover image, which can differ from the pages
+  const img = solo && sp.querySelector('.pg img');
+  const RATIO = img && img.naturalWidth ? img.naturalHeight / img.naturalWidth
+    : BOOK.pageHeight / ((SINGLE || solo ? 1 : 2) * BOOK.pageWidth);
+  const pad = solo ? 44 : SINGLE ? 16 : 24;
   const availW = sc.clientWidth - pad, availH = sc.clientHeight - pad;
-  const baseW = Math.max(SINGLE ? 200 : 300, Math.min(availW, availH / RATIO));
+  const baseW = Math.max(SINGLE || solo ? 200 : 300, Math.min(availW, availH / RATIO));
   sp.style.width = baseW + 'px';
   // a taller page (e.g. a cover) can make the spread taller than the book ratio
   const baseH = Math.max(baseW * RATIO, sp.offsetHeight);
@@ -398,6 +433,9 @@ function render(animate) {
   renderPage(document.getElementById('leftPg'),  lp);
   if (SINGLE) document.getElementById('rightPg').innerHTML = '';
   else renderPage(document.getElementById('rightPg'), rp);
+  const solo = soloSide();
+  document.getElementById('spread').classList.toggle('solo', !!solo);
+  document.getElementById('spread').classList.toggle('back', solo === 'back');
   preloadSpread(cur + 1);
 
   document.getElementById('prevBtn').disabled = cur===0;
