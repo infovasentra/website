@@ -27,7 +27,7 @@ From then on:
 
 ## Important: what this gate can and cannot do
 
-The check runs in the student's browser. It stops normal visitors, but someone technical could skip it and open the page image files directly (for example `/magic-book/books/hsk30-l1/pages/page-020.jpg`).
+The check runs in the student's browser. It stops normal visitors, but someone technical could skip it and open the page image files directly (for example `/magic-book/books/hsk30-l1/pages/page-020.webp`).
 
 To fully protect the book pages, the images need to be served only after a server-side check. That requires hosting with server functions (for example Netlify Functions, Vercel, or Cloudflare Pages with Access) or a membership service. That can be added later without changing how the pages look.
 

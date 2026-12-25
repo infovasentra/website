@@ -1,7 +1,8 @@
 /**
  * Demo class banner and contact footer for the resource pages. Put <footer class="vx-footer"></footer> on a page
- * and load this script after it. The home page footer (index.html) has its own copy of these
- * details, so change both when a number or address changes.
+ * and load this script after it. The home page footer (index.html) and the page inside the
+ * Magic Books (magic-book/company-page.js) have their own copy of these details, so change
+ * all three when a number or address changes.
  */
 (function () {
   const line = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
