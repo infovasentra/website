@@ -13,8 +13,8 @@ window.GRAMMAR_SCROLL_LIBRARY = [
       { id: 'hsk30-l1',  title: 'HSK 3.0 Level 1',  zh: '新HSK教程 1',  status: 'live', chapters: 15, color: '#D9444F' },
       { id: 'hsk30-l2',  title: 'HSK 3.0 Level 2',  zh: '新HSK教程 2',  status: 'live', chapters: 15, color: '#D96F1E' },
       { id: 'hsk30-l3',  title: 'HSK 3.0 Level 3',  zh: '新HSK教程 3',  status: 'live', chapters: 18, color: '#1F8F7C' },
-      { id: 'hsk30-l4a', title: 'HSK 3.0 Level 4A', zh: '新HSK教程 4上', status: 'soon', color: '#3F6FE0' },
-      { id: 'hsk30-l4b', title: 'HSK 3.0 Level 4B', zh: '新HSK教程 4下', status: 'soon', color: '#7E57D1' },
+      { id: 'hsk30-l4a', title: 'HSK 3.0 Level 4A', zh: '新HSK教程 4上', status: 'live', chapters: 10, color: '#3F6FE0' },
+      { id: 'hsk30-l4b', title: 'HSK 3.0 Level 4B', zh: '新HSK教程 4下', status: 'live', chapters: 10, color: '#7E57D1' },
     ],
   },
   {
