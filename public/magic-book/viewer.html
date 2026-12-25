@@ -287,21 +287,16 @@ body.single .hint-touch{display:inline}
 
 <script src="/site-config.js"></script>
 <script src="/access/access.js"></script>
+<script src="/audio/mandarin.js"></script>
 <script src="library.js"></script>
 <script>
 const PLAY_SVG = `<svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg>`;
 
-// ── TTS ──────────────────────────────────────────────────────────────────────
-let curUtter = null;
+// ── Audio ──────────────────────────────────────────────────────────────────────
 function speak(text, btn) {
-  if (curUtter) { speechSynthesis.cancel(); curUtter = null; }
-  document.querySelectorAll('.ob.playing').forEach(b => b.classList.remove('playing'));
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'zh-CN'; u.rate = 0.80; u.pitch = 1;
-  u.onend = () => { if (btn) btn.classList.remove('playing'); curUtter = null; };
-  curUtter = u;
+  if (btn && btn.classList.contains('playing')) { VasEntraVoice.stop(); return; }
+  VasEntraVoice.speak(text, { onend: () => btn && btn.classList.remove('playing') });
   if (btn) btn.classList.add('playing');
-  speechSynthesis.speak(u);
 }
 
 // ── Book data: loaded from books/<id>/book.js (see library.js) ───────────────
@@ -428,7 +423,7 @@ function adjustZoom(delta) {
 let cur = 0;
 
 function render(animate) {
-  if (curUtter) { speechSynthesis.cancel(); curUtter = null; }
+  VasEntraVoice.stop();
   const [lp, rp] = spreads[cur];
   renderPage(document.getElementById('leftPg'),  lp);
   if (SINGLE) document.getElementById('rightPg').innerHTML = '';

@@ -50,23 +50,9 @@ window.QuizArena = (function () {
     return out;
   }
 
-  var zhVoice = null;
-  function pickVoice() {
-    if (!('speechSynthesis' in window)) return;
-    var vs = speechSynthesis.getVoices();
-    zhVoice = vs.filter(function (v) { return /^zh[-_]CN/i.test(v.lang); })[0] || vs.filter(function (v) { return /^zh/i.test(v.lang); })[0] || null;
-  }
-  function speak(t) {
-    try {
-      if (!('speechSynthesis' in window)) return;
-      speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.rate = 0.85;
-      if (zhVoice) u.voice = zhVoice;
-      speechSynthesis.speak(u);
-    } catch (e) { /* no speech */ }
-  }
+  function speak(t, py) { window.VasEntraVoice.speak(t, { pinyin: py }); }
   var SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
-  function sayBtn(text) { return '<button class="say" data-a="say" data-t="' + esc(text) + '" aria-label="Listen">' + SPEAKER + 'Listen</button>'; }
+  function sayBtn(text, py) { return '<button class="say" data-a="say" data-t="' + esc(text) + '" data-py="' + esc(py || '') + '" aria-label="Listen">' + SPEAKER + 'Listen</button>'; }
 
   // ---------- word logic ----------
   // word: {w, py, pos, en, lesson, proper, key, homo}
@@ -229,7 +215,7 @@ window.QuizArena = (function () {
     app.innerHTML = backBar('Flashcards', g.known + ' of ' + g.total + ' known · lesson ' + w.lesson)
       + progress(g.known / g.total)
       + '<div class="stage"><button class="flip" data-a="flip" aria-label="Flip card">' + face + '</button>'
-      + '<div class="row c" style="margin-top:12px">' + sayBtn(w.w) + '</div>'
+      + '<div class="row c" style="margin-top:12px">' + sayBtn(w.w, w.py) + '</div>'
       + '<div class="row"><button class="btn bad" data-a="againCard">Again</button><button class="btn good" data-a="knownCard">Known</button></div></div>';
   }
   function markFlash(w, v) { var m = flashMarks(); m[w.key] = v; lsSet('flash.' + S.level, m); }
@@ -269,7 +255,7 @@ window.QuizArena = (function () {
         var el = document.getElementById('timer'); if (el) el.textContent = (g.elapsed / 1000).toFixed(1) + 's';
       }, 100);
     }
-    if (side === 'L') { g.selL = (g.selL === i) ? null : i; if (g.selL !== null) speak(g.pairs[i].w); }
+    if (side === 'L') { g.selL = (g.selL === i) ? null : i; if (g.selL !== null) speak(g.pairs[i].w, g.pairs[i].py); }
     else { g.selR = (g.selR === i) ? null : i; }
     if (g.selL !== null && g.selR !== null) {
       if (g.selL === g.selR) {
@@ -332,7 +318,7 @@ window.QuizArena = (function () {
     if (it.kind === 'sentence') {
       head = '<p class="prompt">Build this sentence from the book.</p>'
         + '<p class="pinyin-hint">' + esc(it.py) + '</p>'
-        + '<div class="row" style="margin:0 0 14px">' + sayBtn(it.speakText) + '</div>'
+        + '<div class="row" style="margin:0 0 14px">' + sayBtn(it.speakText, it.py) + '</div>'
         + '<p class="help">Listen or read the pinyin, then tap the pieces in order.</p>';
     } else {
       head = '<p class="prompt">' + esc(it.en) + (it.pos ? ' <span class="pos">' + esc(it.pos) + '</span>' : '') + '</p>'
@@ -345,7 +331,7 @@ window.QuizArena = (function () {
     if (c.fb === 'bad') fb = '<div class="fb bad">Not quite. Rearrange the pieces and check again.</div>';
     var actions;
     if (c.fb === 'good' || c.fb === 'shown') {
-      actions = '<div class="row">' + sayBtn(it.speakText) + '<button class="btn gold" data-a="jNext">' + (g.i + 1 < g.total ? 'Next' : 'See results') + '</button></div>';
+      actions = '<div class="row">' + sayBtn(it.speakText, it.py) + '<button class="btn gold" data-a="jNext">' + (g.i + 1 < g.total ? 'Next' : 'See results') + '</button></div>';
     } else {
       actions = '<div class="row"><button class="btn" data-a="jReset"' + (c.ans.length ? '' : ' disabled') + '>Reset</button>'
         + '<button class="btn gold" data-a="jCheck"' + (c.bank.length ? ' disabled' : '') + '>Check</button></div>'
@@ -361,7 +347,7 @@ window.QuizArena = (function () {
     var c = S.g.cur;
     // compare the written result, so identical pieces can sit in either slot
     var ok = c.ans.map(function (t) { return t.t; }).join('') === c.item.answer;
-    if (ok) { c.fb = 'good'; if (c.first) S.g.score++; speak(c.item.speakText); }
+    if (ok) { c.fb = 'good'; if (c.first) S.g.score++; speak(c.item.speakText, c.item.py); }
     else { c.fb = 'bad'; c.first = false; }
     viewJumble();
   }
@@ -420,7 +406,7 @@ window.QuizArena = (function () {
     var next = answered ? '<div class="row"><button class="btn gold" data-a="mcNext">' + (g.i + 1 < g.qs.length ? 'Next question' : 'See results') + '</button></div>' : '';
     app.innerHTML = backBar('Multiple choice', 'Question ' + (g.i + 1) + ' of ' + g.qs.length + ' · score ' + g.score)
       + progress(g.i / g.qs.length)
-      + '<div class="stage"><div class="q">' + prompt + (q.type === 'zh2en' || answered ? '<div style="margin-top:8px">' + sayBtn(w.w) + '</div>' : '') + '</div>'
+      + '<div class="stage"><div class="q">' + prompt + (q.type === 'zh2en' || answered ? '<div style="margin-top:8px">' + sayBtn(w.w, w.py) + '</div>' : '') + '</div>'
       + '<div class="opts">' + opts + '</div>' + next + '</div>';
   }
   function mcPick(k) {
@@ -428,7 +414,7 @@ window.QuizArena = (function () {
     if (q.chosen !== null) return;
     q.chosen = k;
     if (q.opts[k] === q.w) g.score++; else g.wrong.push(q.w);
-    speak(q.w.w); viewMC();
+    speak(q.w.w, q.w.py); viewMC();
   }
   function mcNext() {
     var g = S.g;
@@ -462,7 +448,7 @@ window.QuizArena = (function () {
       case 'allLessons': S.from = S.data.lessons[0]; S.to = S.data.lessons[S.data.lessons.length - 1]; lsSet('range.' + S.level, [S.from, S.to]); viewLevel(); break;
       case 'mode': S.mode = el.getAttribute('data-id'); startMode(); break;
       case 'again': startMode(); break;
-      case 'say': speak(el.getAttribute('data-t')); break;
+      case 'say': speak(el.getAttribute('data-t'), el.getAttribute('data-py')); break;
       case 'flashGo': startFlash(el.getAttribute('data-set')); break;
       case 'flashReset': lsSet('flash.' + S.level, {}); viewFlashStart(); break;
       case 'flip': g.flipped = !g.flipped; viewFlash(); break;
@@ -490,8 +476,6 @@ window.QuizArena = (function () {
     app = document.getElementById('app');
     app.hidden = false;
     S.tab = lsGet('tab', 'classic'); if (!GROUP_NAME[S.tab]) S.tab = 'classic';
-    pickVoice();
-    if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = pickVoice;
     document.addEventListener('click', onClick);
     document.addEventListener('change', onChange);
     app.innerHTML = '<p class="sub">Loading…</p>';
