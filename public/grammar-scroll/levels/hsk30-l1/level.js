@@ -7,7 +7,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "Hello, AI Xiaoyu!",
     "points": [
       "好 · Saying hello",
-      "您们 · You, respect and plural",
+      "您/们 · You, respect and plural",
       "谢见 · Thanks and goodbye"
     ],
     "pages": 8
