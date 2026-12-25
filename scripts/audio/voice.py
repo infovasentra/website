@@ -29,3 +29,13 @@ def clean(w,d,cut=CUTS[0],sr=24000):
     x=x[:min(len(x),(on[-1]+1)*h+int(.05*sr))]
     f=int(.02*sr);x[:f]*=np.linspace(0,1,f);f=int(.04*sr);x[-f:]*=np.linspace(1,0,f)
     return np.concatenate([np.zeros(int(.05*sr),np.float32),x,np.zeros(int(.12*sr),np.float32)]).astype(np.float32)
+from pypinyin import lazy_pinyin,Style
+def py(t):return lazy_pinyin(re.sub(r'[^\u4e00-\u9fff]','',t),style=Style.TONE3)
+def dist(a,b):
+    """How far two pinyin lists are apart; a wrong tone alone counts half."""
+    p=list(range(len(b)+1))
+    for x,c in enumerate(a,1):
+        q=[x]
+        for y,d in enumerate(b,1):q.append(min(p[y]+1,q[-1]+1,p[y-1]+(0 if c==d else .5 if re.sub(r'\d','',c)==re.sub(r'\d','',d) else 1)))
+        p=q
+    return p[-1]

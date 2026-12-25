@@ -26,6 +26,7 @@ python3 scripts/audio/prepare.py
 node scripts/audio/collect.cjs && python3 scripts/audio/plan.py
 python3 scripts/audio/human_check.py && python3 scripts/audio/human_clips.py
 for i in 0 1 2 3; do python3 scripts/audio/gen.py $i 4 & done; wait
+python3 scripts/audio/retry.py
 python3 scripts/audio/install.py
 ```
 

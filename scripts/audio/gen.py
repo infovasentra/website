@@ -2,18 +2,9 @@
 Every clip is heard back by speech recognition and tried again if the pinyin does not match."""
 import json,sys,os,re
 from front import *;from voice import *;from level import *
-from pypinyin import lazy_pinyin,Style
 i,n=int(sys.argv[1]),int(sys.argv[2]);lim=int(sys.argv[3]) if len(sys.argv)>3 else 10**9
 J=[e for e in json.load(open(WORK+'/jobs.json')) if not e['human']][i::n][:lim]
 os.chdir(WORK);os.makedirs('mp3',exist_ok=True);log=open(f'log{i}.jsonl','a');s=sess(1);r=asr()
-py=lambda t:lazy_pinyin(re.sub(r'[^\u4e00-\u9fff]','',t),style=Style.TONE3)
-def dist(a,b):
-    p=list(range(len(b)+1))
-    for x,c in enumerate(a,1):
-        q=[x]
-        for y,d in enumerate(b,1):q.append(min(p[y]+1,q[-1]+1,p[y-1]+(0 if c==d else .5 if re.sub(r'\d','',c)==re.sub(r'\d','',d) else 1)))
-        p=q
-    return p[-1]
 for e in J:
     out=f"mp3/{e['id']}.mp3"
     if os.path.exists(out):continue

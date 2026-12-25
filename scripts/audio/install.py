@@ -4,7 +4,7 @@ import os
 WORK=os.environ.get('AUDIO_WORK','/tmp/tts')  # models and work files, see docs/AUDIO.md
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..');OUT=ROOT+'/public/audio/zh'
 os.makedirs(OUT,exist_ok=True)
-for d in ('mp3','hmp3'):  # a native-speaker clip wins over a synthetic one
+for d in ('mp3','rmp3','hmp3'):  # a native-speaker clip wins over a synthetic one
     for f in glob.glob(f'{WORK}/{d}/*.mp3'):
         if not f.endswith('.tmp.mp3'):shutil.copyfile(f,OUT+'/'+os.path.basename(f))
 p=ROOT+'/public/audio/mandarin.js';s=open(p,encoding='utf8').read();r=json.load(open(WORK+'/readings.json'))
