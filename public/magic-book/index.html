@@ -52,8 +52,6 @@ a.book:hover .cover{transform:translateY(-4px);box-shadow:0 22px 40px -14px rgba
 .meta .live{color:#138A72;font-weight:600}
 .open{font-size:13px;font-weight:600;color:var(--navy);background:var(--gold);border-radius:8px;padding:8px 12px;text-align:center}
 a.book:hover .open{background:var(--gold-2)}
-footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;padding:22px 0;text-align:center}
-footer a{color:var(--gold)}
 @media (max-width:640px){
   .wrap{padding:0 16px}
   .bar{height:auto;flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:10px}
@@ -67,11 +65,12 @@ footer a{color:var(--gold)}
   .open{padding:11px 12px}
 }
 </style>
+<link rel="stylesheet" href="/shared/brand.css">
 </head>
 <body>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="/">Vas<em>Entra</em> Languages</a>
+    <a class="brand" href="/"><img class="brand-logo" src="/favicon.svg" alt="" width="46" height="46"><span>Vas<em>Entra</em> Languages</span></a>
     <nav aria-label="Resources">
       <a href="/#study-lab">VasEntra Study Lab</a>
       <a href="/magic-book/index.html" class="on">Magic Book</a>
@@ -92,7 +91,8 @@ footer a{color:var(--gold)}
 
 <main class="wrap" id="library"></main>
 
-<footer><div class="wrap">© VasEntra Languages · <a href="/">Back to the main site</a></div></footer>
+<footer class="vx-footer"></footer>
+<script src="/shared/contact-footer.js"></script>
 
 <script src="/site-config.js"></script>
 <script src="/access/access.js"></script>
