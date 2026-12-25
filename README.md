@@ -39,9 +39,10 @@ The VasEntra mark features a central doorway "V" opening a 6-color segmented rin
 - **Study in China Portal:** End-to-end guidance for university admissions, CSC government scholarships, JW202 visa, and 7-step timeline.
 - **Mobile Sticky Conversion Dock:** Quick 1-tap `[Call]`, `[WhatsApp]`, and `[Book Free Demo]`.
 
-## Magic Book and Quiz Arena
+## Magic Book, Grammar Scroll and Quiz Arena
 
 - `public/magic-book/` is the Magic Book: `index.html` is the library (book covers), `viewer.html?book=<id>` is the full-screen reader.
 - Books are listed in `public/magic-book/library.js`. Each live book has a folder `public/magic-book/books/<id>/` with `pages/page-001.jpg …` and `book.js` (page count, Jump menu and the play-button positions). To add a book, copy `books/hsk30-l1/`, replace the pages and `book.js`, and set the book's status to `'live'` in `library.js`.
 - `public/quiz-arena/` is a placeholder page for the quiz section. Its name lives in `QUIZ_NAME` in `public/site-config.js`.
-- Both are for approved subscribers only. See [docs/ACCESS-BACKEND.md](docs/ACCESS-BACKEND.md) for how approval works and how to connect the Google Sheet backend.
+- `public/grammar-scroll/` is the Grammar Scroll: levels, chapters and a scrolling reader with a PDF download. Levels are listed in `library.js`. To add one, put its PDFs in a folder as `chapter-01.pdf`, `chapter-02.pdf` … and run `python3 scripts/add-grammar-scrolls.py <level-id> <folder>`, then set the level to `'live'`.
+- All three are for approved subscribers only. See [docs/ACCESS-BACKEND.md](docs/ACCESS-BACKEND.md) for how approval works and how to connect the Google Sheet backend.
