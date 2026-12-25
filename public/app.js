@@ -1317,8 +1317,15 @@ function initSite() {
   }
 }
 
+// Links from the resource pages (/#book-demo) land straight on the demo form.
+function openDemoFromLink() {
+  if (location.hash === "#book-demo") openDemoModal();
+}
+window.addEventListener("hashchange", openDemoFromLink);
+
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initSite);
 } else {
   initSite();
 }
+openDemoFromLink();

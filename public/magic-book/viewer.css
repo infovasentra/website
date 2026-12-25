@@ -12,6 +12,8 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #F4B
 .logo span{color:#fff;font-weight:400}
 .logo img{width:26px;height:26px;vertical-align:middle;margin-right:6px}
 .spacer{flex:1}
+.demo-link{flex-shrink:0;background:#F4B400;color:#141831;font-weight:600;font-size:.78rem;line-height:1.3;padding:8px 14px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.demo-link:hover{background:#ffc933}
 .tnav{background:#F4B400;border:0;color:#141831;font-weight:600;font-size:.85rem;cursor:pointer;padding:6px 14px;border-radius:999px;white-space:nowrap;transition:transform .15s,background .15s}
 .tnav:hover:not(:disabled){background:#ffc933;transform:translateY(-1px)}
 .tnav:disabled{opacity:.3;cursor:default}
@@ -138,12 +140,15 @@ body.single .ad-pg .ad{position:relative;inset:auto;aspect-ratio:1/1.37}
 .mbar,.hint-touch{display:none}
 
 @media (max-width:1100px){.lesson{display:none}}
+/* narrow windows: the menu gives way so the icons keep their size */
+@media (max-width:1000px){.tico{flex:none}.toolbar .jump-sel{min-width:0;flex:0 1 110px}.toolbar{gap:6px}.tpg{min-width:0}}
 
 /* ── Phones and portrait tablets: one page at a time, bigger controls ──────── */
 body.single #rightPg,body.single .nav-side,body.single .toolbar #prevBtn,body.single .toolbar #nextBtn,body.single .toolbar #pgInfo,body.single .lesson,body.single .hint-desk{display:none}
 body.single .hint-touch{display:inline}
 body.single .toolbar{flex-wrap:wrap;padding:8px 10px 12px;padding-top:max(8px,env(safe-area-inset-top))}
-body.single .toolbar .logo{flex:1 1 100%;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.single .demo-link{order:-1;padding:9px 12px}
+body.single .toolbar .logo{order:-1;flex:1 1 calc(100% - 160px);overflow:hidden;text-overflow:ellipsis;min-width:0}
 body.single .toolbar .spacer{display:none}
 body.single .zbtn{width:36px;height:40px;font-size:1.3rem}
 body.single .zlevel{height:40px}
