@@ -27,12 +27,13 @@ def add(src):
     for f in files:
         shutil.copyfile(os.path.join(pages_src, f), os.path.join(dst, 'pages', f))
 
-    # Library cover: page 1, cropped to its front half when the scan is a
-    # full wrap-around cover (wider than a normal page is tall-ish).
+    # Front cover: when page 1 is a scan of the whole jacket (back, spine and
+    # front side by side), keep only the front, in the viewer and on the card.
     im = Image.open(os.path.join(pages_src, files[0])).convert('RGB')
     w, h = im.size
     if h < w * 0.9:
-        im = im.crop((int(w * 0.52), 0, w, h))
+        im = im.crop((int(w * 0.51), 0, w, h))
+        im.save(os.path.join(dst, 'pages', files[0]), quality=90)
     im.thumbnail((400, 600))
     im.save(os.path.join(dst, 'cover.jpg'), quality=82)
 
