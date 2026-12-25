@@ -1,5 +1,5 @@
 /**
- * VasEntra subscriber access gate for Magic Book and the quiz section.
+ * VasEntra subscriber access gate for Magic Book, Grammar Scroll and the quiz section.
  *
  * Flow: the student enters name + email -> the request reaches the owner ->
  * the owner approves -> the student's device remembers the approval.
@@ -106,12 +106,12 @@
   }
 
   function mailtoLink(rec) {
-    var subject = 'Access request: Magic Book & ' + (CFG.QUIZ_NAME || 'Quiz') + ' - ' + rec.name;
-    var body = 'Hello VasEntra,\n\nPlease give me subscriber access to Magic Book and ' + (CFG.QUIZ_NAME || 'the quiz section') + '.\n\nName: ' + rec.name + '\nEmail: ' + rec.email + '\n\nThank you!';
+    var subject = 'Access request: Magic Book, Grammar Scroll & ' + (CFG.QUIZ_NAME || 'Quiz') + ' - ' + rec.name;
+    var body = 'Hello VasEntra,\n\nPlease give me subscriber access to Magic Book, Grammar Scroll and ' + (CFG.QUIZ_NAME || 'the quiz section') + '.\n\nName: ' + rec.name + '\nEmail: ' + rec.email + '\n\nThank you!';
     return 'mailto:' + (CFG.OWNER_EMAIL || '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
   function whatsappLink(rec) {
-    var text = 'Hello VasEntra, please give me subscriber access to Magic Book and ' + (CFG.QUIZ_NAME || 'the quiz section') + '. Name: ' + rec.name + ', Email: ' + rec.email;
+    var text = 'Hello VasEntra, please give me subscriber access to Magic Book, Grammar Scroll and ' + (CFG.QUIZ_NAME || 'the quiz section') + '. Name: ' + rec.name + ', Email: ' + rec.email;
     return 'https://wa.me/' + (CFG.OWNER_WHATSAPP || '') + '?text=' + encodeURIComponent(text);
   }
 
@@ -177,7 +177,7 @@
       '<div class="vx-card">' +
       '<span class="vx-badge">🔒 Subscribers only</span>' +
       '<h2>Unlock ' + esc(opts.feature) + '</h2>' +
-      '<p>Magic Book and ' + quiz + ' are for VasEntra subscribers. Enter your name and email to request access. Once we approve you, both open on this device.</p>' +
+      '<p>Magic Book, Grammar Scroll and ' + quiz + ' are for VasEntra subscribers. Enter your name and email to request access. Once we approve you, all of them open on this device.</p>' +
       '<form id="vxForm" novalidate>' +
       '<label for="vxName">Your name <span style="font-weight:400;color:#8f9bb3">(not needed if you are already approved)</span></label><input id="vxName" autocomplete="name" value="' + esc((prefill && prefill.name) || '') + '">' +
       '<label for="vxEmail">Email address</label><input id="vxEmail" type="email" autocomplete="email" required value="' + esc((prefill && prefill.email) || '') + '">' +
@@ -226,7 +226,7 @@
         ? '<p>One last step: send your request to VasEntra so we can approve <b>' + esc(rec.email) + '</b>. Pick one:</p>' +
           '<div class="vx-row"><a class="vx-btn vx-gold" href="' + esc(mailtoLink(rec)) + '">Send by email</a>' +
           '<a class="vx-btn vx-ghost" href="' + esc(whatsappLink(rec)) + '" target="_blank" rel="noopener">WhatsApp</a></div>'
-        : '<p>Your request for <b>' + esc(rec.email) + '</b> has reached VasEntra. You will be able to open Magic Book and ' + esc(CFG.QUIZ_NAME || 'the quiz') + ' as soon as we approve it.</p>') +
+        : '<p>Your request for <b>' + esc(rec.email) + '</b> has reached VasEntra. You will be able to open Magic Book, Grammar Scroll and ' + esc(CFG.QUIZ_NAME || 'the quiz') + ' as soon as we approve it.</p>') +
       '<div class="vx-err" id="vxErr">' + esc(note || '') + '</div>' +
       '<button class="vx-btn vx-ghost" id="vxCheck">I have been approved, check again</button>' +
       '<p class="vx-small">Wrong email? <button class="vx-link" id="vxReset">Use a different email</button></p>' +
@@ -308,7 +308,7 @@
   }
 
   function signOut() {
-    if (!window.confirm('Sign out of Magic Book and ' + (CFG.QUIZ_NAME || 'the quiz') + ' on this device?')) return;
+    if (!window.confirm('Sign out of Magic Book, Grammar Scroll and ' + (CFG.QUIZ_NAME || 'the quiz') + ' on this device?')) return;
     clear();
     location.reload();
   }

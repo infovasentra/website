@@ -20,6 +20,8 @@ window.I18N_ZH = {
   "Vocabulary Vault, flashcards, Words of the Day": "词汇宝库、闪卡、每日一词",
   "Magic Book": "魔法课本",
   "HSK textbooks with tap-to-hear audio": "点读 HSK 教材，一点就发音",
+  "Grammar Scroll": "语法长卷",
+  "Every chapter's grammar, explained simply": "每课语法，轻松看懂",
   "Quiz Arena": "答题竞技场",
   "Match, Jumble, Flashcards, Multiple Choice": "连线、排序、闪卡、选择题",
   "🔒 Subscribers": "🔒 订阅学员专享",
