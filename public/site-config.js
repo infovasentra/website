@@ -15,15 +15,17 @@ window.VASENTRA_CONFIG = {
   // Paste the Google Apps Script web-app URL here once it is deployed,
   // e.g. 'https://script.google.com/macros/s/XXXX/exec'.
   // While it is empty, a student's request is sent by email/WhatsApp and
-  // approval works through APPROVED_EMAIL_HASHES below.
+  // approval works only through APPROVED_EMAIL_HASHES below.
   // ------------------------------------------------------------------
   ACCESS_ENDPOINT: 'https://script.google.com/macros/s/AKfycbz903sx62OXG7BYyrjdWOn18Lb4bQOlj0axLdFaR_3wMUmxzd3wJ5CHyrM7NECjUA5RBA/exec',
 
-  // Interim approval list used while ACCESS_ENDPOINT is empty.
+  // Always-approved emails. They open every subscriber section without a request or
+  // approval, whatever the access sheet says. Students are approved in the sheet instead.
   // Each entry is the SHA-256 of a lower-case email address, so emails are not
   // published in the page. Make one with:  node scripts/approve-email.mjs student@example.com
   APPROVED_EMAIL_HASHES: [
     '4a72a65cc07cdf7b038d5471d97cba75744b3d31d0e05997e7974015b995beaa', // info@vasentra.co (owner)
+    'd7bb8b4acf895f48a0a5270c747cb80ba92f0e0ca014bc03016e7ed767799744', // owner's Gmail (permanent access)
   ],
 };
 
