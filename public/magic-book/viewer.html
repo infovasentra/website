@@ -37,6 +37,9 @@ body{display:flex;flex-direction:column}
 .tnav:hover{background:rgba(201,162,39,.14)}
 .tnav:disabled{opacity:.22;cursor:default}
 
+.demo-link{flex-shrink:0;background:#F4B400;color:#1B1F3B;font-weight:600;font-size:.72rem;line-height:1.3;padding:5px 12px;border-radius:7px;text-decoration:none;white-space:nowrap}
+.demo-link:hover{background:#FFC933}
+
 /* Page info */
 .tpg{color:#888;font-size:.68rem;min-width:70px;text-align:center;white-space:nowrap}
 
@@ -196,7 +199,8 @@ body.single .nav-side{display:none}
 body.single .spread:not(.solo){box-shadow:0 10px 30px rgba(0,0,0,.6)}
 body.single #spreadWrap{margin:8px auto}
 body.single .toolbar{flex-wrap:wrap;gap:8px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
-body.single .toolbar .logo{flex:1 1 100%;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.single .demo-link{order:-1;font-size:.8rem;padding:9px 12px}
+body.single .toolbar .logo{order:-1;flex:1 1 calc(100% - 160px);font-size:.9rem;overflow:hidden;text-overflow:ellipsis;min-width:0}
 body.single .toolbar .tsep,
 body.single .toolbar #prevBtn,
 body.single .toolbar #nextBtn,
@@ -205,7 +209,7 @@ body.single .toolbar .spacer{display:none}
 body.single .zoom-wrap{padding:2px 6px;border-radius:10px}
 body.single .zbtn{font-size:1.3rem;min-width:40px;min-height:36px}
 body.single .zlevel{font-size:.8rem;min-width:44px}
-body.single .jump-sel{flex:1;max-width:none;min-height:40px;font-size:.9rem;padding:6px 10px;border-radius:10px}
+body.single .jump-sel{flex:1;min-width:0;max-width:none;min-height:40px;font-size:.9rem;padding:6px 10px;border-radius:10px}
 body.single .mbar{
   display:flex;flex-shrink:0;align-items:center;gap:10px;
   padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));
@@ -256,6 +260,7 @@ body.single .hint-touch{display:inline}
     <option value="">📖 Jump to...</option>
     <!-- filled from the book's book.js -->
   </select>
+  <a class="demo-link" href="/#book-demo" target="_blank" rel="noopener">Book Free Demo</a>
 </div>
 
 <!-- ── VIEWER ─────────────────────────────────────────────────────────────── -->

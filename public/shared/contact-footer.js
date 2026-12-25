@@ -1,5 +1,5 @@
 /**
- * Contact footer for the resource pages. Put <footer class="vx-footer"></footer> on a page
+ * Demo class banner and contact footer for the resource pages. Put <footer class="vx-footer"></footer> on a page
  * and load this script after it. The home page footer (index.html) has its own copy of these
  * details, so change both when a number or address changes.
  */
@@ -13,6 +13,18 @@
 
   document.querySelectorAll('.vx-footer').forEach(function (el) {
     el.innerHTML = `
+      <section class="vx-demo" aria-labelledby="vxDemoTitle">
+        <div class="vx-in vx-demo-in">
+          <div>
+            <h2 id="vxDemoTitle">Learn Chinese with us, live</h2>
+            <p>Book a free 30-minute demo class. Meet a certified teacher, practise the four tones and get a learning roadmap made for you.</p>
+          </div>
+          <div class="vx-demo-actions">
+            <a class="demo-btn" href="/#book-demo">Book a free demo class</a>
+            <a class="vx-demo-wa" href="https://wa.me/919619999497?text=${encodeURIComponent('Hi VasEntra! I want to book a free demo class to learn Chinese.')}" target="_blank" rel="noopener">${whatsapp}Ask on WhatsApp</a>
+          </div>
+        </div>
+      </section>
       <div class="vx-in">
         <div class="vx-grid">
           <div>
