@@ -32,9 +32,8 @@ function hush() {
 function speak(text, btn, rate) {
   hush();
   said = { text, btn };
-  $('sayText').textContent = text;
-  $('sayText').classList.toggle('long', text.length > 60);
-  $('say').hidden = false;
+  showSay(true);
+  fitSay(text);
   if (!window.speechSynthesis) return;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'zh-CN';
@@ -44,7 +43,20 @@ function speak(text, btn, rate) {
   if (btn) btn.classList.add('playing');
   speechSynthesis.speak(u);
 }
-function closeSay() { hush(); $('say').hidden = true; }
+function showSay(on) { $('say').hidden = !on; $('hint').hidden = on; }
+// Largest size that shows the whole sentence in the strip. A passage too long for it is
+// not cut off: the student follows it on the page instead.
+function fitSay(text) {
+  const p = $('sayText');
+  p.textContent = text;
+  for (let size = 22; size >= 14; size--) {
+    p.style.fontSize = size + 'px';
+    if (p.offsetHeight <= $('say').clientHeight - 4) return;
+  }
+  p.style.fontSize = '15px';
+  p.textContent = SINGLE ? 'Follow the text on the page' : 'Listen and follow the text on the page';
+}
+function closeSay() { hush(); showSay(false); }
 $('sayAgain').onclick = () => said && speak(said.text, said.btn);
 $('saySlow').onclick = () => said && speak(said.text, said.btn, 0.45);
 $('sayClose').onclick = closeSay;
@@ -216,8 +228,7 @@ function show(next, dir) {
   finishFlip();
   const before = spreads[cur], wasSolo = soloSide(cur);
   cur = next;
-  hush();
-  $('say').hidden = true;
+  closeSay();
   const [l, r] = spreads[cur], solo = soloSide(cur);
   drawPage(leftPg, l);
   drawPage(rightPg, SINGLE ? 0 : r);

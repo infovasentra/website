@@ -50,19 +50,20 @@
   </div>
   <button class="nav-side" id="navR" aria-label="Next page">›</button>
 
-  <!-- the sentence being read aloud, in large characters -->
-  <div class="say" id="say" hidden>
-    <p id="sayText" lang="zh-CN"></p>
-    <div>
-      <button id="sayAgain">🔊 Again</button>
-      <button id="saySlow">🐢 Slow</button>
-      <button id="sayClose" aria-label="Close">✕</button>
-    </div>
-  </div>
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
 
-<div class="hint-bar"><span class="hint-desk">Click a page to turn it &nbsp;·&nbsp; double-click to zoom &nbsp;·&nbsp; pinch on the touchpad to zoom &nbsp;·&nbsp; tap ▶ to listen</span><span class="hint-touch">Swipe to turn &nbsp;·&nbsp; pinch or double-tap to zoom &nbsp;·&nbsp; ▶ to listen</span></div>
+<!-- Fixed-height strip under the book: tips, or the sentence being read aloud. It has its
+     own space, so it never covers the page or changes its size. -->
+<div class="dock">
+  <div class="hint-bar" id="hint"><span class="hint-desk">Click a page to turn it &nbsp;·&nbsp; double-click to zoom &nbsp;·&nbsp; pinch on the touchpad to zoom &nbsp;·&nbsp; tap ▶ to listen</span><span class="hint-touch">Swipe to turn &nbsp;·&nbsp; pinch or double-tap to zoom &nbsp;·&nbsp; ▶ to listen</span></div>
+  <div class="say" id="say" hidden>
+    <p id="sayText" lang="zh-CN"></p>
+    <button id="sayAgain" aria-label="Play again">🔊 <span>Again</span></button>
+    <button id="saySlow" aria-label="Play slowly">🐢 <span>Slow</span></button>
+    <button id="sayClose" aria-label="Stop and close">✕</button>
+  </div>
+</div>
 
 <!-- ── PHONE BOTTOM BAR (shown in single-page mode) ───────────────────────── -->
 <div class="mbar">
