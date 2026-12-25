@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Publish a level's chapter PDFs in the Grammar Scroll section.
 
-Usage: python3 scripts/add-grammar-scrolls.py <level-id> <folder with chapter-01.pdf, chapter-02.pdf ...>
+Usage: python3 scripts/add-grammar-scrolls.py <level-id> <folder with chapter-01.pdf, chapter-02.pdf ...> [folder for corrected PDFs]
 Needs: pip install pymupdf pillow
 
 For every chapter it writes public/grammar-scroll/levels/<level-id>/
-  chapter-NN.pdf         the download copy, with any retired phone number replaced
-                         and the fixes in grammar-scroll-corrections.json applied
-  chapter-NN/page-N.webp the pages shown in the reader, plus cover.webp for the list
+  chapter-NN/page-N.webp the pages shown in the reader, plus cover.webp for the list,
+                         with any retired phone number replaced and the fixes in
+                         grammar-scroll-corrections.json applied
 and levels/<level-id>/level.js, the chapter list (title, pinyin, English, grammar
-points, page count) read from page 1 of each PDF. Check the printed list, then set
+points, page count) read from page 1 of each PDF. Students must not be able to
+download the scrolls, so the PDFs are never published; name a folder outside the
+repository to keep the corrected copies. Check the printed list, then set
 the level's status to 'live' in public/grammar-scroll/library.js.
 """
 import glob, io, json, os, re, shutil, sys
@@ -154,7 +156,7 @@ def describe(page):
 
 
 def build(job):
-    path, dst, words, edits = job
+    path, dst, words, edits, keep = job
     name = os.path.splitext(os.path.basename(path))[0]
     doc = pymupdf.open(path)
     info = describe(doc[0])
@@ -168,9 +170,11 @@ def build(job):
     pages_dir = os.path.join(dst, name)
     shutil.rmtree(pages_dir, ignore_errors=True)
     os.makedirs(pages_dir)
-    pdf = os.path.join(dst, name + '.pdf')
-    doc.save(pdf, garbage=4, deflate=True)
-    done = pymupdf.open(pdf)
+    pdf = doc.tobytes(garbage=4, deflate=True)
+    if keep:
+        with open(os.path.join(keep, name + '.pdf'), 'wb') as f:
+            f.write(pdf)
+    done = pymupdf.open('pdf', pdf)
     assert not any(OLD_PHONE in p.get_text() for p in done), name + ': old phone number still there'
     for i, page in enumerate(done, 1):
         zoom = PAGE_WIDTH / page.rect.width
@@ -183,13 +187,15 @@ def build(job):
     return {'n': int(name.split('-')[1]), **info, 'pages': len(done)}
 
 
-def main(level, src):
+def main(level, src, keep=None):
+    if keep:
+        os.makedirs(keep, exist_ok=True)
     dst = os.path.join(OUT, level)
     paths = sorted(glob.glob(os.path.join(src, 'chapter-*.pdf')))
     with open(CORRECTIONS, encoding='utf-8') as f:
         corrections = json.load(f)
     words = corrections['every page']
-    jobs = [(p, dst, words, corrections.get('%s/%s' % (level, os.path.splitext(os.path.basename(p))[0]), [])) for p in paths]
+    jobs = [(p, dst, words, corrections.get('%s/%s' % (level, os.path.splitext(os.path.basename(p))[0]), []), keep) for p in paths]
     with ProcessPoolExecutor() as pool:
         chapters = list(pool.map(build, jobs))
     for c in chapters:
@@ -200,4 +206,4 @@ def main(level, src):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])
