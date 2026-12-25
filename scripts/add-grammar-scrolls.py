@@ -128,11 +128,12 @@ def describe(page):
     found = list(spans(page))
     # The type is scaled a little per chapter, so go by position as well as size.
     quote = next(s for s in found if s['text'].startswith('“') and s['size'] < 25 and 'Bold' in s['font'])
-    top = quote['bbox'][1]
-    title = ''.join(s['text'] for s in found if s['size'] > 28 and 'Poppins' not in s['font'] and s['bbox'][1] < top)
+    # The title and its pinyin sit between the course line and the English title.
+    course = next(s for s in found if 'Grammar Scroll' in s['text'])
+    heading = [s for s in found if course['bbox'][3] < s['bbox'][3] < quote['bbox'][3] - 5]
+    title = ''.join(s['text'] for s in heading if 'Medium' not in s['font']).strip()
     english = ''.join(s['text'] for s in found if 'Bold' in s['font'] and abs(s['size'] - quote['size']) < .1)
-    pinyin = ' '.join(s['text'].strip() for s in found
-                      if s['size'] > 12 and 'Medium' in s['font'] and s['bbox'][1] < top)
+    pinyin = ' '.join(s['text'].strip() for s in heading if 'Medium' in s['font'])
     cards_top = next(s['bbox'][3] for s in found if 'super-power' in s['text'])
     # Each grammar-point card has its label between the big character and the "= Hindi" line.
     points, big, label, after_big, line_y = [], '', '', False, 0

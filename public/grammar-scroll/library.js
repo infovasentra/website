@@ -26,6 +26,8 @@ window.GRAMMAR_SCROLL_LIBRARY = [
       { id: 'classic-3',  title: 'HSK 3',  zh: 'HSK标准教程 3',  status: 'live', chapters: 20, color: '#1F8F7C' },
       { id: 'classic-4a', title: 'HSK 4A', zh: 'HSK标准教程 4上', status: 'live', chapters: 10, color: '#3F6FE0' },
       { id: 'classic-4b', title: 'HSK 4B', zh: 'HSK标准教程 4下', status: 'live', chapters: 10, color: '#7E57D1' },
+      { id: 'classic-5a', title: 'HSK 5A', zh: 'HSK标准教程 5上', status: 'live', chapters: 18, color: '#14799A' },
+      { id: 'classic-5b', title: 'HSK 5B', zh: 'HSK标准教程 5下', status: 'live', chapters: 18, color: '#B0407F' },
     ],
   },
 ];
