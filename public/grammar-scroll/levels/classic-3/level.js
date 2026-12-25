@@ -6,8 +6,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "zhōumò nǐ yǒu shénme dǎsuan",
     "english": "What’s your plan for the weekend",
     "points": [
-      "好结果 · Done and ready",
-      "一也不 · Not even one",
+      "动词 + 好 · Done and ready",
+      "一…也不… · Not even one",
       "那 · Then, in that case"
     ],
     "pages": 8
@@ -18,9 +18,9 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "tā shénme shíhou huílai",
     "english": "When will he come back",
     "points": [
-      "来和去 · Come here, go there",
-      "了就 · As soon as…",
-      "能吗 · How could…?"
+      "来 / 去 · Come here, go there",
+      "…了…就… · As soon as…",
+      "能…吗 · How could…?"
     ],
     "pages": 8
   },
@@ -30,9 +30,9 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "zhuōzi shàng fàng zhe hěnduō yǐnliào",
     "english": "There are plenty of drinks on the table",
     "points": [
-      "还是或者 · Two ways to say “or”",
-      "存在着 · On the table there is…",
-      "会可能 · Will surely"
+      "还是 / 或者 · Two ways to say “or”",
+      "着 (存在) · On the table there is…",
+      "会 (可能) · Will surely"
     ],
     "pages": 8
   },
@@ -42,8 +42,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "tā zǒngshì xiào zhe gēn kèrén shuōhuà",
     "english": "She always smiles when talking to customers",
     "points": [
-      "又又 · Both… and…",
-      "着伴随 · While doing"
+      "又…又… · Both… and…",
+      "着 (伴随) · While doing"
     ],
     "pages": 7
   },
@@ -53,7 +53,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "wǒ zuìjìn yuèláiyuè pàng le",
     "english": "I am getting fatter and fatter lately",
     "points": [
-      "了变化 · It has changed",
+      "了 (变化) · It has changed",
       "越来越 · More and more"
     ],
     "pages": 7
@@ -64,9 +64,9 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "zěnme tūrán zhǎo bu dào le",
     "english": "Why are they suddenly missing",
     "points": [
-      "得不可能 · Can or can’t manage",
-      "呢在哪儿 · Where’s…?",
-      "刚和刚才 · Just, and just now"
+      "得 / 不 (可能) · Can or can’t manage",
+      "…呢 (在哪儿) · Where’s…?",
+      "刚 / 刚才 · Just, and just now"
     ],
     "pages": 8
   },
@@ -77,8 +77,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "I’ve known her for five years",
     "points": [
       "时段 · For how long",
-      "感兴趣 · Be interested in",
-      "半刻差 · Half, quarter, to"
+      "对…感兴趣 · Be interested in",
+      "半 / 刻 / 差 · Half, quarter, to"
     ],
     "pages": 8
   },
@@ -88,8 +88,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "nǐ qù nǎr wǒ jiù qù nǎr",
     "english": "I’ll go wherever you go",
     "points": [
-      "又和再 · Again: past and future",
-      "哪儿就哪儿 · Wherever, whatever, whoever"
+      "又 / 再 · Again: past and future",
+      "哪儿…就…哪儿 · Wherever, whatever, whoever"
     ],
     "pages": 7
   },
@@ -99,8 +99,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "tā de Hànyǔ shuō de gēn Zhōngguórén yíyàng hǎo",
     "english": "She speaks Chinese like a native",
     "points": [
-      "越A越B · The more… the more…",
-      "跟一样 · The same as"
+      "越 A 越 B · The more… the more…",
+      "跟…一样 · The same as"
     ],
     "pages": 7
   },
@@ -110,8 +110,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "shùxué bǐ lìshǐ nán duō le",
     "english": "Maths is much harder than history",
     "points": [
-      "比多了 · Much or a little more than",
-      "概数两三 · Two or three, seven or eight"
+      "比…多了 · Much or a little more than",
+      "两三 (概数) · Two or three, seven or eight"
     ],
     "pages": 7
   },
@@ -121,7 +121,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "bié wàng le bǎ kōngtiáo guān le",
     "english": "Don’t forget to turn off the air conditioner",
     "points": [
-      "把1 · 把: do something to it",
+      "把 (1) · 把: do something to it",
       "左右 · About, more or less"
     ],
     "pages": 7
@@ -132,8 +132,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "bǎ zhòngyào de dōngxi fàng zài wǒ zhèr ba",
     "english": "Leave the important items with me",
     "points": [
-      "才和就 · So late, so early",
-      "把2 · 把: put it, take it, give it"
+      "才 / 就 · So late, so early",
+      "把 (2) · 把: put it, take it, give it"
     ],
     "pages": 7
   },
@@ -144,7 +144,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "I walked back",
     "points": [
       "复合趋向 · Walk back in, carry up here",
-      "一边一边 · Do two things at once"
+      "一边…一边… · Do two things at once"
     ],
     "pages": 7
   },
@@ -154,8 +154,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "nǐ bǎ shuǐguǒ ná guòlai",
     "english": "Please bring the fruit here",
     "points": [
-      "把3 · 把: with a result",
-      "先再然后 · First, then, after that"
+      "把 (3) · 把: with a result",
+      "先…再…然后… · First, then, after that"
     ],
     "pages": 7
   },
@@ -165,7 +165,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "qítā dōu méi shénme wèntí",
     "english": "The rest of them are all OK",
     "points": [
-      "除了以外 · Except / besides",
+      "除了…以外 · Except / besides",
       "疑问词任指 · Not much, not many",
       "极了 · Extremely!"
     ],
@@ -177,8 +177,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "wǒ xiànzài lèi de xià le bān jiù xiǎng shuìjiào",
     "english": "I am so tired that I want to do nothing but sleep after work",
     "points": [
-      "如果就 · If… then",
-      "得复杂 · So… that…",
+      "如果…就… · If… then",
+      "得 (复杂) · So… that…",
       "单音形容词重叠 · Big, big eyes"
     ],
     "pages": 8
@@ -190,7 +190,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "Everybody is able to cure your “disease”",
     "points": [
       "双音动词重叠 · Do it a bit (longer verbs)",
-      "谁都 · Everyone, everything"
+      "谁…都… · Everyone, everything"
     ],
     "pages": 7
   },
@@ -200,7 +200,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "wǒ xiāngxìn tāmen huì tóngyì de",
     "english": "I believe they’ll agree",
     "points": [
-      "只要就 · As long as",
+      "只要…就… · As long as",
       "关于 · About"
     ],
     "pages": 7
@@ -212,7 +212,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "Didn’t you recognise him",
     "points": [
       "趋向引申 · New meanings of 出来, 起来, 下来",
-      "使叫让 · Make, tell, let"
+      "使 / 叫 / 让 · Make, tell, let"
     ],
     "pages": 7
   },
@@ -223,7 +223,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "I’ve been influenced by him",
     "points": [
       "被 · It was done by…",
-      "只有才 · Only if"
+      "只有…才… · Only if"
     ],
     "pages": 7
   }

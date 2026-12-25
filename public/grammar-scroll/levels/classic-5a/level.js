@@ -48,7 +48,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "points": [
       "至今 · Up to now",
       "顶 · Top; carry on the head; against",
-      "得不行 · Terribly, extremely",
+      "…得不行 · Terribly, extremely",
       "反而 · On the contrary",
       "满足—满意 · Satisfied: which one?"
     ],
@@ -76,7 +76,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "points": [
       "替 · For, instead of",
       "说不定 · Maybe",
-      "似的 · As if, like",
+      "…似的 · As if, like",
       "纷纷 · One after another",
       "打听—询问 · Ask around or inquire?"
     ],
@@ -103,7 +103,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "Three at dawn and four at dusk, then and now",
     "points": [
       "倒 · Yet, actually",
-      "来去 · Again and again",
+      "…来…去 · Again and again",
       "要不 · How about; otherwise",
       "彼此—互相 · Each other"
     ],
@@ -141,7 +141,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "nàozhōng de wēihài",
     "english": "Harm of alarm clocks",
     "points": [
-      "来与过来 · Come back to normal; toward us",
+      "来 / 过来 · Come back to normal; toward us",
       "所 · All that…; what is done",
       "相当 · Quite, rather",
       "数 · Count; rank as",
@@ -182,7 +182,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "points": [
       "所谓 · So-called, what is called",
       "则 · While, whereas; then",
-      "为所 · By (formal passive)",
+      "为…所… · By (formal passive)",
       "通常—常常 · Usually or often"
     ],
     "pages": 9

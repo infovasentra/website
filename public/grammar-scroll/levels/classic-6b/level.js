@@ -31,7 +31,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "The big data era",
     "points": [
       "加以 · Give it (treatment)",
-      "大大远远 · Greatly, by far",
+      "大大 / 远远 · Greatly, by far",
       "万分—十分 · Extremely or very"
     ],
     "pages": 8
@@ -55,7 +55,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "Borrowing arrows with straw boats",
     "points": [
       "即将 · About to",
-      "能A就A · Do it if you can",
+      "能 A 就 A · Do it if you can",
       "大致—大体 · Roughly or on the whole"
     ],
     "pages": 8
@@ -78,8 +78,8 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "wánbì-guīzhào",
     "english": "Returning the jade intact to Zhao",
     "points": [
-      "左右 · This way and that, again and again",
-      "不成 · Surely not…?; it won’t do",
+      "左…右… · This way and that, again and again",
+      "(难道)…不成 · Surely not…?; it won’t do",
       "一贯—一直 · Consistent or continuous"
     ],
     "pages": 8
@@ -90,7 +90,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "gāoshān-liúshuǐ yù zhīyīn",
     "english": "The friendship of Bo Ya and Zhong Ziqi",
     "points": [
-      "个的格式 · The lively 个",
+      "动词 + 个 · The lively 个",
       "向来 · Always until now",
       "气势—气魄 · Grandeur or boldness"
     ],
@@ -103,7 +103,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "A memorandum of laughing",
     "points": [
       "预先 · In advance",
-      "也好也罢 · Whether… or…",
+      "…也好，…也罢 · Whether… or…",
       "诸—各 · Various or each"
     ],
     "pages": 8
@@ -150,7 +150,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "huáiniàn màn shēnghuó",
     "english": "Missing the slow life",
     "points": [
-      "A的A，B的B · Some…, others…",
+      "A 的 A，B 的 B · Some…, others…",
       "一时 · For a while, on the spur",
       "现场—当场 · At the scene or on the spot"
     ],
@@ -175,7 +175,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "english": "Approaching woodblock New Year pictures",
     "points": [
       "终究 · After all, in the end",
-      "愈愈 · The more… the more…",
+      "愈…愈… · The more… the more…",
       "连年—连续 · Year after year or in a row"
     ],
     "pages": 8
@@ -198,7 +198,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "jǐngchá de gùshi",
     "english": "Stories of the police",
     "points": [
-      "为起见 · For the sake of",
+      "为…起见 · For the sake of",
       "暂且 · For the moment",
       "恐惧—恐怖 · Fear or terror"
     ],
@@ -234,7 +234,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
     "pinyin": "rénlèi chāonénglì huì gǎibiàn shìjiè jìlù ma",
     "english": "Will superhuman powers change world records?",
     "points": [
-      "放在眼里 · Take seriously (or not)",
+      "(不) 把…放在眼里 · Take seriously (or not)",
       "不无 · Not without",
       "顽强—坚强 · Tenacious or strong"
     ],
