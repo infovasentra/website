@@ -21,11 +21,11 @@ window.GRAMMAR_SCROLL_LIBRARY = [
     group: 'HSK Classic',
     note: 'HSK Standard Course (HSK 2.0)',
     levels: [
-      { id: 'classic-1',  title: 'HSK 1',  zh: 'HSK标准教程 1',  status: 'soon', color: '#D9444F' },
-      { id: 'classic-2',  title: 'HSK 2',  zh: 'HSK标准教程 2',  status: 'soon', color: '#D96F1E' },
-      { id: 'classic-3',  title: 'HSK 3',  zh: 'HSK标准教程 3',  status: 'soon', color: '#1F8F7C' },
-      { id: 'classic-4a', title: 'HSK 4A', zh: 'HSK标准教程 4上', status: 'soon', color: '#3F6FE0' },
-      { id: 'classic-4b', title: 'HSK 4B', zh: 'HSK标准教程 4下', status: 'soon', color: '#7E57D1' },
+      { id: 'classic-1',  title: 'HSK 1',  zh: 'HSK标准教程 1',  status: 'live', chapters: 15, color: '#D9444F' },
+      { id: 'classic-2',  title: 'HSK 2',  zh: 'HSK标准教程 2',  status: 'live', chapters: 15, color: '#D96F1E' },
+      { id: 'classic-3',  title: 'HSK 3',  zh: 'HSK标准教程 3',  status: 'live', chapters: 20, color: '#1F8F7C' },
+      { id: 'classic-4a', title: 'HSK 4A', zh: 'HSK标准教程 4上', status: 'live', chapters: 10, color: '#3F6FE0' },
+      { id: 'classic-4b', title: 'HSK 4B', zh: 'HSK标准教程 4下', status: 'live', chapters: 10, color: '#7E57D1' },
     ],
   },
 ];

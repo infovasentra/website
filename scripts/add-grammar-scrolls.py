@@ -126,19 +126,19 @@ def describe(page):
     """Title, pinyin, English and grammar points from a scroll's cover page."""
     found = list(spans(page))
     # The type is scaled a little per chapter, so go by position as well as size.
-    quote = next(s for s in found if s['text'].startswith('“') and s['size'] < 25 and 'ExtraBold' in s['font'])
+    quote = next(s for s in found if s['text'].startswith('“') and s['size'] < 25 and 'Bold' in s['font'])
     top = quote['bbox'][1]
-    title = ''.join(s['text'] for s in found if s['size'] > 36 and s['bbox'][1] < top)
-    english = ''.join(s['text'] for s in found if 'ExtraBold' in s['font'] and abs(s['size'] - quote['size']) < .1)
+    title = ''.join(s['text'] for s in found if s['size'] > 28 and 'Poppins' not in s['font'] and s['bbox'][1] < top)
+    english = ''.join(s['text'] for s in found if 'Bold' in s['font'] and abs(s['size'] - quote['size']) < .1)
     pinyin = ' '.join(s['text'].strip() for s in found
-                      if s['size'] > 14 and 'Medium' in s['font'] and s['bbox'][1] < top)
+                      if s['size'] > 12 and 'Medium' in s['font'] and s['bbox'][1] < top)
     cards_top = next(s['bbox'][3] for s in found if 'super-power' in s['text'])
     # Each grammar-point card has its label between the big character and the "= Hindi" line.
     points, big, label, after_big, line_y = [], '', '', False, 0
     for s in found:
         if s['bbox'][1] < cards_top:
             continue
-        if s['size'] > 18:
+        if s['size'] > 15 and s['color'] == 0xffffff:  # the examples below are dark
             big = s['text'] if not after_big else big + s['text']
             label, after_big, line_y = '', True, 0
         elif s['text'].lstrip().startswith('=') and 'Medium' in s['font']:
@@ -150,7 +150,7 @@ def describe(page):
             wrapped = line_y and s['origin'][1] > line_y + 5
             label += (' ' if wrapped else '') + s['text']
             line_y = s['origin'][1]
-    return {'title': title, 'pinyin': re.sub(r'\s+', ' ', pinyin).strip(), 'english': english.strip('“”'), 'points': points}
+    return {'title': title, 'pinyin': re.sub(r'\s+', ' ', pinyin).strip(), 'english': re.sub('^“|”$', '', english), 'points': points}
 
 
 def build(job):
