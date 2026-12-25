@@ -102,7 +102,7 @@ window.GRAMMAR_SCROLL_LEVEL = [
   {
     "n": 9,
     "title": "打不好没关系",
-    "pinyin": "dǎ bù hǎo méi guānxì",
+    "pinyin": "dǎ bù hǎo méi guānxi",
     "english": "It doesn’t matter if you don’t play well",
     "points": [
       "为了 · In order to…",

@@ -1,0 +1,67 @@
+{
+  "every page": {
+    "tóufà": "tóufa", "yuèliàng": "yuèliang", "gàosù": "gàosu", "gùshì": "gùshi", "liángkuài": "liángkuai",
+    "míngbái": "míngbai", "rènào": "rènao", "píqì": "píqi", "pútáo": "pútao", "shāngliáng": "shāngliang",
+    "shīfù": "shīfu", "shūshū": "shūshu", "xiāoxī": "xiāoxi", "ěrduǒ": "ěrduo", "lìhài": "lìhai",
+    "shōushí": "shōushi", "qīnqī": "qīnqi", "zhǔyì": "zhǔyi", "shēngyì": "shēngyi"
+  },
+  "hsk30-l1/chapter-01": [
+    {"page": 1, "old": "您们", "new": "您/们", "weight": "Bold"},
+    {"page": 4, "old": "您们", "new": "您/们", "weight": "Bold", "shift": true},
+    {"page": 8, "old": "您们", "new": "您/们", "weight": "Bold", "shift": true}
+  ],
+  "hsk30-l1/chapter-06": [
+    {"page": 2, "old": "yī", "new": "yāo", "box": [298, 588, 306, 600]},
+    {"page": 5, "old": "In numbers, ", "new": "There, ", "shift": true}
+  ],
+  "hsk30-l1/chapter-09": [
+    {"page": 4, "old": " Remember: ", "new": " ", "shift": true}
+  ],
+  "hsk30-l1/chapter-10": [
+    {"page": 3, "old": "一个五块", "new": "五块钱个", "box": [310, 690, 385, 715]},
+    {"page": 3, "old": "yí", "new": "wǔ", "box": [318, 682, 331, 698]},
+    {"page": 3, "old": "gè", "new": "kuài", "box": [332, 682, 346, 698]},
+    {"page": 3, "old": "wǔ", "new": "qián", "box": [348, 682, 362, 698]},
+    {"page": 3, "old": "kuài", "new": "gè", "box": [363, 682, 380, 698]},
+    {"page": 3, "old": "Say the price first.", "new": "Keep 一 before 个.", "align": "left"}
+  ],
+  "hsk30-l2/chapter-01": [
+    {"page": 2, "old": "bùhǎoyìsī", "new": "bùhǎoyìsi", "count": 2}
+  ],
+  "hsk30-l2/chapter-09": [
+    {"page": 6, "old": "guānxì", "new": "guānxi"}
+  ],
+  "hsk30-l3/chapter-02": [
+    {"page": 8, "old": "Tired and hungry again…", "new": "Both tired and hungry…"}
+  ],
+  "hsk30-l3/chapter-09": [
+    {"page": 1, "old": "guānxì", "new": "guānxi"},
+    {"page": 6, "old": "guānxì", "new": "guānxi"},
+    {"page": 8, "old": "guānxì", "new": "guānxi"},
+    {"page": 8, "old": "加", "new": "与", "weight": "Bold", "box": [285, 645, 302, 665]},
+    {"page": 8, "old": "cānjiā", "new": "cānyù", "box": [280, 638, 300, 652]}
+  ],
+  "hsk30-l3/chapter-17": [
+    {"page": 5, "old": "in fact", "new": "more"},
+    {"page": 5, "old": "more pleased", "new": "even happier", "align": "left"},
+    {"page": 5, "old": "Far from angry, he was", "new": "He isn’t angry; he’s even", "align": "left"},
+    {"page": 5, "old": "pleased.", "new": "happier.", "align": "left"},
+    {"page": 5, "old": "pleased", "new": "happy"}
+  ],
+  "hsk30-l3/chapter-18": [
+    {"page": 7, "old": "左右。", "new": "。", "align": "left"},
+    {"page": 7, "old": "zuǒyòu", "new": "", "box": [460, 400, 495, 418]}
+  ],
+  "hsk30-l4a/chapter-01": [
+    {"page": 8, "old": "随着时间", "new": "时间长了", "weight": "Bold"},
+    {"page": 8, "old": "suízhe", "new": "shíjiān", "box": [66, 584, 88, 598]},
+    {"page": 8, "old": "shíjiān", "new": "cháng le", "box": [89, 584, 112, 598]}
+  ],
+  "hsk30-l4a/chapter-04": [
+    {"page": 4, "old": "weather", "new": "day", "box": [335, 356, 366, 370]},
+    {"page": 6, "old": "yàobú", "new": "yàobù"}
+  ],
+  "hsk30-l4a/chapter-10": [
+    {"page": 3, "old": "zěnmezhāo", "new": "zěnmezhe"}
+  ]
+}
