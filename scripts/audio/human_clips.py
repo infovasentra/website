@@ -26,8 +26,10 @@ def source(k,py,many):
     return s if os.path.exists(s) else (h if os.path.exists(h) else None)
 R={};n=0;syl=[]
 for k,e in J.items():
+    if e['syl']:continue
     if len(k)==1:
         ps=[p for p in dict.fromkeys(p.lower() for p in e['py']) if '/' not in p]
+        if not ps:ps=[{'撇':'piě'}.get(k) or pinyin(k,style=Style.TONE)[0][0]]  # a character printed in a book without pinyin
         many=len(ps)>1 ;src=source(k,ps[0],many) if ps else (HSK%k if e['human'] else None)
         if k=='里':ps=['lǐ'];many=False;src=source(k,'lǐ',False)
         if not src:continue
@@ -37,4 +39,16 @@ for k,e in J.items():
             s=source(k,p,True)
             if s and s!=src:put(s,cy(k+'|'+p));R.setdefault(k,[]).append(p);n+=1
     elif e['human']:put(HSK%k,e['id']);n+=1
+# words with a second reading that changes the meaning: made with the synthetic voice, the last tone set by hand
+s=None
+for k,p,a,b in (('老子','lǎozǐ','5','3'),('买卖','mǎimài','5','4'),('大意','dàyì','5','4')):
+    if p not in [q.lower() for q in J.get(k,{}).get('py',[])]:continue
+    if s is None:
+        from voice import sess,synthd,clean
+        from front import ph
+        s=sess(2)
+    x=ph(k).rstrip('.')[:-1]
+    for i,t in ((J[k]['id'],a),(cy(k+'|'+p),b)):
+        w,d,_=synthd(s,x+t+'.',3,.8);mp3(level(clean(w,d),24000),24000,f'hmp3/{i}.mp3','40k')
+    R.setdefault(k,[]).append(p);n+=2
 json.dump(R,open(WORK+'/readings.json','w'),ensure_ascii=False);print(n,R,'\nsyllable recordings:',''.join(syl))

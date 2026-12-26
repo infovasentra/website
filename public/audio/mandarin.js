@@ -17,7 +17,7 @@
   'use strict';
 
   // Characters with more than one reading: the pinyin decides which clip plays.
-  var READINGS = /*READINGS*/{"上": ["shang"], "得": ["děi"], "还": ["huán"], "长": ["zhǎng"], "啊": ["ā"], "教": ["jiào"], "只": ["zhī"], "种": ["zhòng"], "过": ["guo"], "当": ["dàng"], "呀": ["yā"]}/*END*/;
+  var READINGS = /*READINGS*/{"上": ["shang"], "得": ["děi"], "还": ["huán"], "长": ["zhǎng"], "啊": ["ā"], "地": ["dì"], "教": ["jiào"], "只": ["zhī"], "种": ["zhòng"], "过": ["guo"], "当": ["dàng"], "呀": ["yā"], "老子": ["lǎozǐ"], "买卖": ["mǎimài"], "大意": ["dàyì"]}/*END*/;
 
   function clipKey(text) {
     return String(text).replace(/\s+/g, '').replace(/[。！!，、.]+$/, '');
