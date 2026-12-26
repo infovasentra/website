@@ -7,6 +7,9 @@ own device voice reads the text instead (Mainland Mandarin voices only).
 - Single words: native-speaker recordings from
   [audio-cmn](https://github.com/hugolpz/audio-cmn) (CC BY-SA 4.0). The credit on
   `public/audio/credits.html` is a licence condition, so keep the footer link.
+- Another set of words: native-speaker recordings from Wikimedia Commons, listed with speaker and
+  licence in `scripts/audio/commons.json`. `commons_clips.py` makes the clips and the credit list.
+  The audio originals are not in git. After `install.py --all`, run it again so these clips win.
 - Pinyin on its own (initials, finals, tone marks, the syllable table of HSK 1): the syllable
   recordings of audio-cmn, one clip per spelling (`syllables.py`). `ya_ye_yao` plays a row.
 - Sentences and other words: the Kokoro 82M v1.1-zh voice (Apache 2.0), `zf_001`. Each clip was
