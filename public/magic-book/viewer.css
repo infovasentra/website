@@ -114,8 +114,13 @@ body.single .ad-pg .ad{position:relative;inset:auto;aspect-ratio:1/1.37}
 .ob{position:absolute;pointer-events:all;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;width:2.7%;min-width:9px;aspect-ratio:1;padding:0;border-radius:50%;background:#e0481f;box-shadow:0 1px 3px rgba(0,0,0,.35);transform:translate(-50%,-50%);transition:background .15s}
 .ob svg{width:52%;height:52%;fill:#fff;flex-shrink:0;margin-left:8%}
 .ob:hover{background:#c9360f}
+/* the many buttons beside single words and exercise lines */
+.ob.small{width:2.1%}
+.ob.cell{aspect-ratio:auto;min-width:0;border-radius:3px;background:rgba(224,72,31,.05);box-shadow:inset 0 0 0 1px rgba(224,72,31,.16)}
+.ob.cell:hover{background:rgba(224,72,31,.22)}
 /* while playing, only the triangle moves: the button must not grow over the text */
 .ob.playing{background:#1f9d55}
+.ob.cell.playing{background:rgba(31,157,85,.38)}
 .ob.playing svg{animation:pulse .7s infinite}
 @keyframes pulse{50%{opacity:.35}}
 
@@ -168,7 +173,8 @@ body.single .toast{width:max-content;font-size:.82rem}
 
 /* Bigger tap area for the audio buttons on touch screens */
 @media (pointer:coarse){
-  .ob{min-width:11px}
-  .ob::after{content:'';position:absolute;inset:-11px;border-radius:50%}
+  .ob:not(.cell){min-width:11px}
+  .ob.small{min-width:9px}
+  .ob:not(.cell)::after{content:'';position:absolute;inset:-11px;border-radius:50%}
 }
 @media (prefers-reduced-motion:reduce){.sky b,.bit,.toast{animation:none}}

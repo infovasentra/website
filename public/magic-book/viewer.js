@@ -32,9 +32,9 @@ function speak(text, btn, rate) {
   hush();
   said = { text, btn };
   showSay(true);
-  fitSay(text);
+  fitSay(text.replace(/_/g, '  '));
   if (btn) btn.classList.add('playing');
-  VasEntraVoice.speak(text, { rate, onend: () => btn && btn.classList.remove('playing') });
+  VasEntraVoice.speak(text, { pinyin: btn && btn.dataset.py, rate, onend: () => btn && btn.classList.remove('playing') });
 }
 function showSay(on) { $('say').hidden = !on; $('hint').hidden = on; }
 // Largest size that shows the whole sentence in the strip. A passage too long for it is
@@ -133,8 +133,13 @@ function imgTag(p) {
 function drawPage(el, p) {
   el.className = !p ? 'pg empty' : p === AD ? 'pg ad-pg' : 'pg';
   if (!p) { el.innerHTML = ''; return; }
-  const buttons = (overlays[p] || []).map(b =>
-    `<button class="ob" style="top:${b.t}%;left:${b.l}%" data-tx="${esc(b.tx)}" title="▶ ${esc(b.tx)}">${PLAY_SVG}</button>`).join('');
+  const buttons = (overlays[p] || []).map(b => {
+    const name = `data-tx="${esc(b.tx)}"${b.py ? ` data-py="${esc(b.py)}"` : ''} title="▶ ${esc(b.py || b.tx)}"`;
+    // w and h: the whole cell of a pinyin table is the button
+    return b.w
+      ? `<button class="ob cell" style="top:${b.t}%;left:${b.l}%;width:${b.w}%;height:${b.h}%" ${name}></button>`
+      : `<button class="ob${b.s ? ' small' : ''}" style="top:${b.t}%;left:${b.l}%" ${name}>${PLAY_SVG}</button>`;
+  }).join('');
   el.innerHTML = imgTag(p) + (buttons && `<div class="pg-overlay">${buttons}</div>`);
   if (p !== AD) el.firstChild.onload = layout;
 }
@@ -373,9 +378,23 @@ function rewardLesson(from, to) {
 // ── Mouse, touch and keys on the book ───────────────────────────────────────
 // One click turns the page, a double click zooms in on that spot (and back out).
 let clickTimer = 0, dragged = false;
+// The tap areas of close buttons overlap on touch screens: take the button nearest to the finger.
+function nearestPlay(play, x, y) {
+  if (!x && !y) return play;       // pressed with the keyboard
+  let best = play, least = Infinity;
+  play.parentNode.querySelectorAll('.ob').forEach(b => {
+    const r = b.getBoundingClientRect(), d = Math.hypot(x - r.left - r.width / 2, y - r.top - r.height / 2);
+    if (d < least) { least = d; best = b; }
+  });
+  return best;
+}
 spread.addEventListener('click', e => {
-  const play = e.target.closest('.ob');
-  if (play) { speak(play.dataset.tx, play); return; }
+  let play = e.target.closest('.ob');
+  if (play) {
+    play = nearestPlay(play, e.clientX, e.clientY);
+    speak(play.dataset.tx, play);
+    return;
+  }
   if (dragged || !e.target.closest('.pg') || e.target.closest('a')) return;
   const x = e.clientX, y = e.clientY;
   if (clickTimer) {

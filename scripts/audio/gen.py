@@ -3,7 +3,7 @@ Every clip is heard back by speech recognition and tried again if the pinyin doe
 import json,sys,os,re
 from front import *;from voice import *;from level import *
 i,n=int(sys.argv[1]),int(sys.argv[2]);lim=int(sys.argv[3]) if len(sys.argv)>3 else 10**9
-J=[e for e in json.load(open(WORK+'/jobs.json')) if not e['human']][i::n][:lim]
+J=[e for e in json.load(open(WORK+'/jobs.json')) if not e['human'] and not e['syl'] and not os.path.exists(f"{WORK}/mp3/{e['id']}.mp3")][i::n][:lim]
 os.chdir(WORK);os.makedirs('mp3',exist_ok=True);log=open(f'log{i}.jsonl','a');s=sess(1);r=asr()
 for e in J:
     out=f"mp3/{e['id']}.mp3"
